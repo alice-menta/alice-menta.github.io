@@ -21,7 +21,7 @@ const site = getSiteContent();
     </nav>
     <Action compact class="header-action" />
     <button class="command menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" data-menu-open hidden>
-      <span>{site.ui.open}</span><Icon name="menu" />
+      <span class="menu-toggle__label">{site.ui.open}</span><Icon name="menu" />
     </button>
   </div>
   <dialog class="surface-brand site-menu" id="site-menu" aria-label={site.ui.primary} data-menu-dialog>
@@ -66,8 +66,17 @@ const site = getSiteContent();
   @media (width < 48rem) {
     .site-header[data-menu-enhanced] .header-nav { display: none; }
   }
+  .menu-toggle { flex: 0 0 auto; white-space: nowrap; }
+  /* On the narrowest phones keep the toggle on one line: the label stays for assistive tech, the icon stays visible. */
   @media (width < 24rem) {
-    .menu-toggle { max-inline-size: 6rem; }
+    .menu-toggle__label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
   @media (min-width: 48rem) {
     .header-content { gap: var(--space-3); }
