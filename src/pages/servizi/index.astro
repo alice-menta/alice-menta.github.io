@@ -1,15 +1,62 @@
 ---
-// Minimal placeholder route for phase 3 page implementation (3.5 Services).
+import Action from '../../components/Action.astro';
+import Closing from '../../components/Closing.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import ServiceChapter from '../../components/services/ServiceChapter.astro';
+import ServiceFaq from '../../components/services/ServiceFaq.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { getServicesContent } from '../../lib/content';
+import { getOrderedServices, getServicesContent } from '../../lib/content';
+import { ROUTES } from '../../lib/routes';
+import '../../styles/services.css';
 
-const services = getServicesContent();
+const { hero, faq, closing } = getServicesContent();
+const chapters = getOrderedServices();
 ---
 
 <SiteLayout page="services">
-  <section class="section surface-paper">
-    <div class="container">
-      <h1>{services.hero.title}</h1>
+  <section class="section section--hero surface-paper" aria-labelledby="services-hero-heading">
+    <div class="container grid services-hero__grid">
+      <div class="col-d-1-6">
+        <div class="stack">
+          <h1 id="services-hero-heading" data-entrance>{hero.title}</h1>
+          <p class="t-lead" data-entrance>{hero.intro}</p>
+        </div>
+        <div class="stack--action">
+          <Action label={hero.action} href={ROUTES.contact} entrance />
+        </div>
+        <nav class="services-index" aria-label={hero.indexLabel}>
+          <ul class="services-index__list" role="list">
+            {chapters.map(({ inPageHref, data }) => (
+              <li>
+                <a class="services-index__link t-h3" href={inPageHref}>
+                  <span>{data.title}</span>
+                  <Icon name="arrow-down" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <Photo
+        photo={hero.image}
+        slot="arch"
+        context={{ document: 'src/content/services.yml', field: 'hero.image' }}
+        class="col-d-8-12"
+        entrance
+      />
     </div>
   </section>
+
+  {chapters.map((service) => <ServiceChapter service={service} />)}
+
+  <ServiceFaq faq={faq} />
+
+  <Closing
+    title={closing.title}
+    actionLabel={closing.action}
+    href={ROUTES.contact}
+    tone="rust"
+    headingId="services-closing-heading"
+  />
 </SiteLayout>

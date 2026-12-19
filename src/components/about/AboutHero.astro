@@ -1,0 +1,41 @@
+---
+import Action from '../Action.astro';
+import Photo from '../Photo.astro';
+import type { AboutContent } from '../../lib/content';
+import { FRAGMENTS } from '../../lib/routes';
+
+interface Props {
+  hero: AboutContent['hero'];
+  role: string;
+}
+
+const { hero, role } = Astro.props;
+---
+
+<section class="section section--hero surface-paper" aria-labelledby="about-hero-heading">
+  <div class="container grid about-hero__grid">
+    <div class="about-hero__copy col-d-1-6">
+      <hgroup>
+        <h1 id="about-hero-heading" data-entrance>{hero.title}</h1>
+        <p class="t-note about-hero__role" data-entrance>{role}</p>
+      </hgroup>
+      <p class="t-lead about-hero__intro" data-entrance>{hero.intro}</p>
+      <Action
+        class="about-hero__action"
+        label={hero.action}
+        href={`#${FRAGMENTS.training}`}
+        icon="arrow-down"
+        entrance
+      />
+      <p class="about-hero__text" data-entrance>{hero.text}</p>
+    </div>
+    <Photo
+      class="about-hero__photo col-d-7-12"
+      photo={hero.image}
+      slot="lecture"
+      context={{ document: 'src/content/about.yml', field: 'hero.image' }}
+      priority="hero"
+      entrance
+    />
+  </div>
+</section>

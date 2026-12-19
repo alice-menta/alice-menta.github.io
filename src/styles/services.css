@@ -1,0 +1,159 @@
+.services-hero__grid {
+  align-items: center;
+}
+
+.services-index {
+  margin-block-start: var(--rhythm-action);
+}
+
+.services-index__list {
+  display: grid;
+  gap: var(--space-2) var(--gutter);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.services-index__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  max-inline-size: 100%;
+  padding-block: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.services-index__link .icon {
+  flex: none;
+}
+
+.services-index__link:hover,
+.services-index__link:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.service-chapter__grid {
+  row-gap: var(--rhythm-heading);
+  align-items: start;
+}
+
+.service-chapter__opening {
+  row-gap: var(--rhythm-heading);
+}
+
+.service-chapter__opening:not(.grid) .t-question {
+  margin-block-start: var(--rhythm-heading);
+}
+
+.service-chapter__intro,
+.service-chapter__opening .t-question,
+.service-chapter__body {
+  overflow-wrap: anywhere;
+}
+
+.service-chapter__body > p {
+  margin-block-end: var(--rhythm-heading);
+}
+
+.service-chapter__body > ul {
+  margin-block-start: var(--rhythm-heading);
+}
+
+@media (forced-colors: active) {
+  .service-chapter:target .service-chapter__heading::after {
+    border-block-end: 2px solid CanvasText;
+  }
+}
+
+@media (min-width: 48rem) {
+  .services-index__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-chapter--inset .service-chapter__opening,
+  .service-chapter--inset .service-chapter__photo,
+  .service-chapter--onsite .service-chapter__opening,
+  .service-chapter--onsite .service-chapter__body,
+  .service-chapter--medical .service-chapter__photo {
+    grid-column: 1 / span 4;
+  }
+
+  .service-chapter--inset .service-chapter__intro,
+  .service-chapter--inset .service-chapter__body,
+  .service-chapter--onsite .service-chapter__photo,
+  .service-chapter--medical .service-chapter__body {
+    grid-column: 5 / -1;
+  }
+
+  /* The photo follows the question on the left, while the list follows the intro on the right. */
+  .service-chapter--inset .service-chapter__grid {
+    grid-template-rows: max-content auto minmax(min-content, 1fr);
+    row-gap: 0;
+  }
+
+  .service-chapter--inset .service-chapter__opening {
+    grid-row: 1 / 3;
+  }
+
+  .service-chapter--inset .service-chapter__intro {
+    grid-row: 1;
+  }
+
+  .service-chapter--inset .service-chapter__photo {
+    grid-row: 3;
+    margin-block-start: var(--rhythm-heading);
+  }
+
+  .service-chapter--inset .service-chapter__body {
+    grid-row: 2 / 4;
+    margin-block-start: var(--rhythm-heading);
+  }
+
+  .service-chapter--onsite .service-chapter__photo {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .service-chapter--medical .service-chapter__grid {
+    row-gap: var(--space-10);
+  }
+
+  .service-chapter--medical .service-chapter__body,
+  .service-chapter--medical .service-chapter__photo {
+    grid-row: 2;
+  }
+}
+
+@media (min-width: 64rem) {
+  .services-index__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-chapter {
+    min-block-size: 100svh;
+    display: grid;
+    align-items: center;
+  }
+
+  .service-chapter--consulting .service-chapter__opening,
+  .service-chapter--consulting .service-chapter__photo,
+  .service-chapter--medical .service-chapter__photo {
+    grid-column: 1 / span 5;
+  }
+
+  .service-chapter--classroom .service-chapter__opening,
+  .service-chapter--classroom .service-chapter__photo,
+  .service-chapter--onsite .service-chapter__opening,
+  .service-chapter--onsite .service-chapter__body {
+    grid-column: 1 / span 6;
+  }
+
+  .service-chapter--inset .service-chapter__intro,
+  .service-chapter--inset .service-chapter__body,
+  .service-chapter--onsite .service-chapter__photo,
+  .service-chapter--medical .service-chapter__body {
+    grid-column: 7 / -1;
+  }
+}

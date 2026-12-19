@@ -1,0 +1,25 @@
+---
+import IndexRow from '../IndexRow.astro';
+import type { HomeContent, OrderedServiceItem } from '../../lib/content';
+
+interface Props {
+  directory: HomeContent['directory'];
+  services: OrderedServiceItem[];
+}
+
+const { directory, services } = Astro.props;
+---
+
+<section class="section surface-paper" aria-labelledby="home-directory-heading">
+  <div class="container grid home-directory__grid">
+    <div class="grid home-directory__intro">
+      <h2 id="home-directory-heading" class="col-t-1-4 col-d-1-6">{directory.title}</h2>
+      <p class="t-lead col-t-5-8 col-d-7-12">{directory.intro}</p>
+    </div>
+    <ul class="home-directory__list" data-moment="home-directory" role="list">
+      {services.map(({ href, data }, index) => (
+        <IndexRow question={data.question} title={data.title} href={href} index={index} />
+      ))}
+    </ul>
+  </div>
+</section>

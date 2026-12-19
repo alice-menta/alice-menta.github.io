@@ -1,15 +1,28 @@
 ---
-// Minimal placeholder route for phase 3 page implementation (3.3 About).
+import AboutHero from '../../components/about/AboutHero.astro';
+import AboutTraining from '../../components/about/AboutTraining.astro';
+import AboutValues from '../../components/about/AboutValues.astro';
+import AboutVision from '../../components/about/AboutVision.astro';
+import Closing from '../../components/Closing.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { getAboutContent } from '../../lib/content';
+import { getAboutContent, getSiteContent } from '../../lib/content';
+import { getPagePath } from '../../lib/routes';
+import '../../styles/about.css';
 
-const about = getAboutContent();
+const { hero, vision, values, training, closing } = getAboutContent();
+const { role } = getSiteContent();
 ---
 
 <SiteLayout page="about">
-  <section class="section surface-paper">
-    <div class="container">
-      <h1>{about.hero.title}</h1>
-    </div>
-  </section>
+  <AboutHero {hero} {role} />
+  <AboutVision {vision} />
+  <AboutValues {values} />
+  <AboutTraining {training} />
+  <Closing
+    title={closing.title}
+    actionLabel={closing.action}
+    href={getPagePath('services')}
+    tone="stone"
+    headingId="about-closing-heading"
+  />
 </SiteLayout>

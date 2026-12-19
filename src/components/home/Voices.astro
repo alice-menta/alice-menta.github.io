@@ -1,0 +1,27 @@
+---
+import type { HomeContent } from '../../lib/content';
+
+interface Props {
+  voices: HomeContent['voices'];
+}
+
+const { voices } = Astro.props;
+---
+
+{voices.entries.length > 0 && (
+  <section class="section surface-paper" aria-labelledby="home-voices-heading">
+    <div class="container grid home-voices__grid">
+      <h2 id="home-voices-heading" class="col-t-1-3 col-d-1-4">{voices.title}</h2>
+      <ul class="voice-list col-t-4-8 col-d-5-12" role="list">
+        {voices.entries.map(({ quote, attribution }) => (
+          <li class="voice-item">
+            <blockquote class="voice-quote">
+              <p class="voice-quote__text">{quote}</p>
+              <footer class="voice-quote__attribution">{attribution}</footer>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

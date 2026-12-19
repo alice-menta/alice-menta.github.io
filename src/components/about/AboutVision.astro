@@ -1,0 +1,30 @@
+---
+import type { AboutContent } from '../../lib/content';
+
+interface Props {
+  vision: AboutContent['vision'];
+}
+
+const { vision } = Astro.props;
+---
+
+<section class="section surface-stone" aria-labelledby="about-vision-heading">
+  <div class="container">
+    <h2 id="about-vision-heading">{vision.title}</h2>
+    <dl class="definition-list about-vision__list" data-moment="about-vision">
+      {vision.lines.map(({ title, text }, index) => (
+        <div class="grid definition-list__item about-vision__row">
+          <dt
+            class="t-principle col-t-1-4 col-d-1-6"
+            data-moment-item
+            style={`--moment-index: ${index};`}
+          >
+            <span class="split-rule about-vision__rule" aria-hidden="true"></span>
+            {title}
+          </dt>
+          <dd class="t-body col-t-5-8 col-d-7-12">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

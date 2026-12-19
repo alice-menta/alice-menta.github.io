@@ -83,9 +83,9 @@
 
 - File di competenza `src/pages/index.astro`, `src/components/home/**`, `src/styles/home.css` e `tests/home.test.ts`.
 - Input 2.6, `home`, `services` e tavola fotografica. In parallelo con 3.3, 3.5 e 3.7.
-- [ ] Comporre ritratto, esempio della telefonata, tre passaggi, indice collegato ai servizi e chiusura.
-- [ ] Attivare il tratto ruggine delle risposte e omettere il blocco testimonianze se non ci sono voci.
-- [ ] Testare le quattro ancore, l’azione verso il profilo e il comportamento delle testimonianze con dati isolati dal contenuto pubblico.
+- [x] Comporre ritratto, esempio della telefonata, tre passaggi, indice collegato ai servizi e chiusura.
+- [x] Attivare il tratto ruggine delle risposte e omettere il blocco testimonianze se non ci sono voci.
+- [x] Testare le quattro ancore, l’azione verso il profilo e il comportamento delle testimonianze con dati isolati dal contenuto pubblico.
 - Accettazione con `home-02.jpg` in apertura, nicchie senza condizionatore e nessuna duplicazione editoriale dei titoli dei servizi.
 
 ### 3.2 Revisione Astra dopo Home
@@ -99,8 +99,8 @@
 
 - File di competenza `src/pages/chi-sono/index.astro`, `src/components/about/**`, `src/styles/about.css` e `tests/about.test.ts`.
 - Input 2.6, `about`, `site.role` e tavola fotografica. In parallelo con 3.1, 3.5 e 3.7.
-- [ ] Impaginare lezione, presentazione, tre principi, valori, formazione e chiusura verso i servizi.
-- [ ] Integrare l’accento tipografico, la figura stretta e la destinazione `#formazione` senza inferire date o qualifiche.
+- [x] Impaginare lezione, presentazione, tre principi, valori, formazione e chiusura verso i servizi.
+- [x] Integrare l’accento tipografico, la figura stretta e la destinazione `#formazione` senza inferire date o qualifiche.
 - Accettazione con tre coppie sempre leggibili, cinque valori e cinque tappe iniziali, tutti i testi del percorso aperti e raggiungibili.
 
 ### 3.4 Revisione Astra dopo Chi sono
@@ -114,9 +114,9 @@
 
 - File di competenza `src/pages/servizi/index.astro`, `src/components/services/**`, `src/styles/services.css` e `tests/services.test.ts`.
 - Input 2.6, `services` e mappa dei frammenti. In parallelo con 3.1, 3.3 e 3.7.
-- [ ] Costruire apertura con indice, quattro capitoli nelle composizioni prescritte, FAQ native e invito finale.
-- [ ] Applicare lo stato di destinazione ai quattro H2 e mantenere il contesto dopo accesso diretto con frammento.
-- [ ] Provare elenco modificato, più risposte aperte, immagini piccole, navigazione avanti e indietro e collegamenti ai contatti.
+- [x] Costruire apertura con indice, quattro capitoli nelle composizioni prescritte, FAQ native e invito finale.
+- [x] Applicare lo stato di destinazione ai quattro H2 e mantenere il contesto dopo accesso diretto con frammento.
+- [x] Provare elenco modificato, più risposte aperte, immagini piccole, navigazione avanti e indietro e collegamenti ai contatti.
 - Accettazione con quattro frammenti univoci e stabili, inserto d’aula entro 224 px e FAQ utilizzabili anche senza JavaScript.
 
 ### 3.6 Revisione Astra dopo Servizi
@@ -130,9 +130,9 @@
 
 - File di competenza `src/pages/contatti/index.astro`, `src/components/contact/**`, `src/styles/contact.css` e `tests/contact.test.ts`.
 - Input 2.6, `contact`, `site.channels` e componente dei recapiti. In parallelo con 3.1, 3.3 e 3.5.
-- [ ] Comporre invito, email, promessa limitata alla posta, telefono, WhatsApp e conversazione al tavolo.
-- [ ] Integrare il filetto interattivo, la sezione `#privacy`, il link al fornitore e il recapito per i diritti.
-- [ ] Controllare i tre href e impedire caricamenti di terze parti prima dell’attivazione volontaria.
+- [x] Comporre invito, email, promessa limitata alla posta, telefono, WhatsApp e conversazione al tavolo.
+- [x] Integrare il filetto interattivo, la sezione `#privacy`, il link al fornitore e il recapito per i diritti.
+- [x] Controllare i tre href e impedire caricamenti di terze parti prima dell’attivazione volontaria.
 - Accettazione con `mailto:alicementa81@gmail.com`, `tel:+393473096150` e `https://wa.me/393473096150` generati dai dati, senza form o invio automatico.
 
 ### 3.8 Revisione Astra dopo Contatti
