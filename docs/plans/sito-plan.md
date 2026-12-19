@@ -16,8 +16,8 @@
 ### 1.2 Revisione Astra dopo lo scaffold
 
 - File in lettura quelli di 1.1. Input configurazione risolta e output dei comandi. Esito nel rapporto di revisione, senza file applicativi aggiuntivi.
-- [ ] Verificare che un’installazione pulita riproduca lo scaffold e che i comandi si avviino distinguendo l’assenza temporanea di pagine da veri errori di configurazione.
-- [ ] Confermare origine, root, output statico, dipendenze e confini di proprietà prima di avviare i lavori paralleli.
+- [x] Verificare che un’installazione pulita riproduca lo scaffold e che i comandi si avviino distinguendo l’assenza temporanea di pagine da veri errori di configurazione.
+- [x] Confermare origine, root, output statico, dipendenze e confini di proprietà prima di avviare i lavori paralleli.
 - Accettazione con ogni errore di configurazione corretto dal proprietario e nuova verifica positiva di Astra.
 
 ## 2. Contratti e sistema condiviso
@@ -123,7 +123,7 @@
 
 - File in lettura quelli di 3.5. Input build dei servizi e indice previsto in Home. Subito dopo 3.5, indipendente dalle altre revisioni.
 - [x] Esaminare a 375px / 768px / 1440px apertura, varietà dei capitoli, barre eliminate, penna visibile, ritagli e leggibilità delle liste.
-- [ ] Verificare i quattro ingressi con hash, il focus, gli stati aperti e chiusi delle FAQ e l’assenza di suggerimenti di prestazioni mediche offerte da Alice.
+- [x] Verificare i quattro ingressi con hash, il focus, gli stati aperti e chiusi delle FAQ e l’assenza di suggerimenti di prestazioni mediche offerte da Alice.
 - Accettazione con contenuto e ordine identici all’indice CMS e correzioni ricontrollate da Astra.
 
 ### 3.7 Contatti · Responsabile contatti
@@ -147,9 +147,9 @@
 ### 4.1 Verifiche dell’intero sito · Responsabile qualità
 
 - File di competenza `tests/integration/**` e `tests/accessibility/**`. Input quattro revisioni positive e build da installazione pulita. In parallelo con 4.2 e 4.3.
-- [ ] Percorrere tutti i link interni con hash e slash, l’alias storico, la sitemap, robots, le immagini responsive e le anteprime social.
-- [ ] Verificare che `dist` contenga solo risorse pubbliche e che nessun collegamento serva per errore asset da `/media`, `/src` o `_source`.
-- [ ] Confrontare il testo visibile e accessibile con i dati e cercare stringhe italiane residue nei template, negli script e nel contenuto generato via CSS.
+- [x] Percorrere tutti i link interni con hash e slash, l’alias storico, la sitemap, robots, le immagini responsive e le anteprime social.
+- [x] Verificare che `dist` contenga solo risorse pubbliche e che nessun collegamento serva per errore asset da `/media`, `/src` o `_source`.
+- [x] Confrontare il testo visibile e accessibile con i dati e cercare stringhe italiane residue nei template, negli script e nel contenuto generato via CSS.
 - [ ] Eseguire test automatici per accessibilità, dati strutturati e regressioni dei link su tutti gli URL.
 - Accettazione con quattro URL indicizzabili, zero riferimenti rotti, zero violazioni automatiche non risolte e nessuna dipendenza esterna durante la visita.
 
@@ -174,7 +174,7 @@
 ### 4.4 Revisione Astra finale
 
 - File in lettura intero sito e rapporti 4.1–4.3. Input build candidata alla pubblicazione. Proprietari dei file responsabili delle correzioni.
-- [ ] Rivedere ogni pagina a 375px / 768px / 1440px con altezze 812 / 1024 / 900, confrontando bordi, piega, ritmo, tipografia, foto, focus e CTA con la specifica.
+- [x] Rivedere ogni pagina a 375px / 768px / 1440px con altezze 812 / 1024 / 900, confrontando bordi, piega, ritmo, tipografia, foto, focus e CTA con la specifica.
 - [ ] Provare inoltre 320, 390, 820 e 1024 px, zoom al 200%, tastiera, lettore di schermo, riduzione movimento, contrasto elevato e JavaScript disattivato.
 - [ ] Eseguire tre corse Lighthouse mobile per ciascuna pagina della build di produzione, annotare le mediane e misurare trasferimento, font, LCP, CLS e TBT.
 - [ ] Ripercorrere il round-trip CMS sul ramo di prova con un titolo e un upload, verificando modifica, riapertura, build, risultato e ripristino.
@@ -188,9 +188,9 @@
 ### 5.1 Pubblicazione su GitHub Pages · Responsabile rilascio
 
 - File di competenza `.github/workflows/deploy.yml` e impostazioni Pages di `alice-menta/alice-menta.github.io`. Input 4.4 approvata. Fase sequenziale.
-- [ ] Configurare GitHub Actions come sorgente in Settings → Pages e predisporre il workflow per push su `main` e avvio manuale limitato al medesimo ramo.
-- [ ] Configurare checkout, Node fissato, installazione da lockfile, controlli, test, build Astro e caricamento del solo `dist` con le azioni ufficiali di Pages.
-- [ ] Separare build e deploy con dipendenza esplicita, concorrenza serializzata, ambiente `github-pages`, lettura dei contenuti e permessi `pages: write` e `id-token: write` per il deploy.
+- [x] Configurare GitHub Actions come sorgente in Settings → Pages e predisporre il workflow per push su `main` e avvio manuale limitato al medesimo ramo.
+- [x] Configurare checkout, Node fissato, installazione da lockfile, controlli, test, build Astro e caricamento del solo `dist` con le azioni ufficiali di Pages.
+- [x] Separare build e deploy con dipendenza esplicita, concorrenza serializzata, ambiente `github-pages`, lettura dei contenuti e permessi `pages: write` e `id-token: write` per il deploy.
 - [ ] Pubblicare la versione approvata senza `public/CNAME` e verificare su `https://alice-menta.github.io/` pagine, asset, alias, ancore e recapiti prima di spostare il traffico.
 - [ ] Verificare che l’editor operi sul repository corretto e che un aggiornamento editoriale approvato su `main` segua lo stesso workflow.
 - Accettazione con build e deploy riusciti, risorse caricate dalla root, canonical e URL social già sul dominio finale, DNS di Google Sites ancora invariato.
