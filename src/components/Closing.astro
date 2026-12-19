@@ -1,0 +1,65 @@
+---
+import Action from './Action.astro';
+
+export type ClosingTone = 'rust' | 'stone';
+
+export interface Props {
+  title: string;
+  actionLabel: string;
+  href: string;
+  tone: ClosingTone;
+  id?: string;
+  headingId?: string;
+  class?: string;
+}
+
+const {
+  title,
+  actionLabel,
+  href,
+  tone,
+  id,
+  headingId,
+  class: className = '',
+} = Astro.props;
+
+const surfaceClass = tone === 'rust' ? 'surface-rust' : 'surface-stone';
+const actionVariant = tone === 'rust' ? 'inverse' : 'primary';
+---
+
+<section id={id} class:list={['closing', surfaceClass, className]} aria-labelledby={headingId}>
+  <div class="container">
+    <div class="grid closing__grid">
+      <h2 id={headingId} class="closing__title col-t-1-5 col-d-1-8">{title}</h2>
+      <div class="closing__action col-t-6-8 col-d-9-12">
+        <Action label={actionLabel} href={href} variant={actionVariant} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing {
+    padding-block: var(--closing-pad-y);
+  }
+
+  .closing__grid {
+    align-items: center;
+    row-gap: var(--space-6); /* 24px mobile stack */
+  }
+
+  .closing__title {
+    max-inline-size: var(--measure-h2);
+  }
+
+  .closing__action {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  @media (min-width: 48rem) {
+    .closing__action {
+      justify-content: flex-end;
+    }
+  }
+</style>

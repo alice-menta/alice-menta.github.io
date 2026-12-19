@@ -1,0 +1,15 @@
+---
+// Minimal placeholder route for phase 3 page implementation (3.5 Services).
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getServicesContent } from '../../lib/content';
+
+const services = getServicesContent();
+---
+
+<SiteLayout page="services">
+  <section class="section surface-paper">
+    <div class="container">
+      <h1>{services.hero.title}</h1>
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,15 @@
+---
+// Minimal placeholder route for phase 3 page implementation (3.1 Home).
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getHomeContent } from '../lib/content';
+
+const home = getHomeContent();
+---
+
+<SiteLayout page="home">
+  <section class="section surface-paper">
+    <div class="container">
+      <h1>{home.hero.title}</h1>
+    </div>
+  </section>
+</SiteLayout>

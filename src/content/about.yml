@@ -1,0 +1,52 @@
+seo:
+  title: Alice Menta | Clinic Manager, formatrice e consulente
+  description: Il mio percorso tra gestione di un centro, formazione in aula e coaching. Come lavoro con le persone nel settore beauty e medico-estetico.
+hero:
+  title: Sono Alice Menta
+  intro: Come Clinic Manager conosco la distanza che può esserci tra una lezione sulla comunicazione e il momento in cui una cliente, davanti a te, esprime un dubbio.
+  text: È lì che si incontrano i miei due lavori. In aula porto quello che ho sperimentato nella gestione di un centro. Nel centro affianco le persone mentre trovano le parole e i gesti più adatti al loro ruolo.
+  action: Esplora la mia formazione
+  image:
+    src: /media/lecture.jpg
+    alt: Alice Menta in giacca arancione indica una diapositiva durante una lezione sulle competenze nel settore estetico.
+vision:
+  title: La mia idea di formazione
+  lines:
+    - title: Sapere
+      text: Capire perché una cliente esita prima di scegliere un percorso.
+    - title: Saper fare
+      text: Fare una domanda, lasciarle il tempo di rispondere e spiegarle le possibilità con chiarezza.
+    - title: Saper essere
+      text: Rispettare la sua scelta, anche quando decide di aspettare.
+values:
+  title: Cosa conta per me quando lavoro con le persone
+  items:
+    - title: Ascolto
+      text: Prima di proporre un cambiamento voglio capire come vivi il tuo lavoro.
+    - title: Esperienza
+      text: Insegno ciò che ho avuto modo di mettere alla prova.
+    - title: Verità
+      text: Dico con rispetto anche quello che può essere difficile sentirsi dire.
+    - title: Studio
+      text: Continuo a studiare per rimettere in discussione le mie abitudini.
+    - title: Impegno
+      text: Torno insieme a te sui passaggi che richiedono più pratica.
+  image:
+    src: /media/speaker.jpg
+    alt: Alice con microfono e telecomando mentre si rivolge all’aula.
+training:
+  title: La mia formazione
+  items:
+    - title: Le basi della consulenza
+      text: Dopo il diploma al Liceo Linguistico Giuridico-Economico G. Parini ho approfondito la gestione dell’attività e la vendita con i corsi interni ed esterni del Metodo Figurella.
+    - title: La relazione con il cliente e con il team
+      text: Con lo Studio Dalla Dea ho studiato consulenza, leadership, comunicazione e gestione del team. Alla Beauty Training Academy ho approfondito vendita, accoglienza, organizzazione e metodo Insights®.
+    - title: La gestione di una struttura
+      text: Ho frequentato il Master in Leadership for Business People, dedicandomi al public speaking, alla gestione del team e al lean management. In parallelo ho studiato tecnologie, cosmetici, tecniche e protocolli in ambito medico-estetico.
+    - title: Il lavoro in aula
+      text: Ho conseguito il Master in Formazione Formatori presso l’Università Mercatorum. Alla Stefano Santori Academy ho ottenuto la certificazione Practitioner PNL e approfondito il public speaking avanzato e la gestione dell’aula.
+    - title: Il coaching
+      text: Oggi sono anche Professione Coach e NLP Certified Coach. Il coaching mi aiuta a capire che cosa una persona vuole cambiare e quale passo si sente pronta a fare.
+closing:
+  title: Come si traduce tutto questo nel tuo centro?
+  action: Guarda come lavoro

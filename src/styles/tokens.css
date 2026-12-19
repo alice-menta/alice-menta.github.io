@@ -1,0 +1,163 @@
+/* Design tokens — Alice Menta */
+
+:root {
+  /* Color palette (sRGB, WCAG AA/AAA verified) */
+  --color-paper: #f8f5f0;
+  --color-stone: #eee6dc;
+  --color-brand-surface: #f4f4f4;
+  --color-ink: #25211f;
+  --color-muted: #5e554f;
+  --color-rust: #a03919;
+  --color-rust-deep: #7e2b13;
+  --color-rule: #ccbfb3;
+
+  /* Semantic defaults on light surfaces */
+  --surface-bg: var(--color-paper);
+  --surface-fg: var(--color-ink);
+  --surface-muted: var(--color-muted);
+  --surface-accent: var(--color-rust);
+  --surface-accent-hover: var(--color-rust-deep);
+  --focus-color: var(--color-rust);
+
+  /* Typography families */
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'DM Sans Variable', Arial, sans-serif;
+
+  /* Fluid typography scales (rem, base 16) — mobile 375px -> tablet 768px */
+  --text-principle: clamp(2.75rem, 1.557rem + 5.089vw, 4rem);
+  --text-h1: clamp(2.25rem, 0.909rem + 7.273vw, 2.5rem);
+  --text-h2: clamp(2.125rem, 1.529rem + 2.545vw, 2.75rem);
+  --text-question: clamp(1.5625rem, 1.264rem + 1.272vw, 1.875rem);
+  --text-contact: clamp(1.875rem, 1.756rem + 0.509vw, 2rem);
+  --text-h3: clamp(1.1875rem, 1.068rem + 0.509vw, 1.3125rem);
+  --text-lead: clamp(1.125rem, 1.065rem + 0.254vw, 1.1875rem);
+  --text-body: clamp(1rem, 0.94rem + 0.254vw, 1.0625rem);
+  --text-ui: 1rem;
+  --text-note: 0.875rem;
+
+  /* Line heights */
+  --leading-display: 1.04;
+  --leading-h2: 1.09;
+  --leading-question: 1.18;
+  --leading-h3: 1.28;
+  --leading-ui: 1.35;
+  --leading-lead: 1.5;
+  --leading-note: 1.5;
+  --leading-body: 1.58;
+
+  /* Letter spacing */
+  --tracking-display: -0.035em;
+  --tracking-h2: -0.025em;
+  --tracking-question: -0.012em;
+  --tracking-h3: -0.015em;
+  --tracking-lead: -0.01em;
+  --tracking-body: 0;
+  --tracking-note: 0.015em;
+
+  /* Measure limits */
+  --measure-h1: 18ch;
+  --measure-h2: 25ch;
+  --measure-lead: 46ch;
+  --measure-faq: 60ch;
+  --measure-body: 62ch;
+
+  /* Spacing scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 120 px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-30: 7.5rem;
+
+  /* Content rhythm (mobile default, expanded at >=768px) */
+  --rhythm-paragraph: var(--space-3);
+  --rhythm-heading: var(--space-4);
+  --rhythm-action: var(--space-6);
+
+  /* Layout metrics (mobile default) */
+  --header-height: 4.5rem; /* 72px */
+  --gutter: var(--space-3); /* 12px */
+  --page-margin: var(--space-5); /* 20px */
+  --section-pad-y: var(--space-16); /* 64px */
+  --closing-pad-y: var(--space-10); /* 40px */
+  --container-max: 78rem; /* 1248px */
+
+  /* Radii & borders */
+  --radius-none: 0;
+  --radius-control: 0.25rem; /* 4px */
+  --border-width: 1px;
+  --focus-width: 3px;
+  --focus-offset: 4px;
+
+  /* Motion */
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-interaction: cubic-bezier(0.2, 0, 0.2, 1);
+  --duration-press: 90ms;
+  --duration-interaction: 160ms;
+  --duration-menu: 180ms;
+  --duration-logo: 200ms;
+  --duration-contact-rule: 240ms;
+  --duration-action-in: 300ms;
+  --duration-vision: 320ms;
+  --duration-directory: 360ms;
+  --duration-target: 380ms;
+  --duration-entrance: 420ms;
+  --duration-media-in: 620ms;
+}
+
+@media (max-width: 22.4375rem) {
+  /* Below 360px */
+  :root {
+    --page-margin: var(--space-4); /* 16px */
+  }
+}
+
+@media (min-width: 23.4375rem) {
+  /* 375px -> 768px */
+  :root {
+    --text-h1: clamp(2.5rem, 1.784rem + 3.053vw, 3.25rem);
+  }
+}
+
+@media (min-width: 48rem) {
+  /* Tablet 768px -> 1440px */
+  :root {
+    --text-principle: clamp(4rem, 2.286rem + 3.571vw, 5.5rem);
+    --text-h1: clamp(3.25rem, 1.821rem + 2.976vw, 4.5rem);
+    --text-h2: clamp(2.75rem, 2.036rem + 1.488vw, 3.375rem);
+    --text-question: clamp(1.875rem, 1.446rem + 0.893vw, 2.25rem);
+    --text-contact: clamp(2rem, 1.714rem + 0.595vw, 2.25rem);
+    --text-h3: clamp(1.3125rem, 1.17rem + 0.298vw, 1.4375rem);
+    --text-lead: clamp(1.1875rem, 1.045rem + 0.298vw, 1.3125rem);
+    --text-body: clamp(1.0625rem, 0.991rem + 0.149vw, 1.125rem);
+    --text-note: clamp(0.875rem, 0.804rem + 0.149vw, 0.9375rem);
+
+    --rhythm-paragraph: var(--space-4);
+    --rhythm-heading: var(--space-6);
+    --rhythm-action: var(--space-8);
+
+    --header-height: 5rem; /* 80px */
+    --gutter: var(--space-5); /* 20px */
+    --page-margin: var(--space-10); /* 40px */
+    --section-pad-y: var(--space-20); /* 80px */
+    --closing-pad-y: var(--space-12); /* 48px */
+  }
+}
+
+@media (min-width: 64rem) {
+  /* Desktop >= 1024px */
+  :root {
+    --header-height: 6rem; /* 96px */
+    --gutter: var(--space-6); /* 24px */
+    --page-margin: var(--space-16); /* 64px */
+    --section-pad-y: var(--space-24); /* 96px */
+    --closing-pad-y: var(--space-16); /* 64px */
+  }
+}

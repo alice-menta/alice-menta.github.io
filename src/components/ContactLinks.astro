@@ -1,0 +1,220 @@
+---
+import { getSiteContent } from '../lib/content';
+import { getContactHrefs } from '../lib/routes';
+import Icon from './Icon.astro';
+
+export type ContactLinksVariant = 'footer' | 'contact';
+
+export interface Props {
+  variant: ContactLinksVariant;
+  reply?: string;
+  class?: string;
+}
+
+const { variant, reply, class: className = '' } = Astro.props;
+const { channels } = getSiteContent();
+const hrefs = getContactHrefs(channels);
+---
+
+<address class:list={['contact-links', `contact-links--${variant}`, className]}>
+  {variant === 'footer' ? (
+    <ul class="contact-links__list">
+      <li class="contact-links__item">
+        <span class="contact-links__label t-note">{channels.emailLabel}</span>
+        <a href={hrefs.emailHref} class="contact-links__footer-link break-anywhere">
+          {channels.email}
+        </a>
+      </li>
+      <li class="contact-links__item">
+        <span class="contact-links__label t-note">{channels.phoneLabel}</span>
+        <a href={hrefs.phoneHref} class="contact-links__footer-link">
+          {channels.phone}
+        </a>
+      </li>
+    </ul>
+  ) : (
+    <ul class="contact-links__list">
+      <li class="contact-links__channel">
+        <div class="split-rule" aria-hidden="true"></div>
+        <div class="contact-links__row">
+          <span class="contact-links__label t-note">{channels.emailLabel}</span>
+          <a href={hrefs.emailHref} class="contact-links__value break-anywhere">
+            <span class="contact-links__value-text">{channels.email}</span>
+            <Icon name="arrow-right" class="contact-links__arrow" />
+          </a>
+          {reply && <p class="contact-links__reply t-note">{reply}</p>}
+        </div>
+      </li>
+
+      <li class="contact-links__channel">
+        <div class="split-rule" aria-hidden="true"></div>
+        <div class="contact-links__row">
+          <span class="contact-links__label t-note">{channels.phoneLabel}</span>
+          <a href={hrefs.phoneHref} class="contact-links__value">
+            <span class="contact-links__value-text">{channels.phone}</span>
+            <Icon name="arrow-right" class="contact-links__arrow" />
+          </a>
+        </div>
+      </li>
+
+      <li class="contact-links__channel">
+        <div class="split-rule" aria-hidden="true"></div>
+        <div class="contact-links__row">
+          <a
+            href={hrefs.whatsappHref}
+            class="contact-links__value contact-links__value--external"
+            rel="noopener noreferrer"
+          >
+            <span class="contact-links__value-text">{channels.chatLabel}</span>
+            <Icon name="arrow-up-right" class="contact-links__arrow contact-links__arrow--diagonal" />
+          </a>
+        </div>
+      </li>
+    </ul>
+  )}
+</address>
+
+<style>
+  .contact-links__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-links--footer .contact-links__list {
+    gap: var(--space-4);
+  }
+
+  .contact-links__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+
+  .contact-links__label {
+    color: var(--color-muted);
+  }
+
+  .contact-links__footer-link,
+  .contact-links__footer-link:visited {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem; /* 44px tap target */
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-weight: 500;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition:
+      color var(--duration-interaction) var(--ease-interaction),
+      text-decoration-color var(--duration-interaction) var(--ease-interaction);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .contact-links__footer-link:hover {
+      color: var(--color-rust);
+      text-decoration-color: var(--color-rust);
+    }
+  }
+
+  .contact-links__footer-link:focus-visible {
+    color: var(--color-rust);
+    text-decoration-color: var(--color-rust);
+  }
+
+  /* Contact page variant ("Momento Contatti") */
+
+  .contact-links--contact .contact-links__list {
+    gap: 0;
+  }
+
+  .contact-links__channel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-links__row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding-block: var(--space-6);
+  }
+
+  .contact-links__value,
+  .contact-links__value:visited {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    max-inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding-block-end: var(--space-2);
+    font-family: var(--font-serif);
+    font-size: var(--text-contact);
+    font-weight: 450;
+    line-height: var(--leading-question);
+    letter-spacing: var(--tracking-question);
+    color: var(--color-ink);
+    text-decoration: none;
+    user-select: text;
+    border-block-end: 1px solid var(--color-rule);
+  }
+
+  .contact-links__value::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -1px;
+    block-size: 2px;
+    background-color: var(--color-rust);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform var(--duration-contact-rule) var(--ease-interaction);
+  }
+
+  .contact-links__arrow {
+    color: var(--color-rust);
+    align-self: center;
+    transition: transform var(--duration-interaction) var(--ease-interaction);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .contact-links__value:hover {
+      color: var(--color-rust-deep);
+    }
+
+    .contact-links__value:hover::after {
+      transform: scaleX(1);
+    }
+
+    .contact-links__value:hover .contact-links__arrow {
+      transform: translateX(3px);
+    }
+
+    .contact-links__value:hover .contact-links__arrow--diagonal {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  .contact-links__value:focus-visible {
+    color: var(--color-rust-deep);
+  }
+
+  .contact-links__value:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .contact-links__reply {
+    margin-block-start: var(--space-1);
+    max-inline-size: var(--measure-lead);
+    color: var(--color-muted);
+  }
+</style>

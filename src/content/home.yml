@@ -1,0 +1,33 @@
+seo:
+  title: Alice Menta | Consulenza e formazione per il settore beauty
+  description: Affianco centri estetici e studi medico-estetici nella gestione del team, nella vendita consulenziale e nell’accoglienza di clienti e pazienti.
+hero:
+  title: Consulenza e formazione per chi lavora nell’estetica
+  intro: Sono Alice Menta, Clinic Manager. Lavoro con centri estetici e studi medico-estetici per migliorare il modo in cui le persone si organizzano, si parlano e accolgono chi entra.
+  action: Scopri i servizi
+  image:
+    src: /media/portrait.jpg
+    alt: Alice Menta sorride davanti agli scaffali di prodotti di un centro estetico.
+method:
+  title: Cosa succede dopo la prima telefonata?
+  intro: Una cliente chiama per un’informazione. Quando arriva al centro, deve raccontare tutto da capo? È da situazioni come questa che mi piace partire.
+  steps:
+    - title: Ascolto
+      text: Chiedo a chi risponde al telefono e a chi accoglie la cliente di raccontarmi quel passaggio, ciascuno dal proprio punto di vista.
+    - title: Scelta
+      text: Decidiamo insieme quali informazioni servono a chi riceverà la cliente e come farle arrivare.
+    - title: Prova
+      text: Mettiamo in pratica la soluzione. Al confronto successivo ci chiediamo cosa è diventato più semplice e dove ci si blocca ancora.
+  image:
+    src: /media/reception.jpg
+    alt: Il banco di accoglienza accanto a una parete con nicchie ad arco.
+  action: Conosci il mio percorso
+directory:
+  title: Di cosa ha bisogno il tuo team?
+  intro: Lavoro con titolari, manager, estetiste, receptionist e medici. Collaboro anche con aziende del settore beauty e società di formazione.
+voices:
+  title: Le parole di chi ha lavorato con me
+  entries: []
+closing:
+  title: Quale momento della giornata vorresti cambiare nel tuo centro?
+  action: Raccontami cosa succede

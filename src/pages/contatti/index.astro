@@ -1,0 +1,15 @@
+---
+// Minimal placeholder route for phase 3 page implementation (3.7 Contact).
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getContactContent } from '../../lib/content';
+
+const contact = getContactContent();
+---
+
+<SiteLayout page="contact">
+  <section class="section surface-paper">
+    <div class="container">
+      <h1>{contact.hero.title}</h1>
+    </div>
+  </section>
+</SiteLayout>

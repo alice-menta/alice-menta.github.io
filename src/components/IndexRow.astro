@@ -1,0 +1,131 @@
+---
+import Icon from './Icon.astro';
+
+export interface Props {
+  question: string;
+  title: string;
+  href: string;
+  index?: number;
+  class?: string;
+}
+
+const {
+  question,
+  title,
+  href,
+  index = 0,
+  class: className = '',
+} = Astro.props;
+---
+
+<li class:list={['index-row', className]} style={`--moment-index: ${index};`}>
+  <div class="split-rule index-row__rule" aria-hidden="true">
+    <span class="index-row__accent"></span>
+  </div>
+  <a href={href} class="index-row__link">
+    <span class="index-row__question t-question">{question}</span>
+    <span class="index-row__answer">
+      <span class="index-row__title t-h3">{title}</span>
+      <Icon name="arrow-right" class="index-row__arrow" />
+    </span>
+  </a>
+</li>
+
+<style>
+  .index-row {
+    list-style: none;
+  }
+
+  .index-row__rule {
+    position: relative;
+  }
+
+  .index-row__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-3);
+    column-gap: var(--gutter);
+    align-items: baseline;
+    padding-block: var(--space-6);
+    text-decoration: none;
+    color: var(--color-ink);
+    min-block-size: 3.5rem;
+    transition: transform var(--duration-interaction) var(--ease-interaction);
+  }
+
+  .index-row__link:visited {
+    color: var(--color-ink);
+  }
+
+  .index-row__question {
+    color: var(--color-ink);
+  }
+
+  .index-row__answer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .index-row__title {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color var(--duration-interaction) var(--ease-interaction);
+  }
+
+  .index-row__arrow {
+    color: var(--color-rust);
+    transition: transform var(--duration-interaction) var(--ease-interaction);
+  }
+
+  @media (min-width: 48rem) {
+    .index-row__link {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      row-gap: 0;
+    }
+
+    .index-row__question {
+      grid-column: 1 / span 4;
+    }
+
+    .index-row__answer {
+      grid-column: 5 / span 4;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .index-row__link {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .index-row__question {
+      grid-column: 1 / span 6;
+    }
+
+    .index-row__answer {
+      grid-column: 7 / span 6;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .index-row__link:hover {
+      transform: translateY(-2px);
+    }
+
+    .index-row__link:hover .index-row__title {
+      text-decoration-color: currentColor;
+    }
+
+    .index-row__link:hover .index-row__arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  .index-row__link:focus-visible .index-row__title {
+    text-decoration-color: currentColor;
+  }
+</style>

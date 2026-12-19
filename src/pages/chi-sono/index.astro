@@ -1,0 +1,15 @@
+---
+// Minimal placeholder route for phase 3 page implementation (3.3 About).
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getAboutContent } from '../../lib/content';
+
+const about = getAboutContent();
+---
+
+<SiteLayout page="about">
+  <section class="section surface-paper">
+    <div class="container">
+      <h1>{about.hero.title}</h1>
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,164 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+export type ActionVariant = 'primary' | 'inverse' | 'secondary';
+
+export interface Props {
+  label: string;
+  href?: string;
+  variant?: ActionVariant;
+  icon?: Extract<IconName, 'arrow-right' | 'arrow-up-right' | 'arrow-down'> | 'none';
+  type?: 'button' | 'submit' | 'reset';
+  entrance?: boolean;
+  external?: boolean;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  label,
+  href,
+  variant = 'primary',
+  icon,
+  type = 'button',
+  entrance = false,
+  external = false,
+  ariaLabel,
+  class: className = '',
+} = Astro.props;
+
+const resolvedIcon = icon ?? (variant === 'secondary' ? 'arrow-right' : 'none');
+const classes = ['action', `action--${variant}`, className];
+---
+
+{href ? (
+  <a
+    href={href}
+    class:list={classes}
+    aria-label={ariaLabel}
+    rel={external ? 'noopener noreferrer' : undefined}
+    data-entrance-action={entrance ? '' : undefined}
+  >
+    <span class="action__label">{label}</span>
+    {resolvedIcon !== 'none' && <Icon name={resolvedIcon} class="action__icon" />}
+  </a>
+) : (
+  <button
+    type={type}
+    class:list={classes}
+    aria-label={ariaLabel}
+    data-entrance-action={entrance ? '' : undefined}
+  >
+    <span class="action__label">{label}</span>
+    {resolvedIcon !== 'none' && <Icon name={resolvedIcon} class="action__icon" />}
+  </button>
+)}
+
+<style>
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    font-weight: 600;
+    line-height: var(--leading-ui);
+    letter-spacing: 0;
+    border-radius: var(--radius-control);
+    border: 0;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-interaction) var(--ease-interaction),
+      color var(--duration-interaction) var(--ease-interaction),
+      transform var(--duration-interaction) var(--ease-interaction);
+  }
+
+  .action--primary,
+  .action--inverse {
+    min-block-size: 3.25rem; /* 52px */
+    padding: var(--space-4) var(--space-6); /* 16px 24px */
+    inline-size: 100%;
+  }
+
+  @media (min-width: 48rem) {
+    .action--primary,
+    .action--inverse {
+      inline-size: auto;
+    }
+  }
+
+  .action--primary,
+  .action--primary:visited {
+    background-color: var(--color-rust);
+    color: var(--color-paper);
+  }
+
+  .action--inverse,
+  .action--inverse:visited {
+    background-color: var(--color-paper);
+    color: var(--color-rust);
+  }
+
+  .action--secondary,
+  .action--secondary:visited {
+    justify-content: flex-start;
+    min-block-size: 2.75rem; /* 44px tap target */
+    padding-block: var(--space-2);
+    background-color: transparent;
+    color: var(--color-rust);
+  }
+
+  .action--secondary .action__label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .action__icon {
+    transition: transform var(--duration-interaction) var(--ease-interaction);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .action--primary:hover {
+      background-color: var(--color-rust-deep);
+      transform: translateY(-2px);
+    }
+
+    .action--inverse:hover {
+      background-color: var(--color-stone);
+      color: var(--color-rust-deep);
+      transform: translateY(-2px);
+    }
+
+    .action--secondary:hover {
+      color: var(--color-rust-deep);
+    }
+
+    .action--secondary:hover .action__label {
+      text-decoration-thickness: 2px;
+    }
+
+    .action--secondary:hover .action__icon {
+      transform: translateX(3px);
+    }
+
+    .action--secondary:hover .icon--arrow-up-right {
+      transform: translate(2px, -2px);
+    }
+
+    .action--secondary:hover .icon--arrow-down {
+      transform: translateY(3px);
+    }
+  }
+
+  .action--secondary:focus-visible .action__label {
+    text-decoration-thickness: 2px;
+  }
+
+  .action--primary:active,
+  .action--inverse:active {
+    transform: translateY(1px);
+    transition-duration: var(--duration-press);
+  }
+</style>

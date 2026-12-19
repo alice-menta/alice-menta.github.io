@@ -6,11 +6,11 @@
 
 - File di competenza `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `.gitignore`, `.nvmrc`, `src/env.d.ts` e `README.md`.
 - Input [specifica](../design/design-spec.md), [testi](../design/copy.md), [modello](../design/content-model.md) e repository esistente. Prima attività, senza dipendenze.
-- [ ] Inizializzare Astro stabile più recente nella cartella corrente preservando documenti, sorgenti e file preesistenti.
-- [ ] Fissare nel lockfile le dipendenze e scegliere una versione Node LTS supportata da Astro, uguale in locale e in CI.
-- [ ] Configurare TypeScript strict, output statico, base `/`, slash finale e `site` uguale a `https://www.alicementabeautyconsultant.com`.
-- [ ] Predisporre i comandi di sviluppo, controllo tipi, test, build e anteprima e aggiungere i due Fontsource variabili, parser YAML, validazione e integrazione sitemap.
-- [ ] Escludere dalla sitemap l’alias `/home-page/` e documentare build riproducibile, convenzioni inglesi e separazione tra contenuti italiani e componenti.
+- [x] Inizializzare Astro stabile più recente nella cartella corrente preservando documenti, sorgenti e file preesistenti.
+- [x] Fissare nel lockfile le dipendenze e scegliere una versione Node LTS supportata da Astro, uguale in locale e in CI.
+- [x] Configurare TypeScript strict, output statico, base `/`, slash finale e `site` uguale a `https://www.alicementabeautyconsultant.com`.
+- [x] Predisporre i comandi di sviluppo, controllo tipi, test, build e anteprima e aggiungere i due Fontsource variabili, parser YAML, validazione e integrazione sitemap.
+- [x] Escludere dalla sitemap l’alias `/home-page/` e documentare build riproducibile, convenzioni inglesi e separazione tra contenuti italiani e componenti.
 - Accettazione con dipendenze riproducibili, controlli avviabili, nessun framework UI, adattatore server, tracker o `public/CNAME`. Solo il responsabile integrazione modifica dipendenze e lockfile.
 
 ### 1.2 Revisione Astra dopo lo scaffold
@@ -26,55 +26,55 @@
 
 - File di competenza `.pages.yml`, `src/content/{site,home,about,services,contact}.yml`, `src/lib/content.ts`, `src/lib/routes.ts` e `tests/content.test.ts`.
 - Input 1.2, modello e cinque blocchi di copy. In parallelo con 2.2 e 2.3.
-- [ ] Copiare integralmente configurazione e valori iniziali dai documenti, senza riformulare testi o tradurre le chiavi.
-- [ ] Leggere i cinque YAML solo in build, validare tipi e cardinalità e restituire errori con nome file e percorso del campo.
-- [ ] Centralizzare mappa delle route, frammenti, ordine dei servizi, generazione dei recapiti e controlli URL.
-- [ ] Testare campi richiesti vuoti, lista incompleta, dati facoltativi assenti, numeri normalizzati e coerenza tra schema, CMS e file.
+- [x] Copiare integralmente configurazione e valori iniziali dai documenti, senza riformulare testi o tradurre le chiavi.
+- [x] Leggere i cinque YAML solo in build, validare tipi e cardinalità e restituire errori con nome file e percorso del campo.
+- [x] Centralizzare mappa delle route, frammenti, ordine dei servizi, generazione dei recapiti e controlli URL.
+- [x] Testare campi richiesti vuoti, lista incompleta, dati facoltativi assenti, numeri normalizzati e coerenza tra schema, CMS e file.
 - Accettazione con cinque documenti validi, quattro destinazioni stabili anche dopo la modifica di un titolo e nessuna testimonianza visibile all’avvio.
 
 ### 2.2 Fotografie e resolver · Responsabile immagini
 
 - File di competenza `src/assets/media/**`, `src/lib/media.ts`, `src/components/Photo.astro` e `tests/media.test.ts`.
 - Input 1.2, `_source/images/` in sola lettura, tavola fotografica e contratto `photo`. In parallelo con 2.1 e 2.3.
-- [ ] Importare le undici copie previste con nomi inglesi, ritagliare soffitto e barre alle coordinate prescritte e conservare gli originali.
-- [ ] Realizzare il resolver ricorsivo per `/media/` con controllo dei percorsi e import di `ImageMetadata` anche per nuovi upload in sottocartelle.
-- [ ] Implementare gli slot responsive di `Photo` con rapporti, fuochi, limiti, priorità e varianti ottimizzate di `astro:assets`.
-- [ ] Esporre le funzioni di generazione della copertina sociale e dell’icona del sito a partire dalle immagini CMS.
-- [ ] Provare immagine sostituita, estensione maiuscola, percorso mancante, percorso esterno, file troppo piccolo per la copertina e dimensioni intrinseche.
+- [x] Importare le undici copie previste con nomi inglesi, ritagliare soffitto e barre alle coordinate prescritte e conservare gli originali.
+- [x] Realizzare il resolver ricorsivo per `/media/` con controllo dei percorsi e import di `ImageMetadata` anche per nuovi upload in sottocartelle.
+- [x] Implementare gli slot responsive di `Photo` con rapporti, fuochi, limiti, priorità e varianti ottimizzate di `astro:assets`.
+- [x] Esporre le funzioni di generazione della copertina sociale e dell’icona del sito a partire dalle immagini CMS.
+- [x] Provare immagine sostituita, estensione maiuscola, percorso mancante, percorso esterno, file troppo piccolo per la copertina e dimensioni intrinseche.
 - Accettazione con le undici risorse risolte, zero riferimenti runtime a `_source` e interruzione esplicita della build in caso di immagine invalida.
 
 ### 2.3 Sistema grafico · Responsabile interfaccia
 
 - File di competenza `src/styles/{tokens,base,layout,motion}.css`, `src/components/{Action,Closing,Icon,IndexRow}.astro` e `src/scripts/moments.ts`.
 - Input 1.2 e specifica di colore, tipografia, griglia, stati e movimento. In parallelo con 2.1 e 2.2.
-- [ ] Definire i token, i font Latin locali, le scale fluide, i contenitori, gli stili di focus, le liste e i filetti interrotti.
-- [ ] Costruire azione, fascia di chiusura, icone decorative e riga di indice con proprietà tipizzate e testi passati dai chiamanti.
-- [ ] Implementare ingresso, stati CSS e singolo osservatore per gli accenti di Home e Chi sono, con stato completo a JS assente e movimento ridotto.
+- [x] Definire i token, i font Latin locali, le scale fluide, i contenitori, gli stili di focus, le liste e i filetti interrotti.
+- [x] Costruire azione, fascia di chiusura, icone decorative e riga di indice con proprietà tipizzate e testi passati dai chiamanti.
+- [x] Implementare ingresso, stati CSS e singolo osservatore per gli accenti di Home e Chi sono, con stato completo a JS assente e movimento ridotto.
 - Accettazione con controlli accessibili, nessuna dipendenza di animazione, nessun dato editoriale nel CSS o nei componenti e nessuna sezione nascosta in attesa di uno script.
 
 ### 2.4 Layout, navigazione e contatti · Responsabile interfaccia
 
 - File di competenza `src/layouts/SiteLayout.astro`, `src/components/{Header,Footer,ContactLinks}.astro` e `src/scripts/menu.ts`.
 - Input 2.1–2.3 e interfaccia di `Head` concordata con 2.5. In parallelo con 2.5.
-- [ ] Collegare fogli globali, head, skip link, testata, main, slot e footer in un layout condiviso che riceve la chiave della pagina.
-- [ ] Realizzare nav desktop e dialogo mobile con chiusura, focus, stato attivo, ridimensionamento e fallback in flusso senza JS.
-- [ ] Esporre varianti dei recapiti per footer e Contatti con nomi, link e nota di risposta interamente da CMS.
+- [x] Collegare fogli globali, head, skip link, testata, main, slot e footer in un layout condiviso che riceve la chiave della pagina.
+- [x] Realizzare nav desktop e dialogo mobile con chiusura, focus, stato attivo, ridimensionamento e fallback in flusso senza JS.
+- [x] Esporre varianti dei recapiti per footer e Contatti con nomi, link e nota di risposta interamente da CMS.
 - Accettazione con Tab iniziale sul salto, stato del menu annunciato, Esc funzionante, ritorno del focus e assenza di doppia navigazione accessibile.
 
 ### 2.5 Metadati e continuità degli URL · Responsabile SEO
 
 - File di competenza `src/components/Head.astro`, `src/lib/metadata.ts`, `src/pages/robots.txt.ts`, `src/pages/home-page/index.astro` e `tests/metadata.test.ts`.
 - Input 2.1 e 2.2, URL canonico e mappa della specifica. In parallelo con 2.4.
-- [ ] Ricevere la chiave di pagina e generare metadati, canonical, Open Graph, anteprima social e favicon dai dati editoriali e dagli asset ottimizzati.
-- [ ] Serializzare in sicurezza la persona e i quattro servizi collegati, limitando i servizi alla pagina dedicata.
-- [ ] Produrre robots statico e alias di compatibilità con reindirizzamento HTML, link di riserva CMS, canonical della Home e noindex.
+- [x] Ricevere la chiave di pagina e generare metadati, canonical, Open Graph, anteprima social e favicon dai dati editoriali e dagli asset ottimizzati.
+- [x] Serializzare in sicurezza la persona e i quattro servizi collegati, limitando i servizi alla pagina dedicata.
+- [x] Produrre robots statico e alias di compatibilità con reindirizzamento HTML, link di riserva CMS, canonical della Home e noindex.
 - Accettazione con URL assoluti sul dominio finale anche in anteprima, copertina 1200×630, alias escluso e nessun dato strutturato privo di riscontro.
 
 ### 2.6 Integrazione dei contratti · Responsabile integrazione
 
 - File di competenza `tests/contracts.test.ts` e `README.md`. Input 2.1–2.5. Nessuna modifica diretta ai moduli degli altri incaricati.
-- [ ] Verificare che layout, head, foto, azioni, recapiti, dati e route abbiano interfacce compatibili e documentare gli import pubblici per i quattro implementatori.
-- [ ] Eseguire i controlli condivisi e assegnare le correzioni ai rispettivi proprietari prima di congelare le interfacce.
+- [x] Verificare che layout, head, foto, azioni, recapiti, dati e route abbiano interfacce compatibili e documentare gli import pubblici per i quattro implementatori.
+- [x] Eseguire i controlli condivisi e assegnare le correzioni ai rispettivi proprietari prima di congelare le interfacce.
 - Accettazione con test verdi e contratto unico per i lavori di fase 3. Le correzioni condivise tornano al proprietario del modulo e richiedono un nuovo controllo di tutte le pagine coinvolte.
 
 ## 3. Pagine indipendenti e revisioni

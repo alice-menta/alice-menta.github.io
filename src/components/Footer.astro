@@ -1,0 +1,214 @@
+---
+import { getSiteContent } from '../lib/content';
+import { FRAGMENTS, PAGE_KEYS, getNavHref, getPagePath, type PageKey } from '../lib/routes';
+import ContactLinks from './ContactLinks.astro';
+import Icon from './Icon.astro';
+
+export interface Props {
+  currentPage: PageKey;
+}
+
+const { currentPage } = Astro.props;
+const site = getSiteContent();
+
+const navItems = PAGE_KEYS.map((key) => ({
+  key,
+  label: site.nav[key],
+  href: getPagePath(key),
+  isCurrent: key === currentPage,
+}));
+---
+
+<footer class="site-footer surface-paper">
+  <div class="container">
+    <div class="grid site-footer__main">
+      <div class="site-footer__identity col-t-1-4 col-d-1-4">
+        <p class="site-footer__name t-h3">{site.name}</p>
+        <p class="site-footer__role t-note">{site.role}</p>
+      </div>
+
+      <nav class="site-footer__nav col-t-5-8 col-d-5-7" aria-label={site.ui.secondary}>
+        <ul class="site-footer__nav-list">
+          {navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="site-footer__link"
+                aria-current={item.isCurrent ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="site-footer__contacts col-t-1-8 col-d-8-12">
+        <ContactLinks variant="footer" />
+      </div>
+    </div>
+
+    <hr class="rule site-footer__divider" />
+
+    <div class="site-footer__bottom">
+      {site.legalLine && <p class="site-footer__legal t-note">{site.legalLine}</p>}
+
+      <div class="site-footer__utility">
+        <a href={getNavHref('privacy')} class="site-footer__meta-link t-note">
+          {site.nav.privacy}
+        </a>
+
+        <a href={`#${FRAGMENTS.top}`} class="site-footer__meta-link site-footer__back t-note">
+          <span>{site.ui.back}</span>
+          <Icon name="arrow-up" class="site-footer__back-icon" />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-block-start: var(--border-width) solid var(--color-rule);
+    padding-block: var(--space-16); /* 64px */
+  }
+
+  .site-footer__main {
+    align-items: start;
+    row-gap: var(--space-8);
+  }
+
+  .site-footer__identity {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .site-footer__name {
+    color: var(--color-ink);
+  }
+
+  .site-footer__role {
+    color: var(--color-muted);
+    max-inline-size: 32ch;
+  }
+
+  .site-footer__nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .site-footer__link,
+  .site-footer__link:visited {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem; /* 44px */
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    font-weight: 600;
+    line-height: var(--leading-ui);
+    color: var(--color-ink);
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+  }
+
+  .site-footer__link[aria-current='page'] {
+    color: var(--color-rust);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-footer__link:hover {
+      color: var(--color-rust);
+      text-decoration: underline;
+    }
+  }
+
+  .site-footer__link:focus-visible {
+    color: var(--color-rust);
+    text-decoration: underline;
+  }
+
+  /* Desktop 5-7 column placement for secondary nav */
+  @media (min-width: 64rem) {
+    .col-d-5-7 {
+      grid-column: 5 / span 3;
+    }
+  }
+
+  .site-footer__divider {
+    margin-block: var(--space-10) var(--space-6);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    .site-footer__bottom {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .site-footer__utility {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-8);
+    margin-inline-start: auto;
+  }
+
+  @media (max-width: 47.9375rem) {
+    .site-footer__utility {
+      margin-inline-start: 0;
+      justify-content: space-between;
+      inline-size: 100%;
+    }
+  }
+
+  .site-footer__meta-link,
+  .site-footer__meta-link:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 2.75rem;
+    color: var(--color-muted);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.25em;
+    transition:
+      color var(--duration-interaction) var(--ease-interaction),
+      text-decoration-color var(--duration-interaction) var(--ease-interaction);
+  }
+
+  .site-footer__back-icon {
+    color: var(--color-rust);
+    transition: transform var(--duration-interaction) var(--ease-interaction);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-footer__meta-link:hover {
+      color: var(--color-rust);
+      text-decoration-color: currentColor;
+    }
+
+    .site-footer__back:hover .site-footer__back-icon {
+      transform: translateY(-2px);
+    }
+  }
+
+  .site-footer__meta-link:focus-visible {
+    color: var(--color-rust);
+    text-decoration-color: currentColor;
+  }
+</style>

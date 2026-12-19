@@ -1,0 +1,27 @@
+name: Alice Menta
+brand: Alice Menta Beauty Consultant
+role: Clinic Manager, formatrice e consulente
+logo:
+  src: /media/logo.jpg
+  alt: Alice Menta Beauty Consultant
+nav:
+  home: Home
+  about: Chi sono
+  services: Servizi
+  contact: Contatti
+  privacy: Privacy
+ui:
+  skip: Vai al contenuto
+  primary: Navigazione principale
+  secondary: Navigazione a piè di pagina
+  open: Apri menu
+  close: Chiudi menu
+  back: Torna in alto
+  returnHome: Torna alla home
+channels:
+  email: alicementa81@gmail.com
+  phone: "+39 347 30 96 150"
+  emailLabel: Email
+  phoneLabel: Telefono
+  chatLabel: Scrivimi su WhatsApp
+legalLine: ""

@@ -1,0 +1,79 @@
+---
+import { Picture } from 'astro:assets';
+import type { PhotoData } from '../lib/content';
+import {
+  SLOT_CONFIGS,
+  computeCandidateWidths,
+  resolveMediaAsset,
+  type MediaContext,
+  type PhotoPriority,
+  type PhotoSlot,
+} from '../lib/media';
+
+export interface Props {
+  photo: PhotoData;
+  slot: PhotoSlot;
+  priority?: PhotoPriority;
+  context?: MediaContext;
+  class?: string;
+  decorative?: boolean;
+  entrance?: boolean;
+}
+
+const {
+  photo,
+  slot,
+  priority,
+  context,
+  class: className = '',
+  decorative = false,
+  entrance = false,
+} = Astro.props;
+
+const slotConfig = SLOT_CONFIGS[slot];
+const effectivePriority = priority ?? slotConfig.defaultPriority;
+const metadata = await resolveMediaAsset(photo.src, context);
+const widths = computeCandidateWidths(metadata.width, slot);
+
+const loading = effectivePriority === 'lazy' ? 'lazy' : 'eager';
+const decoding = effectivePriority === 'lazy' ? 'async' : 'sync';
+const fetchpriority = effectivePriority === 'hero' ? 'high' : undefined;
+const altText = decorative ? '' : photo.alt;
+
+const styleVars: Record<string, string> = {};
+if (slotConfig.aspect?.desktop) styleVars['--photo-aspect-desktop'] = slotConfig.aspect.desktop;
+if (slotConfig.aspect?.tablet) styleVars['--photo-aspect-tablet'] = slotConfig.aspect.tablet;
+if (slotConfig.aspect?.mobile) styleVars['--photo-aspect-mobile'] = slotConfig.aspect.mobile;
+if (slotConfig.position?.desktop) styleVars['--photo-pos-desktop'] = slotConfig.position.desktop;
+if (slotConfig.position?.tablet) styleVars['--photo-pos-tablet'] = slotConfig.position.tablet;
+if (slotConfig.position?.mobile) styleVars['--photo-pos-mobile'] = slotConfig.position.mobile;
+if (slotConfig.maxWidth?.desktop) styleVars['--photo-max-desktop'] = slotConfig.maxWidth.desktop;
+if (slotConfig.maxWidth?.tablet) styleVars['--photo-max-tablet'] = slotConfig.maxWidth.tablet;
+if (slotConfig.maxWidth?.mobile) styleVars['--photo-max-mobile'] = slotConfig.maxWidth.mobile;
+
+const inlineStyle = Object.entries(styleVars)
+  .map(([k, v]) => `${k}: ${v}`)
+  .join('; ');
+---
+
+<div
+  class:list={['photo-frame', `photo-frame--${slot}`, `photo-frame--${slotConfig.fit}`, className]}
+  style={inlineStyle || undefined}
+  data-photo-slot={slot}
+  data-entrance-media={entrance ? '' : undefined}
+>
+  <Picture
+    src={metadata}
+    alt={altText}
+    widths={widths}
+    sizes={slotConfig.sizes}
+    formats={['avif', 'webp']}
+    fallbackFormat="jpeg"
+    quality={82}
+    loading={loading}
+    decoding={decoding}
+    fetchpriority={fetchpriority}
+    aria-hidden={decorative ? 'true' : undefined}
+    class="photo-frame__img"
+  />
+</div>

@@ -1,0 +1,37 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/motion.css';
+
+import { getSiteContent } from '../lib/content';
+import { FRAGMENTS, type PageKey } from '../lib/routes';
+import Footer from '../components/Footer.astro';
+import Head from '../components/Head.astro';
+import Header from '../components/Header.astro';
+
+export interface Props {
+  page: PageKey;
+  mainClass?: string;
+}
+
+const { page, mainClass } = Astro.props;
+const site = getSiteContent();
+---
+
+<!doctype html>
+<html lang="it">
+  <Head page={page} />
+  <body id={FRAGMENTS.top}>
+    <a class="skip-link" href={`#${FRAGMENTS.main}`}>{site.ui.skip}</a>
+    <Header currentPage={page} />
+    <main id={FRAGMENTS.main} tabindex="-1" class={mainClass}>
+      <slot />
+    </main>
+    <Footer currentPage={page} />
+    <script>
+      import '../scripts/menu';
+      import '../scripts/moments';
+    </script>
+  </body>
+</html>
