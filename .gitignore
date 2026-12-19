@@ -1,0 +1,8 @@
+_source/raw/
+_source/images/
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
