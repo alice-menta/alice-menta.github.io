@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { getHomeContent, getPageSeo, getServicesContent, getSiteContent } from '../src/lib/content';
+import {
+  getHomeContent,
+  getOrderedServices,
+  getPageSeo,
+  getServicesContent,
+  getSiteContent,
+  type ServicesContent,
+  type SiteContent,
+} from '../src/lib/content';
 import {
   THEME_COLOR,
   buildLegacyAliasData,
@@ -7,13 +15,13 @@ import {
   buildRobotsTxt,
   serializeJsonLd,
 } from '../src/lib/metadata';
-import { PAGE_KEYS, SITE_ORIGIN } from '../src/lib/routes';
+import { PAGE_KEYS, SITE_ORIGIN, getContactHrefs } from '../src/lib/routes';
 
 const SAMPLE_ASSETS = {
   ogImagePath: '/_astro/portrait.og.jpg',
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageAlt: getHomeContent().hero.image.alt,
+  ogImageAlt: 'Sample social cover alt text',
   portraitPath: '/_astro/portrait.960.jpg',
   faviconPath: '/favicon.png',
 };
@@ -47,8 +55,10 @@ describe('Metadata, structured data, robots, and legacy alias', () => {
     }
   });
 
-  it('includes Person JSON-LD on every page and limits Service JSON-LD to the services page', () => {
-    const services = getServicesContent();
+  it('derives Person and Service JSON-LD from validated production content and limits Service nodes to services page', () => {
+    const site = getSiteContent();
+    const { phoneE164 } = getContactHrefs(site.channels);
+    const orderedServices = getOrderedServices(getServicesContent());
 
     for (const page of PAGE_KEYS) {
       const model = buildPageMetadata(page, SAMPLE_ASSETS);
@@ -59,10 +69,10 @@ describe('Metadata, structured data, robots, and legacy alias', () => {
       expect(person).toEqual({
         '@type': 'Person',
         '@id': `${SITE_ORIGIN}/#alice`,
-        name: 'Alice Menta',
-        jobTitle: 'Clinic Manager, formatrice e consulente',
-        email: 'alicementa81@gmail.com',
-        telephone: '+393473096150',
+        name: site.name,
+        jobTitle: site.role,
+        email: site.channels.email,
+        telephone: phoneE164,
         url: `${SITE_ORIGIN}/chi-sono/`,
         image: `${SITE_ORIGIN}/_astro/portrait.960.jpg`,
       });
@@ -70,21 +80,17 @@ describe('Metadata, structured data, robots, and legacy alias', () => {
       const serviceNodes = graph.filter((node) => node['@type'] === 'Service');
       if (page === 'services') {
         expect(serviceNodes).toHaveLength(4);
-        expect(serviceNodes.map((s) => s['@id'])).toEqual([
-          `${SITE_ORIGIN}/servizi/#consulenza`,
-          `${SITE_ORIGIN}/servizi/#aula`,
-          `${SITE_ORIGIN}/servizi/#affiancamento`,
-          `${SITE_ORIGIN}/servizi/#studi-medici`,
-        ]);
-        expect(serviceNodes[0]).toEqual({
-          '@type': 'Service',
-          '@id': `${SITE_ORIGIN}/servizi/#consulenza`,
-          url: `${SITE_ORIGIN}/servizi/#consulenza`,
-          name: services.consulting.title,
-          serviceType: services.consulting.title,
-          description: services.consulting.intro,
-          provider: { '@id': `${SITE_ORIGIN}/#alice` },
-        });
+        expect(serviceNodes).toEqual(
+          orderedServices.map((item) => ({
+            '@type': 'Service',
+            '@id': `${SITE_ORIGIN}/servizi/#${item.fragment}`,
+            url: `${SITE_ORIGIN}/servizi/#${item.fragment}`,
+            name: item.data.title,
+            serviceType: item.data.title,
+            description: item.data.intro,
+            provider: { '@id': `${SITE_ORIGIN}/#alice` },
+          }))
+        );
       } else {
         expect(serviceNodes).toHaveLength(0);
       }
@@ -92,6 +98,57 @@ describe('Metadata, structured data, robots, and legacy alias', () => {
       // Never emit deprecated ProfessionalService
       expect(JSON.stringify(graph)).not.toContain('ProfessionalService');
     }
+  });
+
+  it('propagates CMS edits from isolated fixtures into metadata and JSON-LD without altering fragments', () => {
+    const editedSite: SiteContent = {
+      ...getSiteContent(),
+      name: 'Edited Name',
+      brand: 'Edited Brand',
+      role: 'Edited Role',
+      channels: {
+        ...getSiteContent().channels,
+        email: 'edited@example.com',
+        phone: '+39 333 11 22 333',
+      },
+    };
+
+    const baseServices = getServicesContent();
+    const editedServices: ServicesContent = {
+      ...baseServices,
+      consulting: {
+        ...baseServices.consulting,
+        title: 'Custom Consulting Title',
+        intro: 'Custom consulting intro.',
+      },
+    };
+
+    const model = buildPageMetadata('services', SAMPLE_ASSETS, {
+      site: editedSite,
+      services: editedServices,
+      seo: { title: 'Custom Services SEO', description: 'Custom description.' },
+    });
+
+    expect(model.title).toBe('Custom Services SEO');
+    expect(model.openGraph.siteName).toBe('Edited Brand');
+
+    const person = model.jsonLd['@graph'].find((n) => n['@type'] === 'Person');
+    expect(person).toMatchObject({
+      '@id': `${SITE_ORIGIN}/#alice`,
+      name: 'Edited Name',
+      jobTitle: 'Edited Role',
+      email: 'edited@example.com',
+      telephone: '+393331122333',
+    });
+
+    const consulting = model.jsonLd['@graph'].find(
+      (n) => n['@type'] === 'Service' && n['@id'] === `${SITE_ORIGIN}/servizi/#consulenza`
+    );
+    expect(consulting).toMatchObject({
+      name: 'Custom Consulting Title',
+      serviceType: 'Custom Consulting Title',
+      description: 'Custom consulting intro.',
+    });
   });
 
   it('safely escapes HTML-sensitive characters in JSON-LD serialization', () => {
@@ -112,6 +169,7 @@ describe('Metadata, structured data, robots, and legacy alias', () => {
     const alias = buildLegacyAliasData();
     expect(alias.canonical).toBe(`${SITE_ORIGIN}/`);
     expect(alias.targetPath).toBe('/');
+    expect(alias.title).toBe(getHomeContent().seo.title);
     expect(alias.returnHomeLabel).toBe(getSiteContent().ui.returnHome);
   });
 });

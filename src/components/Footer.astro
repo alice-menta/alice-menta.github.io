@@ -186,14 +186,10 @@ const navItems = PAGE_KEYS.map((key) => ({
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: 0.25em;
-    transition:
-      color var(--duration-interaction) var(--ease-interaction),
-      text-decoration-color var(--duration-interaction) var(--ease-interaction);
   }
 
-  .site-footer__back-icon {
+  .site-footer__back :global(.site-footer__back-icon) {
     color: var(--color-rust);
-    transition: transform var(--duration-interaction) var(--ease-interaction);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -201,14 +197,28 @@ const navItems = PAGE_KEYS.map((key) => ({
       color: var(--color-rust);
       text-decoration-color: currentColor;
     }
-
-    .site-footer__back:hover .site-footer__back-icon {
-      transform: translateY(-2px);
-    }
   }
 
   .site-footer__meta-link:focus-visible {
     color: var(--color-rust);
     text-decoration-color: currentColor;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-motion='enhanced']) .site-footer__meta-link {
+      transition:
+        color var(--duration-interaction) var(--ease-interaction),
+        text-decoration-color var(--duration-interaction) var(--ease-interaction);
+    }
+
+    :global(html[data-motion='enhanced']) .site-footer__back :global(.site-footer__back-icon) {
+      transition: transform var(--duration-interaction) var(--ease-interaction);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      :global(html[data-motion='enhanced']) .site-footer__back:hover :global(.site-footer__back-icon) {
+        transform: translateY(-2px);
+      }
+    }
   }
 </style>

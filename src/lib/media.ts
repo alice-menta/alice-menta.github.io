@@ -34,12 +34,28 @@ export interface MediaContext {
 export type MediaModuleLoader = () => Promise<{ default: ImageMetadata }>;
 export type MediaModuleMap = Record<string, MediaModuleLoader>;
 
+export interface SlotBreakpointSizing {
+  /** Base fluid CSS expression (without outer `calc()`), or fixed pixel width */
+  fluidExpr?: string;
+  /** Maximum rendered CSS width at this breakpoint (grid ceiling or slot cap) */
+  maxPx?: number;
+  /** Fixed pixel width when slot is always narrower than its column */
+  fixedPx?: number;
+}
+
 export interface SlotConfig {
   fit: 'cover' | 'contain';
   candidateWidths: readonly number[];
   maxRenderedWidth: number;
   /** Factor to compensate when CSS cover crops a landscape photo into a narrower portrait box */
   cropWidthFactor?: number;
+  /** Default intrinsic aspect ratio used for static `sizes` fallback when metadata is omitted */
+  defaultIntrinsicRatio?: number;
+  sizing: {
+    desktop: SlotBreakpointSizing;
+    tablet: SlotBreakpointSizing;
+    mobile: SlotBreakpointSizing;
+  };
   sizes: string;
   defaultPriority: PhotoPriority;
   aspect?: {
@@ -63,11 +79,66 @@ const STANDARD_WIDTHS = [320, 480, 640, 768, 960, 1200] as const;
 const INSET_WIDTHS = [104, 128, 160, 168, 180, 208, 224] as const;
 const LOGO_WIDTHS = [64, 76, 88, 128, 152, 176] as const;
 
+// Grid-derived fluid span expressions matching src/styles/tokens.css and src/styles/layout.css:
+// Desktop (>=1024px): container = min(100vw - 128px, 1248px), 12 cols, 24px gutter
+const DESKTOP_6_COLS = '50vw - 76px'; // 436px @ 1024px -> 612px @ 1376px+
+const DESKTOP_5_COLS = '(100vw - 104px) * 5 / 12 - 24px'; // 359px @ 1024px -> 506px @ 1376px+
+// Tablet (768px-1023px): container = 100vw - 80px, 8 cols, 20px gutter
+const TABLET_8_COLS = '100vw - 80px'; // 688px @ 768px -> 943px @ 1023px
+const TABLET_4_COLS = '50vw - 50px'; // 334px @ 768px -> 461.5px @ 1023px
+const TABLET_3_COLS = '(100vw - 60px) * 3 / 8 - 20px'; // 245.5px @ 768px -> 341px @ 1023px
+// Mobile (<768px): container = 100vw - 40px
+const MOBILE_FULL = '100vw - 40px'; // 335px @ 375px -> 727px @ 767px
+
+function parseAspectRatio(ratio?: string): number | undefined {
+  if (!ratio) return undefined;
+  const parts = ratio.split('/').map((part) => Number(part.trim()));
+  if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1]) && parts[1] > 0) {
+    return parts[0] / parts[1];
+  }
+  const single = Number(ratio.trim());
+  return Number.isFinite(single) && single > 0 ? single : undefined;
+}
+
+function formatBreakpointSize(
+  bp: SlotBreakpointSizing,
+  cropFactor: number,
+  intrinsicWidth?: number
+): string {
+  if (bp.fixedPx !== undefined) {
+    const effective = intrinsicWidth !== undefined ? Math.min(bp.fixedPx, intrinsicWidth) : bp.fixedPx;
+    return `${Math.round(effective)}px`;
+  }
+
+  const expr = bp.fluidExpr ?? MOBILE_FULL;
+  const scaledExpr = cropFactor > 1.01 ? `(${expr}) * ${cropFactor}` : expr;
+
+  const caps: number[] = [];
+  if (bp.maxPx !== undefined) {
+    caps.push(Math.round(bp.maxPx * cropFactor));
+  }
+  if (intrinsicWidth !== undefined) {
+    caps.push(Math.round(intrinsicWidth));
+  }
+
+  if (caps.length > 0) {
+    const cap = Math.min(...caps);
+    return `min(calc(${scaledExpr}), ${cap}px)`;
+  }
+
+  return `calc(${scaledExpr})`;
+}
+
 export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
   logo: {
     fit: 'contain',
     candidateWidths: LOGO_WIDTHS,
     maxRenderedWidth: 88,
+    sizing: {
+      desktop: { fixedPx: 88 },
+      tablet: { fixedPx: 76 },
+      mobile: { fixedPx: 64 },
+    },
     sizes: '(min-width: 1024px) 88px, (min-width: 768px) 76px, 64px',
     defaultPriority: 'logo',
     maxWidth: {
@@ -79,10 +150,17 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
   portrait: {
     fit: 'cover',
     candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 688,
-    // 1280x853 (3:2) cropped to 7:8 on desktop loses horizontal pixels; account for ~1.71x crop scale
+    maxRenderedWidth: 943,
+    // 1280x853 (3:2) cropped to 7:8 on desktop loses horizontal pixels; account for ~1.72x crop scale
     cropWidthFactor: 1.72,
-    sizes: '(min-width: 1024px) min(82vw, 1050px), (min-width: 768px) 688px, calc(100vw - 40px)',
+    defaultIntrinsicRatio: 1280 / 853,
+    sizing: {
+      desktop: { fluidExpr: DESKTOP_6_COLS, maxPx: 612 },
+      tablet: { fluidExpr: TABLET_8_COLS },
+      mobile: { fluidExpr: MOBILE_FULL },
+    },
+    sizes:
+      '(min-width: 1024px) min(calc((50vw - 76px) * 1.72), 1053px), (min-width: 768px) calc(100vw - 80px), calc((100vw - 40px) * 1.2)',
     defaultPriority: 'hero',
     aspect: {
       desktop: '7 / 8',
@@ -98,8 +176,15 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
   reception: {
     fit: 'cover',
     candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 506,
-    sizes: '(min-width: 1024px) 506px, (min-width: 768px) 245px, calc(100vw - 40px)',
+    maxRenderedWidth: 727,
+    defaultIntrinsicRatio: 1,
+    sizing: {
+      desktop: { fluidExpr: DESKTOP_5_COLS, maxPx: 506 },
+      tablet: { fluidExpr: TABLET_3_COLS },
+      mobile: { fluidExpr: MOBILE_FULL },
+    },
+    sizes:
+      '(min-width: 1024px) min(calc(((100vw - 104px) * 5 / 12 - 24px) * 1.25), 633px), (min-width: 768px) calc(((100vw - 60px) * 3 / 8 - 20px) * 1.25), calc(100vw - 40px)',
     defaultPriority: 'lazy',
     aspect: {
       desktop: '4 / 5',
@@ -115,8 +200,14 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
   lecture: {
     fit: 'contain',
     candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 612,
-    sizes: '(min-width: 1024px) 612px, (min-width: 768px) 600px, calc(100vw - 40px)',
+    maxRenderedWidth: 727,
+    sizing: {
+      desktop: { fluidExpr: DESKTOP_6_COLS, maxPx: 612 },
+      tablet: { fluidExpr: TABLET_8_COLS, maxPx: 600 },
+      mobile: { fluidExpr: MOBILE_FULL },
+    },
+    sizes:
+      '(min-width: 1024px) min(calc(50vw - 76px), 612px), (min-width: 768px) min(calc(100vw - 80px), 600px), calc(100vw - 40px)',
     defaultPriority: 'hero',
     aspect: {
       desktop: '1 / 1',
@@ -133,6 +224,11 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
     fit: 'contain',
     candidateWidths: INSET_WIDTHS,
     maxRenderedWidth: 160,
+    sizing: {
+      desktop: { fixedPx: 160 },
+      tablet: { fixedPx: 128 },
+      mobile: { fixedPx: 104 },
+    },
     sizes: '(min-width: 1024px) 160px, (min-width: 768px) 128px, 104px',
     defaultPriority: 'lazy',
     maxWidth: {
@@ -144,8 +240,15 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
   arch: {
     fit: 'cover',
     candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 688,
-    sizes: '(min-width: 1024px) 506px, (min-width: 768px) 688px, calc(100vw - 40px)',
+    maxRenderedWidth: 943,
+    defaultIntrinsicRatio: 1,
+    sizing: {
+      desktop: { fluidExpr: DESKTOP_5_COLS, maxPx: 506 },
+      tablet: { fluidExpr: TABLET_8_COLS },
+      mobile: { fluidExpr: MOBILE_FULL },
+    },
+    sizes:
+      '(min-width: 1024px) min(calc(((100vw - 104px) * 5 / 12 - 24px) * 1.25), 633px), (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)',
     defaultPriority: 'hero',
     aspect: {
       desktop: '4 / 5',
@@ -162,7 +265,13 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
     fit: 'contain',
     candidateWidths: STANDARD_WIDTHS,
     maxRenderedWidth: 400,
-    sizes: '(min-width: 1024px) 400px, (min-width: 768px) 334px, min(calc(100vw - 40px), 400px)',
+    sizing: {
+      desktop: { fluidExpr: DESKTOP_5_COLS, maxPx: 400 },
+      tablet: { fluidExpr: TABLET_4_COLS, maxPx: 400 },
+      mobile: { fluidExpr: MOBILE_FULL, maxPx: 400 },
+    },
+    sizes:
+      '(min-width: 1024px) min(calc((100vw - 104px) * 5 / 12 - 24px), 400px), (min-width: 768px) min(calc(50vw - 50px), 400px), min(calc(100vw - 40px), 400px)',
     defaultPriority: 'lazy',
     maxWidth: {
       desktop: '25rem',
@@ -174,6 +283,11 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
     fit: 'contain',
     candidateWidths: INSET_WIDTHS,
     maxRenderedWidth: 224,
+    sizing: {
+      desktop: { fixedPx: 224 },
+      tablet: { fixedPx: 180 },
+      mobile: { fixedPx: 168 },
+    },
     sizes: '(min-width: 1024px) 224px, (min-width: 768px) 180px, 168px',
     defaultPriority: 'lazy',
     maxWidth: {
@@ -185,8 +299,15 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
   entrance: {
     fit: 'cover',
     candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 612,
-    sizes: '(min-width: 1024px) 612px, (min-width: 768px) 334px, calc(100vw - 40px)',
+    maxRenderedWidth: 727,
+    defaultIntrinsicRatio: 1962 / 2048,
+    sizing: {
+      desktop: { fluidExpr: DESKTOP_6_COLS, maxPx: 612 },
+      tablet: { fluidExpr: TABLET_4_COLS },
+      mobile: { fluidExpr: MOBILE_FULL },
+    },
+    sizes:
+      '(min-width: 1024px) min(calc(50vw - 76px), 612px), (min-width: 768px) calc((50vw - 50px) * 1.2), calc(100vw - 40px)',
     defaultPriority: 'lazy',
     aspect: {
       desktop: '5 / 4',
@@ -203,7 +324,13 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
     fit: 'contain',
     candidateWidths: STANDARD_WIDTHS,
     maxRenderedWidth: 416,
-    sizes: '(min-width: 1024px) 416px, (min-width: 768px) 334px, min(calc(100vw - 40px), 416px)',
+    sizing: {
+      desktop: { fluidExpr: DESKTOP_5_COLS, maxPx: 416 },
+      tablet: { fluidExpr: TABLET_4_COLS, maxPx: 416 },
+      mobile: { fluidExpr: MOBILE_FULL, maxPx: 416 },
+    },
+    sizes:
+      '(min-width: 1024px) min(calc((100vw - 104px) * 5 / 12 - 24px), 416px), (min-width: 768px) min(calc(50vw - 50px), 416px), min(calc(100vw - 40px), 416px)',
     defaultPriority: 'lazy',
     aspect: {
       desktop: '1 / 1',
@@ -220,15 +347,62 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
     fit: 'contain',
     candidateWidths: STANDARD_WIDTHS,
     maxRenderedWidth: 612,
-    sizes: '(min-width: 1024px) 612px, (min-width: 768px) 612px, calc(100vw - 40px)',
+    sizing: {
+      desktop: { fluidExpr: DESKTOP_6_COLS, maxPx: 612 },
+      tablet: { fluidExpr: TABLET_8_COLS, maxPx: 612 },
+      mobile: { fluidExpr: MOBILE_FULL, maxPx: 612 },
+    },
+    sizes:
+      '(min-width: 1024px) min(calc(50vw - 76px), 612px), (min-width: 768px) min(calc(100vw - 80px), 612px), min(calc(100vw - 40px), 612px)',
     defaultPriority: 'hero',
     maxWidth: {
       desktop: '38.25rem',
       tablet: '38.25rem',
-      mobile: '100%',
+      mobile: '38.25rem',
     },
   },
 };
+
+/**
+ * Computes responsive `sizes` from actual grid spans, margins, slot caps,
+ * cover-crop compensation, and the image's intrinsic width limit.
+ */
+export function computeSlotSizes(
+  slot: PhotoSlot,
+  intrinsic?: Pick<ImageMetadata, 'width' | 'height'>
+): string {
+  const config = SLOT_CONFIGS[slot];
+  const imgRatio =
+    intrinsic && intrinsic.height > 0
+      ? intrinsic.width / intrinsic.height
+      : config.defaultIntrinsicRatio;
+
+  const cropFactorFor = (aspectStr?: string): number => {
+    if (config.fit !== 'cover' || !imgRatio) return 1;
+    const boxRatio = parseAspectRatio(aspectStr);
+    if (!boxRatio || imgRatio <= boxRatio) return 1;
+    return Math.ceil((imgRatio / boxRatio) * 100) / 100;
+  };
+
+  const intrinsicWidth = intrinsic?.width;
+  const desktopSize = formatBreakpointSize(
+    config.sizing.desktop,
+    cropFactorFor(config.aspect?.desktop),
+    intrinsicWidth
+  );
+  const tabletSize = formatBreakpointSize(
+    config.sizing.tablet,
+    cropFactorFor(config.aspect?.tablet),
+    intrinsicWidth
+  );
+  const mobileSize = formatBreakpointSize(
+    config.sizing.mobile,
+    cropFactorFor(config.aspect?.mobile),
+    intrinsicWidth
+  );
+
+  return `(min-width: 1024px) ${desktopSize}, (min-width: 768px) ${tabletSize}, ${mobileSize}`;
+}
 
 export class MediaResolutionError extends Error {
   readonly mediaPath: string;
@@ -372,10 +546,19 @@ export async function resolveMediaAsset(
     }
 
     const meta = mod?.default;
+    // Inspect the `src` property descriptor without invoking Astro's tracked `meta.src` getter,
+    // which would otherwise mark the unoptimized source file as directly referenced in dist/_astro/.
+    const srcDescriptor =
+      meta && typeof meta === 'object' ? Object.getOwnPropertyDescriptor(meta, 'src') : undefined;
+    const hasValidSrc =
+      srcDescriptor !== undefined &&
+      (typeof srcDescriptor.get === 'function' ||
+        (typeof srcDescriptor.value === 'string' && srcDescriptor.value.length > 0));
+
     if (
       !meta ||
       typeof meta !== 'object' ||
-      typeof meta.src !== 'string' ||
+      !hasValidSrc ||
       typeof meta.width !== 'number' ||
       typeof meta.height !== 'number' ||
       meta.width <= 0 ||

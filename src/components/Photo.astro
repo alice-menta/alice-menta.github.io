@@ -4,6 +4,7 @@ import type { PhotoData } from '../lib/content';
 import {
   SLOT_CONFIGS,
   computeCandidateWidths,
+  computeSlotSizes,
   resolveMediaAsset,
   type MediaContext,
   type PhotoPriority,
@@ -34,13 +35,17 @@ const slotConfig = SLOT_CONFIGS[slot];
 const effectivePriority = priority ?? slotConfig.defaultPriority;
 const metadata = await resolveMediaAsset(photo.src, context);
 const widths = computeCandidateWidths(metadata.width, slot);
+const sizes = computeSlotSizes(slot, metadata);
 
 const loading = effectivePriority === 'lazy' ? 'lazy' : 'eager';
 const decoding = effectivePriority === 'lazy' ? 'async' : 'sync';
 const fetchpriority = effectivePriority === 'hero' ? 'high' : undefined;
 const altText = decorative ? '' : photo.alt;
 
-const styleVars: Record<string, string> = {};
+const styleVars: Record<string, string> = {
+  '--photo-intrinsic-w': `${metadata.width}px`,
+  '--photo-intrinsic-h': `${metadata.height}px`,
+};
 if (slotConfig.aspect?.desktop) styleVars['--photo-aspect-desktop'] = slotConfig.aspect.desktop;
 if (slotConfig.aspect?.tablet) styleVars['--photo-aspect-tablet'] = slotConfig.aspect.tablet;
 if (slotConfig.aspect?.mobile) styleVars['--photo-aspect-mobile'] = slotConfig.aspect.mobile;
@@ -66,7 +71,7 @@ const inlineStyle = Object.entries(styleVars)
     src={metadata}
     alt={altText}
     widths={widths}
-    sizes={slotConfig.sizes}
+    sizes={sizes}
     formats={['avif', 'webp']}
     fallbackFormat="jpeg"
     quality={82}

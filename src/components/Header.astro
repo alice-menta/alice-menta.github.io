@@ -85,7 +85,7 @@ const navItems = PAGE_KEYS.map((key) => ({
               class="mobile-menu__link"
               aria-current={item.isCurrent ? 'page' : undefined}
             >
-              <span>{item.label}</span>
+              <span class="mobile-menu__label">{item.label}</span>
               {item.isContact && <Icon name="arrow-up-right" class="mobile-menu__arrow" />}
             </a>
           </li>
@@ -117,13 +117,6 @@ const navItems = PAGE_KEYS.map((key) => ({
     align-items: center;
     min-block-size: 2.75rem;
     text-decoration: none;
-    transition: transform var(--duration-logo) var(--ease-interaction);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .site-header__brand:hover {
-      transform: scale(1.02);
-    }
   }
 
   /* Inline navigation (visible at all widths without JS, desktop-only after JS enhancement) */
@@ -185,9 +178,8 @@ const navItems = PAGE_KEYS.map((key) => ({
     background-color: var(--color-rust);
   }
 
-  .site-nav__arrow {
+  .site-nav__link :global(.site-nav__arrow) {
     color: var(--color-rust);
-    transition: transform var(--duration-interaction) var(--ease-interaction);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -198,10 +190,6 @@ const navItems = PAGE_KEYS.map((key) => ({
 
     .site-nav__link--contact:hover {
       color: var(--color-rust-deep);
-    }
-
-    .site-nav__link--contact:hover .site-nav__arrow {
-      transform: translate(2px, -2px);
     }
   }
 
@@ -258,8 +246,26 @@ const navItems = PAGE_KEYS.map((key) => ({
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .mobile-menu[open] {
-      animation: menu-open var(--duration-menu) var(--ease-entrance) both;
+    :global(html[data-motion='enhanced']) .site-header__brand {
+      transition: transform var(--duration-logo) var(--ease-interaction);
+    }
+
+    :global(html[data-motion='enhanced']) .site-nav__link :global(.site-nav__arrow) {
+      transition: transform var(--duration-interaction) var(--ease-interaction);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      :global(html[data-motion='enhanced']) .site-header__brand:hover {
+        transform: scale(1.02);
+      }
+
+      :global(html[data-motion='enhanced']) .site-nav__link--contact:hover :global(.site-nav__arrow) {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    :global(html[data-motion='enhanced']) .mobile-menu[open] {
+      animation: menu-open var(--duration-menu) var(--ease-entrance) backwards;
     }
 
     @keyframes menu-open {
@@ -336,11 +342,25 @@ const navItems = PAGE_KEYS.map((key) => ({
     text-decoration: none;
   }
 
-  .mobile-menu__link[aria-current='page'] {
-    color: var(--color-rust);
+  .mobile-menu__label {
+    position: relative;
+    display: inline-block;
   }
 
-  .mobile-menu__arrow {
+  .mobile-menu__link[aria-current='page'] {
+    color: var(--color-ink);
+  }
+
+  .mobile-menu__link[aria-current='page'] .mobile-menu__label::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -0.25rem;
+    block-size: 2px;
+    background-color: var(--color-rust);
+  }
+
+  .mobile-menu__link :global(.mobile-menu__arrow) {
     color: var(--color-rust);
   }
 </style>

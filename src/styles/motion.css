@@ -1,8 +1,15 @@
-/* Motion system — progressive enhancement with complete final state by default */
+/* Motion system — progressive enhancement with complete static final state by default.
+   All animations, transitions, smooth scrolling, and hover/press transforms are gated
+   behind successful JS enhancement (`html[data-motion='enhanced']`) and
+   `prefers-reduced-motion: no-preference`. */
 
-/* 1. Common one-shot entrance on page load (no JS, font, or scroll wait) */
+/* 1. Common one-shot entrance on page load + smooth scrolling (enhanced + no-preference only) */
 
 @media (prefers-reduced-motion: no-preference) {
+  html[data-motion='enhanced'] {
+    scroll-behavior: smooth;
+  }
+
   @keyframes entrance-text {
     from {
       opacity: 0.8;
@@ -23,72 +30,68 @@
     }
   }
 
-  [data-entrance] {
-    animation: entrance-text var(--duration-entrance) var(--ease-entrance) both;
+  /* Use `backwards` fill so completed entrance animations never mask hover/press transforms */
+  html[data-motion='enhanced'] [data-entrance] {
+    animation: entrance-text var(--duration-entrance) var(--ease-entrance) backwards;
   }
 
-  [data-entrance-action] {
-    animation: entrance-text var(--duration-action-in) var(--ease-entrance) 70ms both;
+  html[data-motion='enhanced'] [data-entrance-action] {
+    animation: entrance-text var(--duration-action-in) var(--ease-entrance) 70ms backwards;
   }
 
-  [data-entrance-media] .photo-frame__img {
+  html[data-motion='enhanced'] [data-entrance-media] .photo-frame__img {
     transform-origin: center;
-    animation: entrance-media var(--duration-media-in) var(--ease-entrance) both;
+    animation: entrance-media var(--duration-media-in) var(--ease-entrance) backwards;
   }
 }
 
-/* 2. Home moment: 48px rust stroke along the start of each answer rule
-   Default (no-JS or reduced motion): final visible state already applied */
+/* 2. Home moment: 48px rust stroke starting immediately after the interrupted rule's gap.
+   Default (no-JS or reduced motion): final visible state already applied with no transform. */
 
 .index-row__accent {
   position: absolute;
   inset-block-start: 0;
-  inset-inline-start: 0;
-  inline-size: 3rem; /* 48px */
+  inset-inline-start: calc(var(--split-at) + (var(--split-gap) / 2));
+  inline-size: min(3rem, calc(100% - var(--split-at) - (var(--split-gap) / 2)));
   block-size: 2px;
   background-color: var(--color-rust);
-  transform-origin: left center;
-  transform: scaleX(1);
-}
-
-@media (min-width: 48rem) {
-  .index-row__accent {
-    inset-inline-start: calc(50% + (var(--gutter) / 2));
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-moment='home-directory'][data-moment-state='pending'] .index-row__accent {
+  html[data-motion='enhanced'] [data-moment='home-directory'][data-moment-state='pending'] .index-row__accent {
+    transform-origin: left center;
     transform: scaleX(0);
   }
 
-  [data-moment='home-directory'][data-moment-state='active'] .index-row__accent {
+  html[data-motion='enhanced'] [data-moment='home-directory'][data-moment-state='active'] .index-row__accent {
+    transform-origin: left center;
     transform: scaleX(1);
     transition: transform var(--duration-directory) var(--ease-entrance);
     transition-delay: calc(var(--moment-index, 0) * 70ms);
   }
 }
 
-/* 3. About moment: 3 principles shift sequentially from ink to rust
-   Default (no-JS or reduced motion): final rust emphasis already applied */
+/* 3. About moment: 3 principles shift sequentially from ink to rust.
+   Default (no-JS or reduced motion): final rust emphasis already applied. */
 
 [data-moment='about-vision'] [data-moment-item] {
   color: var(--color-rust);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-moment='about-vision'][data-moment-state='pending'] [data-moment-item] {
+  html[data-motion='enhanced'] [data-moment='about-vision'][data-moment-state='pending'] [data-moment-item] {
     color: var(--color-ink);
   }
 
-  [data-moment='about-vision'][data-moment-state='active'] [data-moment-item] {
+  html[data-motion='enhanced'] [data-moment='about-vision'][data-moment-state='active'] [data-moment-item] {
     color: var(--color-rust);
     transition: color var(--duration-vision) var(--ease-entrance);
     transition-delay: calc(var(--moment-index, 0) * 120ms);
   }
 }
 
-/* 4. Services moment: :target draws a 64px rust underline below the chapter H2 */
+/* 4. Services moment: :target reveals a 64px rust underline below the chapter H2.
+   Default (no-JS or reduced motion): instant static bar with no transform or animation. */
 
 .service-chapter__heading {
   position: relative;
@@ -100,18 +103,17 @@
   inline-size: 4rem; /* 64px */
   block-size: 2px;
   margin-block-start: var(--space-3);
-  background-color: var(--color-rust);
-  transform-origin: left center;
-  transform: scaleX(0);
+  background-color: transparent;
 }
 
 .service-chapter:target .service-chapter__heading::after {
-  transform: scaleX(1);
+  background-color: var(--color-rust);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .service-chapter:target .service-chapter__heading::after {
-    animation: target-underline var(--duration-target) var(--ease-entrance) both;
+  html[data-motion='enhanced'] .service-chapter:target .service-chapter__heading::after {
+    transform-origin: left center;
+    animation: target-underline var(--duration-target) var(--ease-entrance) backwards;
   }
 
   @keyframes target-underline {
@@ -124,7 +126,7 @@
   }
 }
 
-/* 5. Reduced motion override: disable transforms, transitions, animations, smooth scroll */
+/* 5. Reduced motion override: disable transitions, animations, and smooth scrolling */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -134,9 +136,8 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }

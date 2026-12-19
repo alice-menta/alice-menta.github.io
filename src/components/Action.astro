@@ -68,10 +68,6 @@ const classes = ['action', `action--${variant}`, className];
     border-radius: var(--radius-control);
     border: 0;
     text-decoration: none;
-    transition:
-      background-color var(--duration-interaction) var(--ease-interaction),
-      color var(--duration-interaction) var(--ease-interaction),
-      transform var(--duration-interaction) var(--ease-interaction);
   }
 
   .action--primary,
@@ -115,20 +111,14 @@ const classes = ['action', `action--${variant}`, className];
     text-underline-offset: 0.25em;
   }
 
-  .action__icon {
-    transition: transform var(--duration-interaction) var(--ease-interaction);
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .action--primary:hover {
       background-color: var(--color-rust-deep);
-      transform: translateY(-2px);
     }
 
     .action--inverse:hover {
       background-color: var(--color-stone);
       color: var(--color-rust-deep);
-      transform: translateY(-2px);
     }
 
     .action--secondary:hover {
@@ -138,27 +128,47 @@ const classes = ['action', `action--${variant}`, className];
     .action--secondary:hover .action__label {
       text-decoration-thickness: 2px;
     }
-
-    .action--secondary:hover .action__icon {
-      transform: translateX(3px);
-    }
-
-    .action--secondary:hover .icon--arrow-up-right {
-      transform: translate(2px, -2px);
-    }
-
-    .action--secondary:hover .icon--arrow-down {
-      transform: translateY(3px);
-    }
   }
 
   .action--secondary:focus-visible .action__label {
     text-decoration-thickness: 2px;
   }
 
-  .action--primary:active,
-  .action--inverse:active {
-    transform: translateY(1px);
-    transition-duration: var(--duration-press);
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-motion='enhanced']) .action {
+      transition:
+        background-color var(--duration-interaction) var(--ease-interaction),
+        color var(--duration-interaction) var(--ease-interaction),
+        transform var(--duration-interaction) var(--ease-interaction);
+    }
+
+    :global(html[data-motion='enhanced']) .action :global(.action__icon) {
+      transition: transform var(--duration-interaction) var(--ease-interaction);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      :global(html[data-motion='enhanced']) .action--primary:hover,
+      :global(html[data-motion='enhanced']) .action--inverse:hover {
+        transform: translateY(-2px);
+      }
+
+      :global(html[data-motion='enhanced']) .action--secondary:hover :global(.action__icon) {
+        transform: translateX(3px);
+      }
+
+      :global(html[data-motion='enhanced']) .action--secondary:hover :global(.icon--arrow-up-right) {
+        transform: translate(2px, -2px);
+      }
+
+      :global(html[data-motion='enhanced']) .action--secondary:hover :global(.icon--arrow-down) {
+        transform: translateY(3px);
+      }
+    }
+
+    :global(html[data-motion='enhanced']) .action--primary:active,
+    :global(html[data-motion='enhanced']) .action--inverse:active {
+      transform: translateY(1px);
+      transition-duration: var(--duration-press);
+    }
   }
 </style>

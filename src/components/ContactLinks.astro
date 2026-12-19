@@ -111,9 +111,6 @@ const hrefs = getContactHrefs(channels);
     text-decoration-color: var(--color-rule);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
-    transition:
-      color var(--duration-interaction) var(--ease-interaction),
-      text-decoration-color var(--duration-interaction) var(--ease-interaction);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -174,16 +171,12 @@ const hrefs = getContactHrefs(channels);
     inset-inline: 0;
     inset-block-end: -1px;
     block-size: 2px;
-    background-color: var(--color-rust);
-    transform-origin: left center;
-    transform: scaleX(0);
-    transition: transform var(--duration-contact-rule) var(--ease-interaction);
+    background-color: transparent;
   }
 
-  .contact-links__arrow {
+  .contact-links__value :global(.contact-links__arrow) {
     color: var(--color-rust);
     align-self: center;
-    transition: transform var(--duration-interaction) var(--ease-interaction);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -192,15 +185,7 @@ const hrefs = getContactHrefs(channels);
     }
 
     .contact-links__value:hover::after {
-      transform: scaleX(1);
-    }
-
-    .contact-links__value:hover .contact-links__arrow {
-      transform: translateX(3px);
-    }
-
-    .contact-links__value:hover .contact-links__arrow--diagonal {
-      transform: translate(3px, -3px);
+      background-color: var(--color-rust);
     }
   }
 
@@ -209,7 +194,44 @@ const hrefs = getContactHrefs(channels);
   }
 
   .contact-links__value:focus-visible::after {
-    transform: scaleX(1);
+    background-color: var(--color-rust);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-motion='enhanced']) .contact-links__footer-link {
+      transition:
+        color var(--duration-interaction) var(--ease-interaction),
+        text-decoration-color var(--duration-interaction) var(--ease-interaction);
+    }
+
+    :global(html[data-motion='enhanced']) .contact-links__value::after {
+      background-color: var(--color-rust);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform var(--duration-contact-rule) var(--ease-interaction);
+    }
+
+    :global(html[data-motion='enhanced']) .contact-links__value:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    :global(html[data-motion='enhanced']) .contact-links__value :global(.contact-links__arrow) {
+      transition: transform var(--duration-interaction) var(--ease-interaction);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      :global(html[data-motion='enhanced']) .contact-links__value:hover::after {
+        transform: scaleX(1);
+      }
+
+      :global(html[data-motion='enhanced']) .contact-links__value:hover :global(.contact-links__arrow) {
+        transform: translateX(3px);
+      }
+
+      :global(html[data-motion='enhanced']) .contact-links__value:hover :global(.contact-links__arrow--diagonal) {
+        transform: translate(3px, -3px);
+      }
+    }
   }
 
   .contact-links__reply {

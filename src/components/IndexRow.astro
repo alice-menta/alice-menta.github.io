@@ -50,7 +50,6 @@ const {
     text-decoration: none;
     color: var(--color-ink);
     min-block-size: 3.5rem;
-    transition: transform var(--duration-interaction) var(--ease-interaction);
   }
 
   .index-row__link:visited {
@@ -74,12 +73,10 @@ const {
     text-decoration-color: transparent;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
-    transition: text-decoration-color var(--duration-interaction) var(--ease-interaction);
   }
 
-  .index-row__arrow {
+  .index-row__link :global(.index-row__arrow) {
     color: var(--color-rust);
-    transition: transform var(--duration-interaction) var(--ease-interaction);
   }
 
   @media (min-width: 48rem) {
@@ -108,24 +105,54 @@ const {
 
     .index-row__answer {
       grid-column: 7 / span 6;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: baseline;
+    }
+
+    .index-row__title {
+      grid-column: 1 / span 5; /* Desktop columns 7-11 */
+    }
+
+    .index-row__answer :global(.index-row__arrow) {
+      grid-column: 6 / span 1; /* Desktop column 12 */
+      justify-self: end;
+      align-self: center;
     }
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .index-row__link:hover {
-      transform: translateY(-2px);
-    }
-
     .index-row__link:hover .index-row__title {
       text-decoration-color: currentColor;
-    }
-
-    .index-row__link:hover .index-row__arrow {
-      transform: translateX(3px);
     }
   }
 
   .index-row__link:focus-visible .index-row__title {
     text-decoration-color: currentColor;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-motion='enhanced']) .index-row__link {
+      transition: transform var(--duration-interaction) var(--ease-interaction);
+    }
+
+    :global(html[data-motion='enhanced']) .index-row__title {
+      transition: text-decoration-color var(--duration-interaction) var(--ease-interaction);
+    }
+
+    :global(html[data-motion='enhanced']) .index-row__link :global(.index-row__arrow) {
+      transition: transform var(--duration-interaction) var(--ease-interaction);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      :global(html[data-motion='enhanced']) .index-row__link:hover {
+        transform: translateY(-2px);
+      }
+
+      :global(html[data-motion='enhanced']) .index-row__link:hover :global(.index-row__arrow) {
+        transform: translateX(3px);
+      }
+    }
   }
 </style>

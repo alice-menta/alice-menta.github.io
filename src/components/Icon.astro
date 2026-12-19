@@ -12,9 +12,10 @@ export type IconName =
 export interface Props {
   name: IconName;
   class?: string;
+  [key: string]: unknown;
 }
 
-const { name, class: className = '' } = Astro.props;
+const { name, class: className = '', ...rest } = Astro.props;
 ---
 
 <svg
@@ -29,6 +30,7 @@ const { name, class: className = '' } = Astro.props;
   stroke-linejoin="round"
   aria-hidden="true"
   focusable="false"
+  {...rest}
 >
   {name === 'arrow-right' && (
     <>
@@ -75,8 +77,8 @@ const { name, class: className = '' } = Astro.props;
   {name === 'minus' && <path d="M4 10H16" />}
 </svg>
 
-<style>
-  .icon {
+<style is:global>
+  :where(.icon) {
     display: inline-block;
     inline-size: 1.25rem;
     block-size: 1.25rem;
