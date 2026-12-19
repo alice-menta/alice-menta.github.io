@@ -66,6 +66,13 @@
   }
 }
 
+@media (48rem <= width < 64rem) {
+  /* Narrow three-column heading: balancing strands "con" on its own line. */
+  .training-example__heading .target-heading {
+    text-wrap: pretty;
+  }
+}
+
 @media (min-width: 64rem) {
   .training-example .training-example__heading,
   .training-example .training-example__intro,
