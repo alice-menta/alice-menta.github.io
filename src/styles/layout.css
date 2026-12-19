@@ -1,79 +1,3 @@
-/* Grid, surfaces, container, and interrupted rules */
-
-.container {
-  inline-size: min(100% - (var(--page-margin) * 2), var(--container-max));
-  margin-inline: auto;
-}
-
-/* Surface tones */
-
-.surface-paper {
-  --surface-bg: var(--color-paper);
-  --surface-fg: var(--color-ink);
-  --surface-muted: var(--color-muted);
-  --surface-accent: var(--color-rust);
-  --surface-accent-hover: var(--color-rust-deep);
-  --focus-color: var(--color-rust);
-  background-color: var(--surface-bg);
-  color: var(--surface-fg);
-}
-
-.surface-stone {
-  --surface-bg: var(--color-stone);
-  --surface-fg: var(--color-ink);
-  --surface-muted: var(--color-muted);
-  --surface-accent: var(--color-rust);
-  --surface-accent-hover: var(--color-rust-deep);
-  --focus-color: var(--color-rust);
-  background-color: var(--surface-bg);
-  color: var(--surface-fg);
-}
-
-.surface-brand {
-  --surface-bg: var(--color-brand-surface);
-  --surface-fg: var(--color-ink);
-  --surface-muted: var(--color-muted);
-  --surface-accent: var(--color-rust);
-  --surface-accent-hover: var(--color-rust-deep);
-  --focus-color: var(--color-rust);
-  background-color: var(--surface-bg);
-  color: var(--surface-fg);
-}
-
-.surface-rust {
-  --surface-bg: var(--color-rust);
-  --surface-fg: var(--color-paper);
-  --surface-muted: var(--color-paper);
-  --surface-accent: var(--color-paper);
-  --surface-accent-hover: var(--color-stone);
-  --focus-color: var(--color-paper);
-  background-color: var(--surface-bg);
-  color: var(--surface-fg);
-}
-
-/* Sections and vertical rhythm */
-
-.section {
-  padding-block: var(--section-pad-y);
-}
-
-.section--hero {
-  padding-block: var(--space-10) var(--section-pad-y);
-}
-
-@media (min-width: 64rem) {
-  .section--hero {
-    min-block-size: calc(100svh - var(--header-height));
-    display: flex;
-    align-items: center;
-    padding-block: var(--space-12);
-  }
-
-  .section--hero > .container {
-    inline-size: min(100% - (var(--page-margin) * 2), var(--container-max));
-  }
-}
-
 /* Responsive construction grid: 4 cols (<768), 8 cols (768-1023), 12 cols (>=1024) */
 
 .grid {
@@ -141,49 +65,28 @@
   margin-block-start: var(--rhythm-action);
 }
 
-/* Interrupted horizontal rule — pure CSS, zero generated text content
-   Mobile: 12px gap at 3/4 width
-   Tablet: 20px gap aligned to column gutter (default 50% for 4+4)
-   Desktop: 24px gap aligned to column gutter (default 50% for 6+6) */
 
-.split-rule {
-  position: relative;
-  display: block;
-  inline-size: 100%;
-  block-size: var(--border-width);
-  --split-gap: 0.75rem; /* 12px on mobile */
-  --split-at: 75%;
-  background-image: linear-gradient(
-    to right,
-    var(--rule-color, var(--color-rule)) 0,
-    var(--rule-color, var(--color-rule)) calc(var(--split-at) - (var(--split-gap) / 2)),
-    transparent calc(var(--split-at) - (var(--split-gap) / 2)),
-    transparent calc(var(--split-at) + (var(--split-gap) / 2)),
-    var(--rule-color, var(--color-rule)) calc(var(--split-at) + (var(--split-gap) / 2)),
-    var(--rule-color, var(--color-rule)) 100%
-  );
-  background-size: 100% 1px;
-  background-repeat: no-repeat;
+.container {
+  inline-size: min(100% - var(--page-margin) * 2, var(--container-max));
+  margin-inline: auto;
 }
-
+.surface-paper { --surface-bg: var(--color-paper); --target-bg: var(--color-stone); }
+.surface-stone { --surface-bg: var(--color-stone); --target-bg: var(--color-paper); }
+.surface-brand { --surface-bg: var(--color-brand-surface); --target-bg: var(--color-stone); }
+.surface-paper, .surface-stone, .surface-brand { background: var(--surface-bg); }
+.section { padding-block: var(--section-pad-y); }
+.section--hero { padding-block: var(--space-6) var(--section-pad-y); }
+.hero-grid { align-items: center; row-gap: var(--space-6); }
+.hero-grid .photo-frame { justify-self: center; }
 @media (min-width: 48rem) {
-  .split-rule {
-    --split-gap: var(--gutter);
-    --split-at: var(--split-at-tablet, 50%);
-  }
+  .hero-grid { row-gap: var(--space-8); }
 }
-
 @media (min-width: 64rem) {
-  .split-rule {
-    --split-gap: var(--gutter);
-    --split-at: var(--split-at-desktop, 50%);
+  .section--hero {
+    display: grid;
+    align-items: center;
+    min-block-size: calc(min(100svh, 56.25rem) - var(--header-height));
+    padding-block: var(--space-12);
   }
-}
-
-/* Continuous 1px hairline divider */
-
-.rule {
-  border: 0;
-  border-block-start: var(--border-width) solid var(--color-rule);
-  margin: 0;
+  .hero-grid .photo-frame { justify-self: end; }
 }

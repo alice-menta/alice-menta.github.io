@@ -1,0 +1,55 @@
+---
+import ContactLinks from './ContactLinks.astro';
+import { getContactContent } from '../lib/content';
+import { encodeContactPayload } from '../lib/contact-payload';
+import { FRAGMENTS } from '../lib/routes';
+
+interface Props { prompt: string }
+const { prompt } = Astro.props;
+const { title, caution, channels, copy, fallback, error } = getContactContent();
+const { emailLabel, phoneLabel, chatLabel, reply } = channels;
+---
+<section id={FRAGMENTS.contact} tabindex="-1" class="section surface-stone" aria-labelledby="contact-heading">
+  <div class="container grid">
+    <div class="stack col-d-1-5">
+      <h2 id="contact-heading" class="target-heading">{title}</h2>
+      <p class="t-lead">{prompt}</p>
+      <p>{caution}</p>
+    </div>
+    <div class="col-d-7-12 contact-mount" data-contact={encodeContactPayload(channels)} data-contact-error={error} data-contact-chat={chatLabel ? '' : undefined}>
+      <p data-contact-fallback>{fallback}</p>
+      <template>
+        <ContactLinks channels={{ emailLabel, phoneLabel, chatLabel, reply }} {copy} />
+      </template>
+      <p role="status" aria-live="polite" aria-atomic="true" data-contact-status></p>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/contacts';
+</script>
+<style>
+  .contact-mount :global(address) { font-style: normal; }
+  .contact-mount { min-inline-size: 0; }
+  :global(.contact-channels) { display: grid; gap: var(--space-8); }
+  :global(.contact-channel) {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+  .contact-mount :global(.contact-value) {
+    font: 450 var(--text-contact)/1.2 var(--font-serif);
+    user-select: text;
+  }
+  [data-contact-status]:not(:empty) { margin-block-start: var(--space-4); }
+  @media (scripting: enabled) {
+    .contact-mount[data-contact], .contact-mount:has(:global(address)) { min-block-size: 16rem; }
+    .contact-mount[data-contact-chat]:is([data-contact], :has(:global(address))) { min-block-size: 20rem; }
+  }
+  @media (48rem <= width < 64rem) {
+    :global(.contact-channel) { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+    :global(.contact-channel p) { grid-column: 1 / -1; }
+    :global(.contact-channel .command) { grid-column: 2; grid-row: 2; }
+  }
+</style>

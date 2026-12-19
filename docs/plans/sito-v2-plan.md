@@ -5,60 +5,61 @@
 ### 1.1 Perimetro e migrazione
 
 - Responsabile unico dell’integrazione per tutta la fase 1, comprese le correzioni condivise. Astra verifica in lettura. Input [specifica](../design/design-spec.md), [testi](../design/copy.md), [modello](../design/content-model.md), [piano v1 archiviato](archivio/sito-v1-plan.md), tre revisioni e codice v1.
-- [ ] Registrare i risultati iniziali con la versione Node di `.nvmrc`, installazione da lockfile, `npm run check`, `npm test`, `npm run build` e `npm run test:e2e`, distinguendo difetti preesistenti e verifiche ancora aperte.
-- [ ] Conservare Astro statico senza framework UI, TypeScript strict, base `/`, slash finale, `site` uguale a `https://www.alicementabeautyconsultant.com`, GitHub Pages con Actions esistente e assenza di `public/CNAME` fino al cambio DNS.
-- [ ] Confrontare i dati correnti con le fonti e salvaguardare gli aggiornamenti editoriali confermati prima di ritirare i moduli v1, senza modificare `_source`, archivio e revisioni.
+- [x] Registrati in `docs/dev-notes.md` i tentativi iniziali con Node 26 disponibile: installazione da lockfile bloccata dal compilatore in uso e dal registro npm, quattro comandi bloccati a monte. Verifica con Node 24 di `.nvmrc` ancora aperta.
+- [x] Conservare Astro statico senza framework UI, TypeScript strict, base `/`, slash finale, `site` uguale a `https://www.alicementabeautyconsultant.com`, GitHub Pages con Actions esistente e assenza di `public/CNAME` fino al cambio DNS.
+- [x] Confrontare i dati correnti con le fonti e salvaguardare gli aggiornamenti editoriali confermati prima di ritirare i moduli v1, senza modificare `_source`, archivio e revisioni.
 - Accettazione con piano di migrazione coerente con le decisioni KEEP, ADAPT e REWRITE e nessuna installazione di framework o librerie di animazione.
 
 ### 1.2 Dati, CMS e destinazioni
 
 - File di competenza `.pages.yml`, `src/content/**`, `src/lib/{content,routes}.ts`, `tests/content.test.ts`. Input 1.1.
-- [ ] Trasferire la configurazione integrale e i sei blocchi YAML in `site.yml`, `guide.yml`, `center.yml`, `clinic.yml`, `training.yml` e `contact.yml`, migrando i valori reali dei recapiti nella sola sorgente prevista.
-- [ ] Adattare loader e schemi stretti con cache di build, errori privi di dati personali, normalizzazione dei facoltativi e validazione delle liste e di ogni oggetto annidato.
-- [ ] Centralizzare chiavi, URL, frammenti, alias, ordine delle attività e dei formati, risoluzione della durata e provenienza di etichette, immagini, alt, SEO e nomi accessibili.
-- [ ] Provare con dati isolati campi assenti e imprevisti, modifiche del CMS, recapiti invalidi o duplicati in altri campi, liste riordinate, nomi lunghi, durate specifiche e disattivazione di chat, risposta e riga legale.
+- [x] Trasferire la configurazione integrale e i sei blocchi YAML in `site.yml`, `guide.yml`, `center.yml`, `clinic.yml`, `training.yml` e `contact.yml`, migrando i valori reali dei recapiti nella sola sorgente prevista.
+- [x] Adattare loader e schemi stretti con cache di build, errori privi di dati personali, normalizzazione dei facoltativi e validazione delle liste e di ogni oggetto annidato.
+- [x] Centralizzare chiavi, URL, frammenti, alias, ordine delle attività e dei formati, risoluzione della durata e provenienza di etichette, immagini, alt, SEO e nomi accessibili.
+- [x] Provare con dati isolati campi assenti e imprevisti, modifiche del CMS, recapiti invalidi o duplicati in altri campi, liste riordinate, nomi lunghi, durate specifiche e disattivazione di chat, risposta e riga legale.
 - Accettazione con corrispondenza ricorsiva tra schema, sei file e moduli, zero testi italiani nei componenti e nessun URL derivato da titoli modificabili.
 
 ### 1.3 Immagini, griglia e collegamenti
 
 - File di competenza `src/lib/{media,dist-media}.ts`, `src/components/{Photo,Icon,Action}.astro`, `src/styles/{tokens,base,layout,motion}.css` e `tests/media.test.ts`. Input 1.2.
-- [ ] Preservare resolver ricorsivo, controllo del case, cache senza attivare il getter tracciato, conversioni Astro, pulizia degli originali e sostituibilità delle immagini, mantenendo le copie già ritagliate.
-- [ ] Rendere obbligatorio il contesto documento e campo di ogni foto, aggiornare i nove slot usati, misure fluide, rapporti, fuochi, limiti intrinseci e priorità, ricavare cover e ritratto da `guide.profile.image`.
-- [ ] Aggiornare le scale responsive, i tre font locali, le superfici e le azioni mantenendo le griglie verificate e il centraggio dei pulsanti su più righe.
-- [ ] Sostituire tutti i divisori orizzontali con spazi e superfici ed eliminare filetti interrotti, bordi sotto i link, tratti di destinazione e vecchie animazioni anche negli stili locali.
-- [ ] Preparare lo stile condiviso dei link testuali con sottolineatura permanente sul solo testo, freccia, visitato, hover, focus, ritorno a capo e colori forzati, comprese le pagine di riserva.
-- [ ] Provare con fixture upload nuovo, mancante, minuscolo, estensione mista e copertina insufficiente, verificando larghezze e limiti anche tra i breakpoint.
+- [x] Preservare resolver ricorsivo, controllo del case, cache senza attivare il getter tracciato, conversioni Astro, pulizia degli originali e sostituibilità delle immagini, mantenendo le copie già ritagliate.
+- [x] Rendere obbligatorio il contesto documento e campo di ogni foto, aggiornare i nove slot usati, misure fluide, rapporti, fuochi, limiti intrinseci e priorità, ricavare cover e ritratto da `guide.profile.image`.
+- [x] Aggiornare le scale responsive, i tre font locali, le superfici e le azioni mantenendo le griglie verificate e il centraggio dei pulsanti su più righe.
+- [x] Sostituire tutti i divisori orizzontali con spazi e superfici ed eliminare filetti interrotti, bordi sotto i link, tratti di destinazione e vecchie animazioni anche negli stili locali.
+- [x] Preparare lo stile condiviso e il componente `TextLink` per i link testuali con sottolineatura permanente sul solo testo, freccia, visitato, hover, focus, ritorno a capo e colori forzati, comprese le pagine di riserva.
+- [x] Provare con fixture upload nuovo, mancante, minuscolo, estensione mista e copertina insufficiente, verificando larghezze e limiti anche tra i breakpoint.
 - Accettazione con dati editoriali separati dalla resa, nessun inventario fisso imposto alle foto future e link riconoscibili già a riposo e in monocromia.
 
 ### 1.4 Recapiti e prova di assenza in produzione
 
 - File di competenza `src/lib/contact-payload.ts`, `src/components/{ContactSection,ContactLinks,PrivacyNote}.astro`, `src/scripts/contacts.ts`, `tests/{contacts,dist-contacts}.test.ts`, `scripts/check-dist-contacts.mjs` e `package.json`. Input 1.2–1.3.
-- [ ] Ritirare la produzione diretta di href in `routes.ts`, footer, contatti e privacy e generare solo lato build la tupla versionata con valori, prefissi e chat opzionale codificata integralmente in Base64 UTF-8.
-- [ ] Realizzare l’unica sezione locale `#parliamone` con invito contestuale, cautela, fallback visibile, template inerte, area di stato e attributo codificato, senza duplicati in fondo alla pagina.
+- [x] Ritirare la produzione diretta di href in `routes.ts`, footer, contatti e privacy e generare solo lato build la tupla versionata con valori, prefissi e chat opzionale codificata integralmente in Base64 UTF-8.
+- [x] Realizzare l’unica sezione locale `#parliamone` con invito contestuale, cautela, fallback visibile, template inerte, area di stato e attributo codificato, senza duplicati in fondo alla pagina.
 - [ ] Ricostruire lato client link nativi validati e testo selezionabile con `wbr` dopo la chiocciola, freccia non comprimibile, istruzioni ed errori da CMS e promessa di risposta limitata all’email.
 - [ ] Attivare i comandi di copia solo con API disponibile, verificare dato esatto, risposta positiva, rifiuto, ripetizione, conservazione del focus e selezione manuale.
-- [ ] Testare codifica e decodifica, tupla corrotta, prefisso difforme, API mancanti e assenza dei prefissi nel JS compilato, senza dipendenze da menu e movimento.
-- [ ] Aggiungere il controllo ricorsivo della specifica in coda a `npm run build` dopo Astro, con errore bloccante per output assente, incompleto o contaminato e senza modificare il workflow Actions.
-- [ ] Dimostrare che il controllo fallisce su fixture isolate con email, numeri in più grafie, schemi e dominio vietati anche in bundle minificati, mappe, XML, file annidati senza estensione e binari.
+- [x] Testare codifica e decodifica, tupla corrotta, prefisso difforme, API mancanti e assenza dei prefissi nel JS compilato, senza dipendenze da menu e movimento.
+- [x] Aggiungere il controllo ricorsivo della specifica in coda a `npm run build` dopo Astro, con errore bloccante per output assente, incompleto o contaminato e senza modificare il workflow Actions.
+- [x] Dimostrare che il controllo fallisce su fixture isolate con email, numeri in più grafie, schemi e dominio vietati anche in bundle minificati, mappe, XML, file annidati senza estensione e binari.
 - Accettazione con diagnostica senza valori, prova negativa riproducibile, fallback senza recapiti e nessun controllo condizionato all’esistenza di una build precedente.
 
 ### 1.5 Layout, alias e metadati
 
 - File di competenza `astro.config.mjs`, `src/pages/**`, `src/layouts/SiteLayout.astro`, `src/components/{Header,Footer,Head,LegacyAlias,Timing}.astro`, `src/scripts/{menu,moments}.ts`, `src/lib/metadata.ts`, `tests/{contracts,metadata}.test.ts` e `tests/e2e/**`. Input 1.2–1.4.
-- [ ] Far comporre da `src/pages/index.astro` la vista Guide e da `src/pages/[slug].astro` con `getStaticPaths` le altre tre viste e i quattro alias, ritirando le vecchie route concorrenti.
-- [ ] Predisporre i quattro moduli vista della matrice con aperture e destinazioni CMS reali, CSS locali e composizione minima compilabile per verificare la struttura condivisa prima del passaggio di proprietà.
-- [ ] Montare nel layout azione locale anche su telefono, skip link, menu, slot di pagina, recapiti con `prompt` della pagina, nota privacy solo nella guida e footer comune.
+- [x] Far comporre da `src/pages/index.astro` la vista Guide e da `src/pages/[slug].astro` con `getStaticPaths` le altre tre viste e i quattro alias, ritirando le vecchie route concorrenti.
+- [x] Predisporre i quattro moduli vista della matrice con aperture e destinazioni CMS reali, CSS locali e composizione minima compilabile per verificare la struttura condivisa prima del passaggio di proprietà.
+- [x] Montare nel layout azione locale anche su telefono, skip link, menu, slot di pagina, recapiti con `prompt` della pagina, nota privacy solo nella guida e footer comune.
 - [ ] Correggere ripristino del focus sugli hash locali nel dialogo e provare apertura, Esc, ridimensionamento, navigazione indietro e fallback senza `matchMedia`.
-- [ ] Conservare ingresso progressivo e soglia reale 0,25 per il singolo osservatore, sostituire i tratti con accenti tipografici e mantenere ogni contenuto leggibile a movimento ridotto.
+- [x] Conservare ingresso progressivo e soglia reale 0,25 per il singolo osservatore, sostituire i tratti con accenti tipografici e mantenere ogni contenuto leggibile a movimento ridotto.
 - [ ] Implementare alias statici con refresh, destinazioni corrette anche senza JS, link CMS, noindex, canonical, inoltro selettivo dei vecchi frammenti e filtro positivo della sitemap.
-- [ ] Aggiornare Head, robots, anteprime e grafo con Person su ogni pagina canonica e quattro Service solo nella guida, eliminando email, telefono e riferimenti di contatto anche dai tipi e dalle asserzioni precedenti.
-- [ ] Rimuovere componenti, stili e test obsoleti delle quattro pagine v1, trasferendo le verifiche pertinenti nei contratti condivisi e nel nuovo harness basato su `tests/e2e/chrome.mjs`.
+- [x] Aggiornare Head, robots, anteprime e grafo con Person su ogni pagina canonica e quattro Service solo nella guida, eliminando email, telefono e riferimenti di contatto anche dai tipi e dalle asserzioni precedenti.
+- [x] Rimuovere componenti, stili e test obsoleti delle quattro pagine v1, trasferendo le verifiche pertinenti nei contratti condivisi e nel nuovo harness basato su `tests/e2e/chrome.mjs`.
 - Accettazione con otto documenti HTML distinti, quattro soli canonical indicizzabili, comandi verdi e nessuna dipendenza residua dalle route v1 salvo la compatibilità.
+- Verifiche ancora aperte: installazione con Node 24, build completa, scansione del nuovo `dist/`, prove in Chrome dei recapiti, del menu e degli alias. Riscontri isolati e causa del blocco in `docs/dev-notes.md`.
 
 ### 1.6 Revisione Astra e congelamento
 
 - File in lettura quelli di fase 1. Il responsabile unico aggiorna `docs/dev-notes.md` e `README.md` per la futura implementazione. Input build completa della struttura comune e rapporti di test.
-- [ ] Documentare proprietà, import, contratti di viste e componenti, slot e priorità, ID riservati, hook di movimento, registro degli alias e sequenza dei test.
+- [x] Documentare proprietà, import, contratti di viste e componenti, slot e priorità, ID riservati, hook di movimento, registro degli alias e sequenza dei test.
 - [ ] Consegnare ad Astra schermate a 375×812, 768×1024 e 1440×900 di testata, menu applicabile, testo e link multilinea, recapiti con e senza JS, privacy, footer e link di riserva.
 - [ ] Verificare con Astra focus e Tab successivo, leggibilità dei canali, differenza tra link e separazioni, soglia del movimento, output della scansione e assenza di dati esposti negli artefatti.
 - [ ] Correggere i difetti condivisi, ripetere verifiche e schermate interessate e congelare i contratti prima di consegnare le viste.
@@ -81,9 +82,9 @@
 ### 2.2 Guida e profilo · A
 
 - File esclusivi della riga A. Input `guide`, attività ordinate, formati, sito e specifica.
-- [ ] Comporre scelta immediata delle tre attività accanto alla conversazione, confronto dei quattro formati, durata, profilo con ritratto e formazione aperta.
-- [ ] Collegare azione locale, frammenti del confronto, profilo e studi, attivare i due accenti tipografici e lasciare al layout recapiti e informativa.
-- [ ] Provare modifica dei nomi delle attività, dei titoli dei formati e dell’ordine delle tappe, mantenendo invariati link, hash e priorità della sola conversazione.
+- [x] Comporre scelta immediata delle tre attività accanto alla conversazione, confronto dei quattro formati, durata, profilo con ritratto e formazione aperta.
+- [x] Collegare azione locale, frammenti del confronto, profilo e studi, attivare i due accenti tipografici e lasciare al layout recapiti e informativa.
+- [x] Provare modifica dei nomi delle attività, dei titoli dei formati e dell’ordine delle tappe, mantenendo invariati link, hash e priorità della sola conversazione.
 - Accettazione con i tre ingressi nella prima composizione, dati di formazione fedeli alla fonte e percorso breve per chi conosce già Alice.
 
 ### 2.3 Revisione Astra · Guida
@@ -96,9 +97,9 @@
 ### 2.4 Dalla cabina alla reception · B
 
 - File esclusivi della riga B. Input `center` e contratti comuni.
-- [ ] Comporre apertura con arco, proposta rimasta aperta, gesti dei due ruoli, fotografia del banco e domanda sul valore delle proposte e dei percorsi acquistati.
-- [ ] Distinguere il colloquio con il titolare, il lavoro in aula e l’affiancamento, mostrare durata, firma, link al confronto e al profilo e azione locale.
-- [ ] Testare ordine di lettura, priorità, limiti di crop, liste modificate e durata specifica o comune con fixture.
+- [x] Comporre apertura con arco, proposta rimasta aperta, gesti dei due ruoli, fotografia del banco e domanda sul valore delle proposte e dei percorsi acquistati.
+- [x] Distinguere il colloquio con il titolare, il lavoro in aula e l’affiancamento, mostrare durata, firma, link al confronto e al profilo e azione locale.
+- [x] Testare ordine di lettura, priorità, limiti di crop, liste modificate e durata specifica o comune con fixture.
 - Accettazione con esempio riconoscibile e nessuna promessa di incremento delle vendite.
 
 ### 2.5 Revisione Astra · Centri
@@ -111,9 +112,9 @@
 ### 2.6 Dal medico alla reception · C
 
 - File esclusivi della riga C. Input `clinic` e contratti comuni.
-- [ ] Comporre studio, esempio organizzativo e domanda clinica, verifica e fotografia di ascolto senza presentare Alice come medico.
-- [ ] Esporre lavoro in studio, limiti della parte online, durata, ruoli e azione verso il suggerimento di contatto pertinente.
-- [ ] Provare ordine delle due responsabilità, titoli lunghi, immagine sostitutiva piccola, destinazioni e dati della durata.
+- [x] Comporre studio, esempio organizzativo e domanda clinica, verifica e fotografia di ascolto senza presentare Alice come medico.
+- [x] Esporre lavoro in studio, limiti della parte online, durata, ruoli e azione verso il suggerimento di contatto pertinente.
+- [x] Provare ordine delle due responsabilità, titoli lunghi, immagine sostitutiva piccola, destinazioni e dati della durata.
 - Accettazione con distinzione esplicita tra formazione del personale e decisioni mediche e nessuna richiesta di dati sanitari.
 
 ### 2.7 Revisione Astra · Studi
@@ -126,9 +127,9 @@
 ### 2.8 Dall’aula al lavoro · D
 
 - File esclusivi della riga D. Input `training` e contratti comuni.
-- [ ] Costruire apertura con lezione, esercizio sul prezzo, domanda da provare al lavoro e criterio di verifica con inserto della prima fila.
-- [ ] Esporre destinatari, modalità d’aula, costruzione del programma, tempi, qualifica documentata e azione verso la richiesta sul corso.
-- [ ] Provare riordino del programma, titolo lungo, durata, priorità della sola lezione e limite intrinseco del piccolo inserto.
+- [x] Costruire apertura con lezione, esercizio sul prezzo, domanda da provare al lavoro e criterio di verifica con inserto della prima fila.
+- [x] Esporre destinatari, modalità d’aula, costruzione del programma, tempi, qualifica documentata e azione verso la richiesta sul corso.
+- [x] Provare riordino del programma, titolo lungo, durata, priorità della sola lezione e limite intrinseco del piccolo inserto.
 - Accettazione con percorso utilizzabile da chi commissiona il corso, senza catalogo fittizio o durata presunta.
 
 ### 2.9 Revisione Astra · Formazione

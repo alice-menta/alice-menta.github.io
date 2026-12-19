@@ -1,0 +1,51 @@
+seo:
+  title: Alice Menta | Consulenza e formazione in estetica
+  description: Lavoro con centri estetici, studi medico-estetici e società di formazione. Scopri come affianco chi gestisce il team, accoglie le persone e propone percorsi.
+hero:
+  title: Consulenza e formazione nel mondo dell’estetica
+  intro: Sono Alice Menta. Lavoro con chi gestisce un centro o uno studio, con chi accoglie clienti e pazienti e con chi progetta corsi per queste persone.
+  question: Dove lavori?
+  image:
+    src: /media/conversation.jpg
+    alt: Alice conversa con la persona seduta di fronte a lei e accompagna le parole con un gesto della mano.
+method:
+  title: Quando serve un corso e quando conviene lavorare sul campo?
+  intro: Prima di scegliere, raccontami un episodio. Se una cliente esce con un dubbio, mi interessa sapere in quale momento è nato e chi ha avuto l’occasione di ascoltarlo.
+  consulting:
+    title: Consulenza individuale
+    text: Se devi decidere da dove partire, ci incontriamo online o di persona. Analizziamo la tua attività, fissiamo le priorità e prepariamo un piano d’azione. Poi verifichiamo insieme come procede.
+  classroom:
+    title: Formazione in aula
+    text: Se vuoi che il team faccia pratica insieme, possiamo lavorare nel tuo centro o in un’aula condivisa con professioniste di altre strutture. Confrontiamo modi diversi di affrontare la stessa situazione.
+  onsite:
+    title: Affiancamento in struttura
+    text: Se in aula è tutto chiaro e poi al banco qualcosa si perde, vengo da te. Osservo un passaggio di lavoro e ti do un suggerimento che puoi provare subito.
+  medical:
+    title: Formazione per studi medici
+    text: Affianco il medico e il personale direttamente in studio. Possiamo dedicare gli incontri online alla strategia e all’organizzazione del lavoro.
+timing:
+  title: Quanto dura il percorso?
+  text: Per darti un’indicazione sui tempi ho bisogno di capire su cosa vuoi lavorare, chi sarà coinvolto e quanto spazio avete a disposizione. Possiamo parlarne già nel primo scambio.
+profile:
+  title: Cosa porto dall’attività di Clinic Manager in aula
+  intro: Ho imparato che spiegare bene un percorso e accorgersi che la persona davanti a te è ancora incerta sono due competenze diverse. Nella gestione di un centro mi servono entrambe.
+  text: Per questo in aula parto da quello che ho vissuto e provato sul lavoro. Mi piace fermarmi sul momento in cui una persona esita. A volte la cosa più utile che possiamo fare è lasciarle il tempo di scegliere.
+  principle: Sapere, saper fare, saper essere.
+  trainingLink: Vai alla mia formazione
+  image:
+    src: /media/portrait.jpg
+    alt: Alice Menta sorride davanti agli scaffali di prodotti di un centro estetico.
+education:
+  title: La mia formazione
+  items:
+    - title: Vendita e consulenza
+      text: Dopo il diploma al Liceo Linguistico Giuridico-Economico G. Parini ho seguito i corsi interni ed esterni del Metodo Figurella sulla gestione dell’attività e sulla vendita.
+    - title: Accoglienza e lavoro di squadra
+      text: Con lo Studio Dalla Dea ho studiato consulenza, leadership, comunicazione e gestione del team. Alla Beauty Training Academy ho approfondito la vendita, l’accoglienza, l’organizzazione e il metodo Insights®.
+    - title: Gestione di una struttura
+      text: Ho frequentato il Master in Leadership for Business People, con un lavoro sul public speaking, sulla gestione del team e sul lean management. In parallelo ho studiato tecnologie, cosmetici, tecniche e protocolli in ambito medico-estetico.
+    - title: Progettazione e conduzione dei corsi
+      text: Ho conseguito il Master in Formazione Formatori presso l’Università Mercatorum. Alla Stefano Santori Academy ho ottenuto la certificazione Practitioner PNL e approfondito il public speaking avanzato e la gestione dell’aula.
+    - title: Coaching
+      text: Oggi sono anche Professione Coach e NLP Certified Coach. Il coaching mi aiuta a capire che cosa una persona desidera cambiare nel proprio modo di lavorare.
+prompt: Raccontami cosa succede durante una giornata di lavoro e quale passaggio vorresti rendere più semplice.

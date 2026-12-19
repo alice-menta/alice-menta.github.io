@@ -1,6 +1,9 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { PAGE_KEYS, SITE_ORIGIN, getPagePath } from './src/lib/routes.ts';
+
+const canonicalPaths = new Set(PAGE_KEYS.map(getPagePath));
 import { pruneUnusedDistMedia } from './src/lib/dist-media.ts';
 
 const pruneUnusedMediaIntegration = {
@@ -17,13 +20,13 @@ const pruneUnusedMediaIntegration = {
 };
 
 export default defineConfig({
-  site: 'https://www.alicementabeautyconsultant.com',
+  site: SITE_ORIGIN,
   base: '/',
   output: 'static',
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => new URL(page).pathname !== '/home-page/',
+      filter: (page) => canonicalPaths.has(new URL(page).pathname),
     }),
     pruneUnusedMediaIntegration,
   ],

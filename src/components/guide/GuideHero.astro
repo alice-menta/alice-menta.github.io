@@ -1,0 +1,34 @@
+---
+import Photo from '../Photo.astro';
+import TextLink from '../TextLink.astro';
+import { contentFile, getAudiences, type GuideContent } from '../../lib/content';
+import { FRAGMENTS } from '../../lib/routes';
+
+interface Props { hero: GuideContent['hero'] }
+const { hero } = Astro.props;
+---
+<section class="section section--hero surface-paper" aria-labelledby="guide-title">
+  <div class="container grid hero-grid">
+    <div class="guide-hero-copy col-d-1-6">
+      <div class="stack prose">
+        <h1 id="guide-title" data-entrance>{hero.title}</h1>
+        <p class="t-lead" data-entrance>{hero.intro}</p>
+      </div>
+      <nav id={FRAGMENTS.contexts} tabindex="-1" aria-labelledby="guide-contexts">
+        <h2 class="guide-question target-heading" id="guide-contexts">{hero.question}</h2>
+        <ul class="plain-list guide-contexts" role="list">
+          {getAudiences().map(({ href, label }) => (
+            <li><TextLink {href} {label} /></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+    <Photo
+      photo={hero.image}
+      slot="conversation"
+      context={{ document: contentFile('guide'), field: 'hero.image' }}
+      class="col-d-7-12"
+      entrance
+    />
+  </div>
+</section>

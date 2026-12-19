@@ -1,0 +1,10 @@
+---
+import { getTiming } from '../lib/content';
+import type { PageKey } from '../lib/routes';
+interface Props { page: PageKey }
+const timing = getTiming(Astro.props.page);
+---
+<div class="prose">
+  <h3>{timing.title}</h3>
+  <p>{timing.text}</p>
+</div>

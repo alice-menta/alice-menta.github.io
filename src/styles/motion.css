@@ -1,143 +1,33 @@
-/* Motion system — progressive enhancement with complete static final state by default.
-   All animations, transitions, smooth scrolling, and hover/press transforms are gated
-   behind successful JS enhancement (`html[data-motion='enhanced']`) and
-   `prefers-reduced-motion: no-preference`. */
-
-/* 1. Common one-shot entrance on page load + smooth scrolling (enhanced + no-preference only) */
-
 @media (prefers-reduced-motion: no-preference) {
-  html[data-motion='enhanced'] {
-    scroll-behavior: smooth;
+  html[data-motion="enhanced"][data-entrance] [data-entrance] {
+    animation: enter-text 420ms var(--ease-entrance) backwards;
   }
-
-  @keyframes entrance-text {
-    from {
-      opacity: 0.8;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  html[data-motion="enhanced"][data-entrance] [data-entrance-media] img {
+    animation: enter-photo 620ms var(--ease-entrance) backwards;
   }
-
-  @keyframes entrance-media {
-    from {
-      transform: scale(1.025);
-    }
-    to {
-      transform: scale(1);
-    }
-  }
-
-  /* Use `backwards` fill so completed entrance animations never mask hover/press transforms */
-  html[data-motion='enhanced'] [data-entrance] {
-    animation: entrance-text var(--duration-entrance) var(--ease-entrance) backwards;
-  }
-
-  html[data-motion='enhanced'] [data-entrance-action] {
-    animation: entrance-text var(--duration-action-in) var(--ease-entrance) 70ms backwards;
-  }
-
-  html[data-motion='enhanced'] [data-entrance-media] .photo-frame__img {
-    transform-origin: center;
-    animation: entrance-media var(--duration-media-in) var(--ease-entrance) backwards;
-  }
-}
-
-/* 2. Home moment: 48px rust stroke starting immediately after the interrupted rule's gap.
-   Default (no-JS or reduced motion): final visible state already applied with no transform. */
-
-.index-row__accent {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: calc(var(--split-at) + (var(--split-gap) / 2));
-  inline-size: min(3rem, calc(100% - var(--split-at) - (var(--split-gap) / 2)));
-  block-size: 2px;
-  background-color: var(--color-rust);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html[data-motion='enhanced'] [data-moment='home-directory'][data-moment-state='pending'] .index-row__accent {
-    transform-origin: left center;
-    transform: scaleX(0);
-  }
-
-  html[data-motion='enhanced'] [data-moment='home-directory'][data-moment-state='active'] .index-row__accent {
-    transform-origin: left center;
-    transform: scaleX(1);
-    transition: transform var(--duration-directory) var(--ease-entrance);
-    transition-delay: calc(var(--moment-index, 0) * 70ms);
-  }
-}
-
-/* 3. About moment: 3 principles shift sequentially from ink to rust.
-   Default (no-JS or reduced motion): final rust emphasis already applied. */
-
-[data-moment='about-vision'] [data-moment-item] {
-  color: var(--color-rust);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html[data-motion='enhanced'] [data-moment='about-vision'][data-moment-state='pending'] [data-moment-item] {
+  html[data-motion="enhanced"] [data-moment-state="pending"] [data-moment-item] {
     color: var(--color-ink);
   }
-
-  html[data-motion='enhanced'] [data-moment='about-vision'][data-moment-state='active'] [data-moment-item] {
-    color: var(--color-rust);
-    transition: color var(--duration-vision) var(--ease-entrance);
-    transition-delay: calc(var(--moment-index, 0) * 120ms);
+  html[data-motion="enhanced"] [data-moment-state="active"] [data-moment-item] {
+    animation: accent-text 320ms var(--ease-entrance) calc(var(--moment-index, 0) * 100ms) backwards;
+  }
+  html[data-motion="enhanced"] [data-menu-dialog][open] {
+    animation: enter-dialog 180ms var(--ease-entrance) backwards;
   }
 }
-
-/* 4. Services moment: :target reveals a 64px rust underline below the chapter H2.
-   Default (no-JS or reduced motion): instant static bar with no transform or animation. */
-
-.service-chapter__heading {
-  position: relative;
-}
-
-.service-chapter__heading::after {
-  content: '';
-  display: block;
-  inline-size: 4rem; /* 64px */
-  block-size: 2px;
-  margin-block-start: var(--space-3);
-  background-color: transparent;
-}
-
-.service-chapter:target .service-chapter__heading::after {
-  background-color: var(--color-rust);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html[data-motion='enhanced'] .service-chapter:target .service-chapter__heading::after {
-    transform-origin: left center;
-    animation: target-underline var(--duration-target) var(--ease-entrance) backwards;
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html[data-motion="enhanced"] :is(.text-link .icon, .action, .brand-link img) {
+    transition: transform 160ms var(--ease-interaction);
   }
-
-  @keyframes target-underline {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
+  html[data-motion="enhanced"] .text-link:hover .icon--arrow-right { transform: translateX(3px); }
+  html[data-motion="enhanced"] .text-link:hover .icon--arrow-down { transform: translateY(3px); }
+  html[data-motion="enhanced"] .text-link:hover .icon--arrow-up { transform: translateY(-3px); }
+  html[data-motion="enhanced"] .text-link:hover .icon--arrow-up-right { transform: translate(2px, -2px); }
+  html[data-motion="enhanced"] .brand-link:hover img { transform: scale(1.02); }
+  html[data-motion="enhanced"] .action:hover { transform: translateY(-2px); }
+  html[data-motion="enhanced"] .action:active { transform: translateY(1px); transition-duration: 90ms; }
 }
-
-/* 5. Reduced motion override: disable transitions, animations, and smooth scrolling */
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
+@keyframes enter-text { from { opacity: .8; transform: translateY(8px); } }
+@keyframes enter-photo { from { transform: scale(1.025); } }
+@keyframes accent-text { from { color: var(--color-ink); } }
+@keyframes enter-dialog { from { transform: translateY(6px); } }

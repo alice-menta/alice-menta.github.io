@@ -5,11 +5,11 @@ logo:
   src: /media/logo.jpg
   alt: Alice Menta Beauty Consultant
 nav:
-  home: Home
-  about: Chi sono
-  services: Servizi
-  contact: Contatti
+  contexts: Per chi lavoro
+  method: Come lavoro
+  profile: Il mio percorso
   privacy: Privacy
+action: Contatta Alice
 ui:
   skip: Vai al contenuto
   primary: Navigazione principale
@@ -17,11 +17,9 @@ ui:
   open: Apri menu
   close: Chiudi menu
   back: Torna in alto
-  returnHome: Torna alla home
-channels:
-  email: alicementa81@gmail.com
-  phone: "+39 347 30 96 150"
-  emailLabel: Email
-  phoneLabel: Telefono
-  chatLabel: Scrivimi su WhatsApp
+  returnHome: Torna alla pagina iniziale
+  profileLink: Leggi il mio percorso
+  methodLink: Confronta le modalità di lavoro
+  exampleLabel: Un esempio
+  checkLabel: Cosa osservare
 legalLine: ""

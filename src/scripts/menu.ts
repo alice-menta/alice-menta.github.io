@@ -1,93 +1,69 @@
-/**
- * Progressive enhancement for the mobile full-screen navigation dialog (< 768px).
- * Without JS, the inline navigation stays visible and the menu toggle remains hidden.
- */
 export function initMobileMenu(): void {
-  if (typeof window === 'undefined' || typeof document === 'undefined') return;
-
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
   const header = document.querySelector<HTMLElement>('[data-site-header]');
-  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
-  const dialog = document.querySelector<HTMLDialogElement>('[data-menu-dialog]');
-  const closeBtn = dialog?.querySelector<HTMLButtonElement>('[data-menu-close]') ?? null;
+  const openButton = header?.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const dialog = header?.querySelector<HTMLDialogElement>('[data-menu-dialog]');
+  const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-menu-close]');
+  if (!header || !openButton || !dialog || !closeButton ||
+      typeof dialog.showModal !== 'function' || typeof dialog.close !== 'function') return;
 
-  if (
-    !header || !openBtn || !dialog || !closeBtn ||
-    typeof dialog.showModal !== 'function' || typeof dialog.close !== 'function' ||
-    typeof window.matchMedia !== 'function'
-  ) {
-    return;
-  }
-
-  const desktopMq = window.matchMedia('(min-width: 48rem)');
-  if (typeof desktopMq?.addEventListener !== 'function') return;
-
-  let navigatingAway = false;
+  const desktop = window.matchMedia('(min-width: 48rem)');
+  if (typeof desktop?.addEventListener !== 'function') return;
   let previousOverflow = '';
 
-  const lockScroll = () => {
-    previousOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
-  };
-
-  const unlockScroll = () => {
+  function releaseScroll() {
     document.documentElement.style.overflow = previousOverflow;
-  };
+    openButton?.setAttribute('aria-expanded', 'false');
+  }
 
-  const setExpanded = (expanded: boolean) => {
-    openBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-  };
-
-  const openMenu = () => {
-    if (dialog.open) return;
-    navigatingAway = false;
+  openButton.addEventListener('click', () => {
+    if (desktop.matches || dialog.open) return;
+    previousOverflow = document.documentElement.style.overflow;
     dialog.showModal();
-    setExpanded(true);
-    lockScroll();
-    closeBtn.focus();
-  };
-
-  const closeMenu = (restoreFocus = true) => {
-    if (!dialog.open) return;
-    if (!restoreFocus) {
-      navigatingAway = true;
-    }
-    dialog.close();
-  };
-
-  openBtn.addEventListener('click', openMenu);
-
-  closeBtn.addEventListener('click', () => closeMenu(true));
-
-  // Sync state for all close paths (Esc key, close button, link click, desktop resize)
-  dialog.addEventListener('close', () => {
-    setExpanded(false);
-    unlockScroll();
-    if (!navigatingAway && !desktopMq.matches) {
-      openBtn.focus();
-    }
-    navigatingAway = false;
+    document.documentElement.style.overflow = 'hidden';
+    openButton.setAttribute('aria-expanded', 'true');
+    closeButton.focus({ preventScroll: true });
   });
 
-  // Close when clicking a destination link; skip focus restoration if navigating away
-  const links = dialog.querySelectorAll<HTMLAnchorElement>('a[href]');
-  for (const link of links) {
-    link.addEventListener('click', () => {
-      const targetUrl = new URL(link.href, window.location.href);
-      const isSameDocument =
-        targetUrl.origin === window.location.origin &&
-        targetUrl.pathname === window.location.pathname;
-      closeMenu(isSameDocument);
+  closeButton.addEventListener('click', () => {
+    dialog.close();
+    releaseScroll();
+    openButton.focus({ preventScroll: true });
+  });
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    dialog.close();
+    releaseScroll();
+    openButton.focus({ preventScroll: true });
+  });
+  desktop.addEventListener('change', () => {
+    if (desktop.matches && dialog.open) {
+      dialog.close();
+      releaseScroll();
+    }
+  });
+
+  for (const link of dialog.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+    link.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const destination = new URL(link.href);
+      dialog.close();
+      releaseScroll();
+      if (destination.origin !== location.origin ||
+          destination.pathname !== location.pathname || destination.search !== location.search) return;
+      const target = document.getElementById(destination.hash.slice(1));
+      if (!target) return;
+      // Reusing the current fragment should scroll without adding a history entry.
+      if (location.hash === destination.hash) {
+        event.preventDefault();
+        target.scrollIntoView();
+      }
+      // Wait until native dialog focus restoration and fragment navigation finish.
+      requestAnimationFrame(() => target.focus({ preventScroll: true }));
     });
   }
 
-  // Close dialog and release scroll lock when viewport crosses into tablet/desktop
-  desktopMq.addEventListener('change', (event) => {
-    if (event.matches && dialog.open) {
-      closeMenu(false);
-    }
-  });
-
-  openBtn.hidden = false;
+  openButton.hidden = false;
   header.dataset.menuEnhanced = 'true';
 }
 

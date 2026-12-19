@@ -11,397 +11,127 @@ export const FAVICON_SIZE = 64;
 export const FAVICON_BACKGROUND = '#F4F4F4';
 export const FAVICON_PATH = '/favicon.png';
 
-export type PhotoSlot =
-  | 'logo'
-  | 'portrait'
-  | 'reception'
-  | 'lecture'
-  | 'speaker'
-  | 'arch'
-  | 'consultation'
-  | 'workshop'
-  | 'entrance'
-  | 'office'
-  | 'conversation';
-
+export type PhotoSlot = 'logo' | 'portrait' | 'reception' | 'lecture' | 'arch' |
+  'consultation' | 'workshop' | 'office' | 'conversation';
 export type PhotoPriority = 'hero' | 'logo' | 'lazy';
 
 export interface MediaContext {
-  document?: string;
-  field?: string;
+  document: string;
+  field: string;
 }
 
 export type MediaModuleLoader = () => Promise<{ default: ImageMetadata }>;
 export type MediaModuleMap = Record<string, MediaModuleLoader>;
 
-export interface SlotBreakpointSizing {
-  /** Base fluid CSS expression (without outer `calc()`), or fixed pixel width */
-  fluidExpr?: string;
-  /** Maximum rendered CSS width at this breakpoint (grid ceiling or slot cap) */
-  maxPx?: number;
-  /** Fixed pixel width when slot is always narrower than its column */
-  fixedPx?: number;
+type Breakpoint = 'mobile' | 'tablet' | 'desktop';
+
+interface SlotSize {
+  span?: number;
+  cap?: number;
+  aspect?: number;
+  position?: string;
 }
 
-export interface SlotConfig {
-  fit: 'cover' | 'contain';
-  candidateWidths: readonly number[];
-  maxRenderedWidth: number;
-  /** Factor to compensate when CSS cover crops a landscape photo into a narrower portrait box */
-  cropWidthFactor?: number;
-  /** Default intrinsic aspect ratio used for static `sizes` fallback when metadata is omitted */
-  defaultIntrinsicRatio?: number;
-  sizing: {
-    desktop: SlotBreakpointSizing;
-    tablet: SlotBreakpointSizing;
-    mobile: SlotBreakpointSizing;
-  };
-  sizes: string;
-  defaultPriority: PhotoPriority;
-  aspect?: {
-    desktop?: string;
-    tablet?: string;
-    mobile?: string;
-  };
-  position?: {
-    desktop?: string;
-    tablet?: string;
-    mobile?: string;
-  };
-  maxWidth?: {
-    desktop?: string;
-    tablet?: string;
-    mobile?: string;
-  };
+interface SlotConfig {
+  priority: PhotoPriority;
+  crop?: boolean;
+  widths?: readonly number[];
+  sizes: Record<Breakpoint, SlotSize>;
 }
 
-const STANDARD_WIDTHS = [320, 480, 640, 768, 960, 1200] as const;
-const INSET_WIDTHS = [104, 128, 160, 168, 180, 208, 224] as const;
-const LOGO_WIDTHS = [64, 76, 88, 128, 152, 176] as const;
+const STANDARD_WIDTHS = [320, 480, 640, 768, 960, 1200];
+const GRID = {
+  mobile: { columns: 4, margin: 20, gap: 12, maxContainer: 727 },
+  tablet: { columns: 8, margin: 40, gap: 20, maxContainer: 943 },
+  desktop: { columns: 12, margin: 64, gap: 24, maxContainer: 1248 },
+};
 
-// Grid-derived fluid span expressions matching src/styles/tokens.css and src/styles/layout.css:
-// Desktop (>=1024px): container = min(100vw - 128px, 1248px), 12 cols, 24px gutter
-const DESKTOP_6_COLS = '50vw - 76px'; // 436px @ 1024px -> 612px @ 1376px+
-const DESKTOP_5_COLS = '(100vw - 104px) * 5 / 12 - 24px'; // 359px @ 1024px -> 506px @ 1376px+
-// Tablet (768px-1023px): container = 100vw - 80px, 8 cols, 20px gutter
-const TABLET_8_COLS = '100vw - 80px'; // 688px @ 768px -> 943px @ 1023px
-const TABLET_4_COLS = '50vw - 50px'; // 334px @ 768px -> 461.5px @ 1023px
-const TABLET_3_COLS = '(100vw - 60px) * 3 / 8 - 20px'; // 245.5px @ 768px -> 341px @ 1023px
-// Mobile (<768px): container = 100vw - 40px
-const MOBILE_FULL = '100vw - 40px'; // 335px @ 375px -> 727px @ 767px
-
-function parseAspectRatio(ratio?: string): number | undefined {
-  if (!ratio) return undefined;
-  const parts = ratio.split('/').map((part) => Number(part.trim()));
-  if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1]) && parts[1] > 0) {
-    return parts[0] / parts[1];
-  }
-  const single = Number(ratio.trim());
-  return Number.isFinite(single) && single > 0 ? single : undefined;
-}
-
-function formatBreakpointSize(
-  bp: SlotBreakpointSizing,
-  cropFactor: number,
-  intrinsicWidth?: number
-): string {
-  if (bp.fixedPx !== undefined) {
-    const effective = intrinsicWidth !== undefined ? Math.min(bp.fixedPx, intrinsicWidth) : bp.fixedPx;
-    return `${Math.round(effective)}px`;
-  }
-
-  const expr = bp.fluidExpr ?? MOBILE_FULL;
-  const scaledExpr = cropFactor > 1.01 ? `(${expr}) * ${cropFactor}` : expr;
-
-  const caps: number[] = [];
-  if (bp.maxPx !== undefined) {
-    caps.push(Math.round(bp.maxPx * cropFactor));
-  }
-  if (intrinsicWidth !== undefined) {
-    caps.push(Math.round(intrinsicWidth));
-  }
-
-  if (caps.length > 0) {
-    const cap = Math.min(...caps);
-    return `min(calc(${scaledExpr}), ${cap}px)`;
-  }
-
-  return `calc(${scaledExpr})`;
-}
+const fixed = (cap: number): SlotSize => ({ cap });
 
 export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
   logo: {
-    fit: 'contain',
-    candidateWidths: LOGO_WIDTHS,
-    maxRenderedWidth: 88,
-    sizing: {
-      desktop: { fixedPx: 88 },
-      tablet: { fixedPx: 76 },
-      mobile: { fixedPx: 64 },
-    },
-    sizes: '(min-width: 1024px) 88px, (min-width: 768px) 76px, 64px',
-    defaultPriority: 'logo',
-    maxWidth: {
-      desktop: '5.5rem',
-      tablet: '4.75rem',
-      mobile: '4rem',
-    },
+    priority: 'logo', widths: [64, 76, 88, 128, 152, 176],
+    sizes: { mobile: fixed(64), tablet: fixed(76), desktop: fixed(88) },
+  },
+  conversation: {
+    priority: 'hero',
+    sizes: { mobile: { span: 4, cap: 612 }, tablet: { span: 8, cap: 612 }, desktop: { span: 6, cap: 612 } },
   },
   portrait: {
-    fit: 'cover',
-    candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 943,
-    // 1280x853 (3:2) cropped to 7:8 on desktop loses horizontal pixels; account for ~1.72x crop scale
-    cropWidthFactor: 1.72,
-    defaultIntrinsicRatio: 1280 / 853,
-    sizing: {
-      desktop: { fluidExpr: DESKTOP_6_COLS, maxPx: 612 },
-      tablet: { fluidExpr: TABLET_8_COLS },
-      mobile: { fluidExpr: MOBILE_FULL },
-    },
-    sizes:
-      '(min-width: 1024px) min(calc((50vw - 76px) * 1.72), 1053px), (min-width: 768px) calc(100vw - 80px), calc((100vw - 40px) * 1.2)',
-    defaultPriority: 'hero',
-    aspect: {
-      desktop: '7 / 8',
-      tablet: '3 / 2',
-      mobile: '5 / 4',
-    },
-    position: {
-      desktop: '51% 42%',
-      tablet: '51% 42%',
-      mobile: '51% 42%',
-    },
-  },
-  reception: {
-    fit: 'cover',
-    candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 727,
-    defaultIntrinsicRatio: 1,
-    sizing: {
-      desktop: { fluidExpr: DESKTOP_5_COLS, maxPx: 506 },
-      tablet: { fluidExpr: TABLET_3_COLS },
-      mobile: { fluidExpr: MOBILE_FULL },
-    },
-    sizes:
-      '(min-width: 1024px) min(calc(((100vw - 104px) * 5 / 12 - 24px) * 1.25), 633px), (min-width: 768px) calc(((100vw - 60px) * 3 / 8 - 20px) * 1.25), calc(100vw - 40px)',
-    defaultPriority: 'lazy',
-    aspect: {
-      desktop: '4 / 5',
-      tablet: '4 / 5',
-      mobile: '3 / 2',
-    },
-    position: {
-      desktop: '60% 100%',
-      tablet: '60% 100%',
-      mobile: '60% 70%',
-    },
-  },
-  lecture: {
-    fit: 'contain',
-    candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 727,
-    sizing: {
-      desktop: { fluidExpr: DESKTOP_6_COLS, maxPx: 612 },
-      tablet: { fluidExpr: TABLET_8_COLS, maxPx: 600 },
-      mobile: { fluidExpr: MOBILE_FULL },
-    },
-    sizes:
-      '(min-width: 1024px) min(calc(50vw - 76px), 612px), (min-width: 768px) min(calc(100vw - 80px), 600px), calc(100vw - 40px)',
-    defaultPriority: 'hero',
-    aspect: {
-      desktop: '1 / 1',
-      tablet: '1 / 1',
-      mobile: '1 / 1',
-    },
-    maxWidth: {
-      desktop: '38.25rem',
-      tablet: '37.5rem',
-      mobile: '100%',
-    },
-  },
-  speaker: {
-    fit: 'contain',
-    candidateWidths: INSET_WIDTHS,
-    maxRenderedWidth: 160,
-    sizing: {
-      desktop: { fixedPx: 160 },
-      tablet: { fixedPx: 128 },
-      mobile: { fixedPx: 104 },
-    },
-    sizes: '(min-width: 1024px) 160px, (min-width: 768px) 128px, 104px',
-    defaultPriority: 'lazy',
-    maxWidth: {
-      desktop: '10rem',
-      tablet: '8rem',
-      mobile: '6.5rem',
+    priority: 'lazy', crop: true,
+    sizes: {
+      mobile: { span: 4, aspect: 5 / 4, position: '51% 42%' },
+      tablet: { span: 8, aspect: 3 / 2, position: '51% 42%' },
+      desktop: { span: 6, aspect: 7 / 8, position: '51% 42%' },
     },
   },
   arch: {
-    fit: 'cover',
-    candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 943,
-    defaultIntrinsicRatio: 1,
-    sizing: {
-      desktop: { fluidExpr: DESKTOP_5_COLS, maxPx: 506 },
-      tablet: { fluidExpr: TABLET_8_COLS },
-      mobile: { fluidExpr: MOBILE_FULL },
-    },
-    sizes:
-      '(min-width: 1024px) min(calc(((100vw - 104px) * 5 / 12 - 24px) * 1.25), 633px), (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)',
-    defaultPriority: 'hero',
-    aspect: {
-      desktop: '4 / 5',
-      tablet: '2 / 1',
-      mobile: '4 / 3',
-    },
-    position: {
-      desktop: '72% 45%',
-      tablet: '60% 0%',
-      mobile: '64% 0%',
+    priority: 'hero', crop: true,
+    sizes: {
+      mobile: { span: 4, aspect: 4 / 3, position: '64% 0%' },
+      tablet: { span: 8, aspect: 2, position: '60% 0%' },
+      desktop: { span: 5, aspect: 4 / 5, position: '72% 45%' },
     },
   },
-  consultation: {
-    fit: 'contain',
-    candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 400,
-    sizing: {
-      desktop: { fluidExpr: DESKTOP_5_COLS, maxPx: 400 },
-      tablet: { fluidExpr: TABLET_4_COLS, maxPx: 400 },
-      mobile: { fluidExpr: MOBILE_FULL, maxPx: 400 },
-    },
-    sizes:
-      '(min-width: 1024px) min(calc((100vw - 104px) * 5 / 12 - 24px), 400px), (min-width: 768px) min(calc(50vw - 50px), 400px), min(calc(100vw - 40px), 400px)',
-    defaultPriority: 'lazy',
-    maxWidth: {
-      desktop: '25rem',
-      tablet: '25rem',
-      mobile: '25rem',
-    },
-  },
-  workshop: {
-    fit: 'contain',
-    candidateWidths: INSET_WIDTHS,
-    maxRenderedWidth: 224,
-    sizing: {
-      desktop: { fixedPx: 224 },
-      tablet: { fixedPx: 180 },
-      mobile: { fixedPx: 168 },
-    },
-    sizes: '(min-width: 1024px) 224px, (min-width: 768px) 180px, 168px',
-    defaultPriority: 'lazy',
-    maxWidth: {
-      desktop: '14rem',
-      tablet: '11.25rem',
-      mobile: '10.5rem',
-    },
-  },
-  entrance: {
-    fit: 'cover',
-    candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 727,
-    defaultIntrinsicRatio: 1962 / 2048,
-    sizing: {
-      desktop: { fluidExpr: DESKTOP_6_COLS, maxPx: 612 },
-      tablet: { fluidExpr: TABLET_4_COLS },
-      mobile: { fluidExpr: MOBILE_FULL },
-    },
-    sizes:
-      '(min-width: 1024px) min(calc(50vw - 76px), 612px), (min-width: 768px) calc((50vw - 50px) * 1.2), calc(100vw - 40px)',
-    defaultPriority: 'lazy',
-    aspect: {
-      desktop: '5 / 4',
-      tablet: '4 / 5',
-      mobile: '3 / 2',
-    },
-    position: {
-      desktop: '50% 70%',
-      tablet: '50% 70%',
-      mobile: '50% 65%',
+  reception: {
+    priority: 'lazy', crop: true,
+    sizes: {
+      mobile: { span: 4, aspect: 3 / 2, position: '60% 70%' },
+      tablet: { span: 3, aspect: 4 / 5, position: '60% 100%' },
+      desktop: { span: 5, aspect: 4 / 5, position: '60% 100%' },
     },
   },
   office: {
-    fit: 'contain',
-    candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 416,
-    sizing: {
-      desktop: { fluidExpr: DESKTOP_5_COLS, maxPx: 416 },
-      tablet: { fluidExpr: TABLET_4_COLS, maxPx: 416 },
-      mobile: { fluidExpr: MOBILE_FULL, maxPx: 416 },
-    },
-    sizes:
-      '(min-width: 1024px) min(calc((100vw - 104px) * 5 / 12 - 24px), 416px), (min-width: 768px) min(calc(50vw - 50px), 416px), min(calc(100vw - 40px), 416px)',
-    defaultPriority: 'lazy',
-    aspect: {
-      desktop: '1 / 1',
-      tablet: '1 / 1',
-      mobile: '1 / 1',
-    },
-    maxWidth: {
-      desktop: '26rem',
-      tablet: '26rem',
-      mobile: '26rem',
-    },
+    priority: 'hero',
+    sizes: { mobile: { span: 4, cap: 416 }, tablet: { span: 8, cap: 416 }, desktop: { span: 4, cap: 416 } },
   },
-  conversation: {
-    fit: 'contain',
-    candidateWidths: STANDARD_WIDTHS,
-    maxRenderedWidth: 612,
-    sizing: {
-      desktop: { fluidExpr: DESKTOP_6_COLS, maxPx: 612 },
-      tablet: { fluidExpr: TABLET_8_COLS, maxPx: 612 },
-      mobile: { fluidExpr: MOBILE_FULL, maxPx: 612 },
-    },
-    sizes:
-      '(min-width: 1024px) min(calc(50vw - 76px), 612px), (min-width: 768px) min(calc(100vw - 80px), 612px), min(calc(100vw - 40px), 612px)',
-    defaultPriority: 'hero',
-    maxWidth: {
-      desktop: '38.25rem',
-      tablet: '38.25rem',
-      mobile: '38.25rem',
-    },
+  consultation: {
+    priority: 'lazy',
+    sizes: { mobile: { span: 4, cap: 400 }, tablet: { span: 4, cap: 400 }, desktop: { span: 4, cap: 400 } },
+  },
+  lecture: {
+    priority: 'hero',
+    sizes: { mobile: { span: 4, cap: 520 }, tablet: { span: 8, cap: 520 }, desktop: { span: 6, cap: 612 } },
+  },
+  workshop: {
+    priority: 'lazy', widths: [168, 180, 224, 336, 360, 448],
+    sizes: { mobile: { span: 4, cap: 168 }, tablet: { span: 3, cap: 180 }, desktop: { span: 4, cap: 224 } },
   },
 };
 
-/**
- * Computes responsive `sizes` from actual grid spans, margins, slot caps,
- * cover-crop compensation, and the image's intrinsic width limit.
- */
-export function computeSlotSizes(
-  slot: PhotoSlot,
-  intrinsic?: Pick<ImageMetadata, 'width' | 'height'>
-): string {
-  const config = SLOT_CONFIGS[slot];
-  const imgRatio =
-    intrinsic && intrinsic.height > 0
-      ? intrinsic.width / intrinsic.height
-      : config.defaultIntrinsicRatio;
+type Dimensions = Pick<ImageMetadata, 'width' | 'height'>;
 
-  const cropFactorFor = (aspectStr?: string): number => {
-    if (config.fit !== 'cover' || !imgRatio) return 1;
-    const boxRatio = parseAspectRatio(aspectStr);
-    if (!boxRatio || imgRatio <= boxRatio) return 1;
-    return Math.ceil((imgRatio / boxRatio) * 100) / 100;
+function cropFactor(size: SlotSize, image: Dimensions) {
+  return size.aspect ? Math.max(1, image.width / image.height / size.aspect) : 1;
+}
+
+function maximumWidth(size: SlotSize, breakpoint: Breakpoint) {
+  const { columns, gap, maxContainer } = GRID[breakpoint];
+  const gridWidth = size.span ? (maxContainer + gap) * size.span / columns - gap : Infinity;
+  return Math.min(gridWidth, size.cap ?? Infinity);
+}
+
+export function computeSlotSizes(slot: PhotoSlot, image: Dimensions): string {
+  const { sizes } = SLOT_CONFIGS[slot];
+  const sizeFor = (breakpoint: Breakpoint, margin = GRID[breakpoint].margin) => {
+    const size = sizes[breakpoint];
+    const factor = cropFactor(size, image);
+    const cap = Math.floor(Math.min(image.width, maximumWidth(size, breakpoint) * factor));
+    if (!size.span) return `${cap}px`;
+
+    const { gap, columns } = GRID[breakpoint];
+    const span = size.span / columns;
+    const percent = Number((100 * span * factor).toFixed(4));
+    const offset = Number((((2 * margin - gap) * span + gap) * factor).toFixed(4));
+    return `min(calc(${percent}vw - ${offset}px), ${cap}px)`;
   };
 
-  const intrinsicWidth = intrinsic?.width;
-  const desktopSize = formatBreakpointSize(
-    config.sizing.desktop,
-    cropFactorFor(config.aspect?.desktop),
-    intrinsicWidth
-  );
-  const tabletSize = formatBreakpointSize(
-    config.sizing.tablet,
-    cropFactorFor(config.aspect?.tablet),
-    intrinsicWidth
-  );
-  const mobileSize = formatBreakpointSize(
-    config.sizing.mobile,
-    cropFactorFor(config.aspect?.mobile),
-    intrinsicWidth
-  );
-
-  return `(min-width: 1024px) ${desktopSize}, (min-width: 768px) ${tabletSize}, ${mobileSize}`;
+  return [
+    `(min-width: 64rem) ${sizeFor('desktop')}`,
+    `(min-width: 48rem) ${sizeFor('tablet')}`,
+    `(min-width: 22.5rem) ${sizeFor('mobile')}`,
+    sizeFor('mobile', 16),
+  ].join(', ');
 }
 
 export class MediaResolutionError extends Error {
@@ -442,7 +172,7 @@ const MEDIA_MODULES: MediaModuleMap = import.meta.glob<{ default: ImageMetadata 
 
 const metadataCache = new Map<string, Promise<ImageMetadata>>();
 
-export function validateLogicalMediaPath(src: string, context: MediaContext = {}): string {
+export function validateLogicalMediaPath(src: string, context: Partial<MediaContext> = {}): string {
   if (typeof src !== 'string' || src.length === 0) {
     throw new MediaResolutionError('Image path must be a non-empty string', {
       mediaPath: String(src),
@@ -517,7 +247,7 @@ export function validateLogicalMediaPath(src: string, context: MediaContext = {}
 
 export async function resolveMediaAsset(
   src: string,
-  context: MediaContext = {},
+  context: Partial<MediaContext> = {},
   modules: MediaModuleMap = MEDIA_MODULES
 ): Promise<ImageMetadata> {
   const assetKey = validateLogicalMediaPath(src, context);
@@ -588,34 +318,19 @@ export function listIndexedMediaPaths(modules: MediaModuleMap = MEDIA_MODULES): 
     .sort();
 }
 
-export function computeCandidateWidths(intrinsicWidth: number, slot: PhotoSlot): number[] {
-  const config = SLOT_CONFIGS[slot];
-  const factor = config.cropWidthFactor ?? 1;
-  const maxAllowed = Math.min(1440, Math.round(config.maxRenderedWidth * 2 * factor));
-  const upperBound = Math.min(intrinsicWidth, maxAllowed);
-
-  const widths = new Set<number>();
-  for (const w of config.candidateWidths) {
-    if (w <= upperBound) {
-      widths.add(w);
-    }
-  }
-
-  if (intrinsicWidth <= maxAllowed && intrinsicWidth <= 1440) {
-    widths.add(intrinsicWidth);
-  }
-
-  if (widths.size === 0) {
-    widths.add(Math.max(1, Math.min(intrinsicWidth, 1440)));
-  }
-
-  return Array.from(widths).sort((a, b) => a - b);
+export function computeCandidateWidths(image: Dimensions, slot: PhotoSlot): number[] {
+  const { sizes, widths = STANDARD_WIDTHS } = SLOT_CONFIGS[slot];
+  const maximum = Math.max(...(Object.keys(sizes) as Breakpoint[]).map((breakpoint) =>
+    maximumWidth(sizes[breakpoint], breakpoint) * cropFactor(sizes[breakpoint], image)));
+  const limit = Math.min(image.width, 1440, Math.floor(maximum * 2));
+  if (widths.length && widths[0] > limit) return [limit];
+  return [...new Set([...widths.filter((width) => width <= limit), limit])].sort((a, b) => a - b);
 }
 
 export function assertSocialCoverDimensions(
   meta: Pick<ImageMetadata, 'width' | 'height'>,
   src: string,
-  context: MediaContext = { document: 'src/content/home.yml', field: 'hero.image' }
+  context: MediaContext = { document: 'src/content/guide.yml', field: 'profile.image' }
 ): void {
   if (meta.width < SOCIAL_COVER_WIDTH || meta.height < SOCIAL_COVER_HEIGHT) {
     throw new MediaResolutionError(
@@ -638,7 +353,7 @@ export interface GeneratedSocialCover {
 
 export async function generateSocialCover(
   photo: PhotoData,
-  context: MediaContext = { document: 'src/content/home.yml', field: 'hero.image' }
+  context: MediaContext = { document: 'src/content/guide.yml', field: 'profile.image' }
 ): Promise<GeneratedSocialCover> {
   const metadata = await resolveMediaAsset(photo.src, context);
   assertSocialCoverDimensions(metadata, photo.src, context);
@@ -663,7 +378,7 @@ export async function generateSocialCover(
 
 export async function generateOptimizedPortrait(
   photo: PhotoData,
-  context: MediaContext = { document: 'src/content/home.yml', field: 'hero.image' }
+  context: MediaContext = { document: 'src/content/guide.yml', field: 'profile.image' }
 ): Promise<{ src: string; width: number; height: number }> {
   const metadata = await resolveMediaAsset(photo.src, context);
   const targetWidth = Math.min(metadata.width, 960);

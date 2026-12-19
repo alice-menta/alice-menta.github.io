@@ -1,25 +1,8 @@
-import {
-  getHomeContent,
-  getOrderedServices,
-  getPageSeo,
-  getSiteContent,
-  type HomeContent,
-  type MetadataContent,
-  type ServicesContent,
-  type SiteContent,
-} from './content';
-import {
-  SITE_ORIGIN,
-  getAbsoluteUrl,
-  getCanonicalUrl,
-  getContactHrefs,
-  getPagePath,
-  getServiceAbsoluteUrl,
-  type PageKey,
-} from './routes';
+import { getFormats, getPageSeo, getSiteContent, type GuideContent, type SiteContent } from './content';
+import { FRAGMENTS, SITE_ORIGIN, getAbsoluteUrl, getCanonicalUrl, guideFragment, type PageKey } from './routes';
 
 export const THEME_COLOR = '#F8F5F0' as const;
-export const PERSON_FRAGMENT = '/#alice' as const;
+const PERSON_FRAGMENT = guideFragment(FRAGMENTS.profile);
 
 export interface ResolvedMetadataAssets {
   ogImagePath: string;
@@ -35,8 +18,6 @@ export interface JsonLdPerson {
   '@id': string;
   name: string;
   jobTitle: string;
-  email: string;
-  telephone: string;
   url: string;
   image: string;
 }
@@ -89,9 +70,7 @@ export interface PageMetadataModel {
 
 export interface MetadataBuildDeps {
   site?: SiteContent;
-  home?: HomeContent;
-  services?: ServicesContent;
-  seo?: MetadataContent;
+  guide?: GuideContent;
   origin?: string;
 }
 
@@ -117,13 +96,12 @@ export function buildJsonLdGraph(
   portraitUrl: string,
   deps: {
     site?: SiteContent;
-    services?: ServicesContent;
+    guide?: GuideContent;
     origin?: string;
   } = {}
 ): JsonLdGraph {
   const origin = deps.origin ?? SITE_ORIGIN;
   const site = deps.site ?? getSiteContent();
-  const { phoneE164 } = getContactHrefs(site.channels);
 
   const personId = getAbsoluteUrl(PERSON_FRAGMENT, origin);
   const person: JsonLdPerson = {
@@ -131,25 +109,23 @@ export function buildJsonLdGraph(
     '@id': personId,
     name: site.name,
     jobTitle: site.role,
-    email: site.channels.email,
-    telephone: phoneE164,
-    url: getAbsoluteUrl(getPagePath('about'), origin),
+    url: personId,
     image: toAbsoluteAssetUrl(portraitUrl, origin),
   };
 
   const graph: Array<JsonLdPerson | JsonLdService> = [person];
 
-  if (page === 'services') {
-    const orderedServices = getOrderedServices(deps.services);
-    for (const item of orderedServices) {
-      const serviceUrl = getServiceAbsoluteUrl(item.key, origin);
+  if (page === 'guide') {
+    const formats = getFormats(deps.guide);
+    for (const item of formats) {
+      const serviceUrl = getAbsoluteUrl(item.href, origin);
       graph.push({
         '@type': 'Service',
         '@id': serviceUrl,
         url: serviceUrl,
-        name: item.data.title,
-        serviceType: item.data.title,
-        description: item.data.intro,
+        name: item.title,
+        serviceType: item.title,
+        description: item.text,
         provider: {
           '@id': personId,
         },
@@ -170,7 +146,7 @@ export function buildPageMetadata(
 ): PageMetadataModel {
   const origin = deps.origin ?? SITE_ORIGIN;
   const site = deps.site ?? getSiteContent();
-  const seo = deps.seo ?? getPageSeo(page);
+  const seo = getPageSeo(page);
   const canonical = getCanonicalUrl(page, origin);
 
   const ogImageUrl = toAbsoluteAssetUrl(assets.ogImagePath, origin);
@@ -178,7 +154,7 @@ export function buildPageMetadata(
 
   const jsonLd = buildJsonLdGraph(page, portraitUrl, {
     site,
-    services: deps.services,
+    guide: deps.guide,
     origin,
   });
 
@@ -215,16 +191,4 @@ export function buildPageMetadata(
 export function buildRobotsTxt(origin: string = SITE_ORIGIN): string {
   const sitemapUrl = getAbsoluteUrl('/sitemap-index.xml', origin);
   return `User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`;
-}
-
-export function buildLegacyAliasData(origin: string = SITE_ORIGIN) {
-  const site = getSiteContent();
-  const home = getHomeContent();
-  return {
-    title: home.seo.title,
-    canonical: getCanonicalUrl('home', origin),
-    targetPath: getPagePath('home'),
-    returnHomeLabel: site.ui.returnHome,
-    themeColor: THEME_COLOR,
-  };
 }

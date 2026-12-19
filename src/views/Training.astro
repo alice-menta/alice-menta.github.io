@@ -1,0 +1,55 @@
+---
+import Action from '../components/Action.astro';
+import Photo from '../components/Photo.astro';
+import TextLink from '../components/TextLink.astro';
+import Timing from '../components/Timing.astro';
+import TrainingExample from '../components/training/TrainingExample.astro';
+import { contentFile, getAudienceContent, getSiteContent } from '../lib/content';
+import { FRAGMENTS, guideFragment } from '../lib/routes';
+import '../styles/training.css';
+
+const { label, hero, example, work, trust } = getAudienceContent('training');
+const { name, role, ui } = getSiteContent();
+const document = contentFile('training');
+---
+<section class="section section--hero surface-paper" aria-labelledby="training-title">
+  <div class="container grid hero-grid">
+    <div class="training-opening col-d-1-6">
+      <p class="t-note">{label}</p>
+      <h1 id="training-title" data-entrance>{hero.title}</h1>
+      <div class="prose">
+        <p class="t-lead" data-entrance>{hero.intro}</p>
+        <p>{hero.aim}</p>
+      </div>
+    </div>
+    <Photo photo={hero.image} slot="lecture" context={{ document, field: 'hero.image' }} class="col-d-7-12" entrance />
+  </div>
+</section>
+
+<TrainingExample {example} {ui} {document} />
+
+<section class="section surface-paper" id={FRAGMENTS.work} tabindex="-1" aria-labelledby="training-work">
+  <div class="container grid training-work">
+    <h2 class="target-heading col-d-1-4" id="training-work">{work.title}</h2>
+    <ol class="plain-list training-list col-d-5-12" role="list">
+      {work.items.map(({ title, text }) => (
+        <li class="prose">
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="stack col-t-1-4 col-d-1-5">
+      <Timing page="training" />
+      <TextLink href={guideFragment(FRAGMENTS.method)} label={ui.methodLink} icon="arrow-down" />
+    </div>
+    <div class="training-qualification col-t-5-8 col-d-7-12">
+      <div class="prose">
+        <p>{trust}</p>
+        <p class="t-note"><strong>{name}</strong><br />{role}</p>
+      </div>
+      <TextLink href={guideFragment(FRAGMENTS.profile)} label={ui.profileLink} icon="arrow-down" />
+      <Action class="training-action" />
+    </div>
+  </div>
+</section>

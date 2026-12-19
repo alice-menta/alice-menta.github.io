@@ -1,0 +1,74 @@
+.clinic-hero-copy h1 {
+  margin-block: var(--space-2) var(--rhythm-heading);
+}
+
+.clinic-example-opening.stack {
+  gap: var(--space-2);
+}
+
+.clinic-example-opening h2 + p {
+  margin-block-start: calc(var(--rhythm-heading) - var(--space-2));
+}
+
+.clinic-roles,
+.clinic-activities {
+  display: grid;
+  gap: var(--space-8) var(--gutter);
+}
+
+.clinic-roles h3 {
+  text-wrap: balance;
+}
+
+.clinic-check .t-principle {
+  color: var(--color-rust-deep);
+}
+
+.grid.clinic-work-grid {
+  row-gap: var(--rhythm-heading);
+  align-items: start;
+}
+
+.clinic-closing {
+  margin-block-start: var(--rhythm-heading);
+}
+
+.clinic-action {
+  margin-block-start: calc(var(--rhythm-action) - var(--rhythm-heading));
+}
+
+@media (width < 48rem) {
+  .clinic-timing {
+    margin-block-start: var(--space-4);
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  .clinic-hero {
+    display: grid;
+    align-content: center;
+    min-block-size: calc(min(100svh, 64rem) - var(--header-height));
+  }
+}
+
+@media (min-width: 48rem) {
+  .clinic-example-grid {
+    align-items: start;
+  }
+
+  .clinic-roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .clinic-hero-copy,
+  .clinic-example-opening,
+  .clinic-example-grid > .clinic-check {
+    grid-column: 1 / span 7;
+  }
+
+  .clinic-timing {
+    grid-row: 1 / span 2;
+  }
+}

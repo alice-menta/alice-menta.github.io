@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { once } from 'node:events';
@@ -66,6 +66,17 @@ export async function connectPage(port) {
   return { send, evaluate, disconnect: () => socket.close() };
 }
 
+function killProfileProcesses(profile) {
+  if (process.platform === 'win32') {
+    const script = `Get-CimInstance Win32_Process -Filter "Name like 'chrome%'" | Where-Object { $_.CommandLine -like '*' + $env:CHROME_PROFILE + '*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }`;
+    spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], {
+      stdio: 'ignore', windowsHide: true, env: { ...process.env, CHROME_PROFILE: profile },
+    });
+  } else {
+    spawnSync('pkill', ['-9', '-f', `--user-data-dir=${profile}`], { stdio: 'ignore' });
+  }
+}
+
 export async function launchChrome() {
   const chrome = process.env.CHROME_BIN || [
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -78,7 +89,7 @@ export async function launchChrome() {
   const workspace = resolve('.');
   const profile = await mkdtemp(resolve(workspace, '.build-chrome-'));
   const browser = spawn(chrome, [
-    '--headless', '--no-first-run', '--disable-background-networking', '--disable-gpu',
+    '--headless=new', '--no-first-run', '--disable-background-networking', '--disable-gpu',
     ...(process.env.CHROME_NO_SANDBOX === '1' ? ['--no-sandbox'] : []),
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank',
   ], { stdio: 'ignore', windowsHide: true });
@@ -93,7 +104,10 @@ export async function launchChrome() {
       page.disconnect();
     }
     browser.kill();
-    await exited.catch(() => {});
+    await Promise.race([exited.catch(() => {}), delay(2_000)]);
+    // The launcher may have handed off to detached processes, so also stop whatever still uses the profile.
+    killProfileProcesses(profile);
+    await delay(200);
     if (dirname(profile) === workspace) {
       await rm(profile, { recursive: true, force: true, maxRetries: 8, retryDelay: 100 });
     }
@@ -107,7 +121,12 @@ export async function launchChrome() {
         });
         return info?.split('\n')[0];
       }, 'Chrome DevTools'),
-      exited.then(([code]) => { throw new Error(`Chrome exited during startup (${code})`); }),
+      // On Windows the launcher process can hand off to a detached browser process and exit with 0
+      // (e.g. when an update is staged); keep polling DevToolsActivePort in that case.
+      exited.then(([code]) => {
+        if (code !== 0) throw new Error(`Chrome exited during startup (${code})`);
+        return new Promise(() => {});
+      }),
     ]);
     page = await connectPage(port);
     return { ...page, close };

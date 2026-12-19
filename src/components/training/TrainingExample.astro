@@ -1,0 +1,38 @@
+---
+import Photo from '../Photo.astro';
+import type { AudienceContent, SiteContent } from '../../lib/content';
+import { FRAGMENTS } from '../../lib/routes';
+
+interface Props {
+  example: AudienceContent['example'];
+  ui: Pick<SiteContent['ui'], 'exampleLabel' | 'checkLabel'>;
+  document: string;
+}
+
+const { example, ui, document } = Astro.props;
+const steps = [example.first, example.next];
+---
+<section class="section surface-stone" id={FRAGMENTS.example} tabindex="-1" aria-labelledby="training-example">
+  <div class="container grid training-example">
+    <header class="stack training-example__heading">
+      <p class="t-note">{ui.exampleLabel}</p>
+      <h2 class="target-heading" id="training-example">{example.title}</h2>
+    </header>
+    <div class="prose training-example__intro">
+      <p>{example.intro}</p>
+    </div>
+    <Photo photo={example.image} slot="workshop" context={{ document, field: 'example.image' }} class="training-example__photo" />
+    <ol class="plain-list training-list training-example__steps" role="list" data-moment>
+      {steps.map(({ title, text }, index) => (
+        <li class="prose">
+          <h3 class="t-passage" data-moment-item style={{ '--moment-index': index }}>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="stack prose training-example__check">
+      <p class="t-note">{ui.checkLabel}</p>
+      <p class="t-principle">{example.check}</p>
+    </div>
+  </div>
+</section>

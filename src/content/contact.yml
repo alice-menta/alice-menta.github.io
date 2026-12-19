@@ -1,23 +1,31 @@
-seo:
-  title: Contatti | Alice Menta Beauty Consultant
-  description: Scrivimi per una consulenza, un corso o una collaborazione nel settore beauty e medico-estetico. Puoi contattarmi via email, telefono o WhatsApp.
-hero:
-  title: Contattami per una consulenza o un corso
-  intro: Raccontami che ruolo hai e cosa vorresti cambiare nel tuo centro o nel tuo studio. Se stai progettando un corso, mi interessa sapere chi sarà in aula.
+title: Come contattarmi
+caution: Per tutelare la riservatezza di tutti, lascia fuori nomi, dati sanitari e dettagli che possano identificare clienti o pazienti.
+channels:
+  email: alicementa81@gmail.com
+  phone: "+39 347 30 96 150"
+  emailLabel: Scrivimi via email
+  phoneLabel: Chiamami
+  chatLabel: Scrivimi su WhatsApp
   reply: Per consulenze, formazione e collaborazioni ti rispondo via email entro 24 ore.
-  image:
-    src: /media/conversation.jpg
-    alt: Alice conversa con una professionista seduta dall’altra parte del tavolo.
+copy:
+  email: Copia email
+  phone: Copia numero
+  emailSuccess: Email copiata.
+  phoneSuccess: Numero copiato.
+  failure: Non ho potuto copiare il recapito. Selezionalo e copialo manualmente.
+fallback: Per vedere i miei recapiti, attiva JavaScript per questo sito e ricarica la pagina.
+error: Non riesco a mostrare i recapiti. Ricarica la pagina con JavaScript attivo o prova con un altro browser.
 privacy:
   title: Privacy e contatti
   items:
     - title: Quando visiti il sito
-      text: Questo sito non usa cookie né strumenti di tracciamento. GitHub Pages, che ospita le pagine, registra l’indirizzo IP dei visitatori per ragioni di sicurezza.
-    - title: Quando mi contatti
-      text: Uso i recapiti e le informazioni che scegli di condividere per rispondere alla tua richiesta. Per farlo ho bisogno di un modo per ricontattarti. Evita di inviare dati sanitari o informazioni che identifichino clienti o pazienti.
-    - title: I servizi che scegli
-      text: I collegamenti aprono la tua applicazione di posta, il telefono o WhatsApp. A questi servizi si applicano le rispettive informative sulla privacy.
-    - title: I tuoi dati
-      text: Puoi scrivermi per chiedere accesso, rettifica o cancellazione dei tuoi dati, per limitarne il trattamento, opporti o richiederne la portabilità nei casi previsti. Puoi presentare reclamo al Garante per la protezione dei dati personali.
+      text: Questo sito non usa strumenti di tracciamento. GitHub Pages ospita il sito e registra l’indirizzo IP di chi lo visita per motivi di sicurezza.
+    - title: Quando mi scrivi o mi chiami
+      text: Uso le informazioni che mi comunichi per rispondere alla tua richiesta. Per ricontattarti mi serve un tuo recapito.
+    - title: Le applicazioni che usi
+      text: Quando scegli un recapito, si apre l’applicazione che usi per scrivere o chiamare. A questi servizi si applicano le rispettive informative sulla privacy.
+    - title: Le richieste sui tuoi dati
+      text: Per informazioni sull’uso dei tuoi dati o per chiederne la rettifica o la cancellazione puoi scrivermi ai recapiti indicati in questa pagina.
   providerLabel: Leggi l’informativa di GitHub
   providerUrl: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  contactLink: Vai ai recapiti di Alice

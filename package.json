@@ -12,7 +12,7 @@
     "check": "astro check",
     "test": "vitest run",
     "test:e2e": "npm run build && node --test tests/e2e/*.test.mjs",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-dist-contacts.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

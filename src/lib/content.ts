@@ -1,423 +1,171 @@
-import { parse as parseYaml } from 'yaml';
+import { parseDocument } from 'yaml';
 import { z } from 'zod';
 import siteRaw from '../content/site.yml?raw';
-import homeRaw from '../content/home.yml?raw';
-import aboutRaw from '../content/about.yml?raw';
-import servicesRaw from '../content/services.yml?raw';
+import guideRaw from '../content/guide.yml?raw';
+import centerRaw from '../content/center.yml?raw';
+import clinicRaw from '../content/clinic.yml?raw';
+import trainingRaw from '../content/training.yml?raw';
 import contactRaw from '../content/contact.yml?raw';
+import { hasContactControls, isContactEmail, isContactPhone } from './contact-values';
+import { contactRules, findContactLeak } from './contact-leaks.mjs';
 import {
-  SERVICE_KEYS,
-  getServiceFragment,
-  getServiceHref,
-  normalizeItalianPhone,
-  validateEmailAddress,
-  validateHttpsUrl,
-  type PageKey,
-  type ServiceKey,
+  AUDIENCE_KEYS, FORMAT_FRAGMENTS, FORMAT_KEYS, getPagePath, guideFragment, localFragment,
+  type AudienceKey, type PageKey,
 } from './routes';
 
+const object = z.strictObject;
+const line = z.string().refine((value) => !hasContactControls(value) && !/[\u2028\u2029]/.test(value), 'Expected a single line without controls')
+  .trim().min(1, 'Required text');
+const text = z.string().trim().min(1, 'Required text');
+const optional = (schema: typeof line | typeof text) => z.preprocess(
+  (value) => value === null || (typeof value === 'string' && !value.trim()) ? undefined : value,
+  schema.optional(),
+);
+const metadata = object({ title: line, description: text });
+const photo = object({
+  src: line.refine((value) => /^\/media\/(?!.*[\\?#%])(?:[^/]+\/)*[^/]+\.(?:jpe?g|png|webp)$/i.test(value)
+    && value.startsWith('/media/') && !value.split('/').some((part) => part === '.' || part === '..'), 'Expected a logical media path'),
+  alt: line,
+});
+const pair = object({ title: line, text });
+const opening = object({ title: line, intro: text, aim: text, image: photo });
+const example = object({ title: line, intro: text, first: pair, next: pair, check: text, image: photo });
+const pairs = (max: number) => z.array(pair).min(1).max(max);
+const siteSchema = object({
+  name: line, brand: line, role: line, logo: photo,
+  nav: object({ contexts: line, method: line, profile: line, privacy: line }),
+  action: line,
+  ui: object({
+    skip: line, primary: line, secondary: line, open: line, close: line, back: line, returnHome: line,
+    profileLink: line, methodLink: line, exampleLabel: line, checkLabel: line,
+  }),
+  legalLine: optional(line),
+});
+const guideSchema = object({
+  seo: metadata,
+  hero: object({ title: line, intro: text, question: line, image: photo }),
+  method: object({ title: line, intro: text, consulting: pair, classroom: pair, onsite: pair, medical: pair }),
+  timing: pair,
+  profile: object({ title: line, intro: text, text, principle: line, trainingLink: line, image: photo }),
+  education: object({ title: line, items: pairs(10) }),
+  prompt: text,
+});
+const audienceSchema = object({
+  label: line, seo: metadata, hero: opening, example,
+  work: object({ title: line, items: pairs(6) }),
+  duration: optional(text), trust: text, prompt: text,
+});
+const contactSchema = object({
+  title: line, caution: text,
+  channels: object({
+    email: line.refine(isContactEmail, 'Expected a valid email address'),
+    phone: line.refine(isContactPhone, 'Expected an Italian international phone number'),
+    emailLabel: line, phoneLabel: line, chatLabel: optional(line), reply: optional(text),
+  }),
+  copy: object({ email: line, phone: line, emailSuccess: line, phoneSuccess: line, failure: text }),
+  fallback: text, error: text,
+  privacy: object({
+    title: line, items: pairs(10), providerLabel: line,
+    providerUrl: line.refine((value) => {
+      try {
+        const url = new URL(value);
+        return /^https:\/\/[^/?#@\\]+(?:[/?#]|$)/i.test(value) && url.protocol === 'https:' && !!url.hostname && !url.username && !url.password;
+      } catch {
+        return false;
+      }
+    }, 'Expected an absolute HTTPS URL without credentials'),
+    contactLink: line,
+  }),
+});
+
+const schemas = { site: siteSchema, guide: guideSchema, center: audienceSchema, clinic: audienceSchema, training: audienceSchema, contact: contactSchema };
+const sources = { site: siteRaw, guide: guideRaw, center: centerRaw, clinic: clinicRaw, training: trainingRaw, contact: contactRaw };
+type DocumentKey = keyof typeof schemas;
+type Documents = { [K in DocumentKey]: z.infer<(typeof schemas)[K]> };
+export type PhotoData = z.infer<typeof photo>;
+export type PairContent = z.infer<typeof pair>;
+export type SiteContent = Documents['site'];
+export type GuideContent = Documents['guide'];
+export type AudienceContent = Documents[AudienceKey];
+export type ContactContent = Documents['contact'];
+
+export function contentFile(key: DocumentKey) {
+  return `src/content/${key}.yml`;
+}
+
 export class ContentValidationError extends Error {
-  readonly file: string;
-  readonly issues: Array<{ path: string; message: string }>;
-
-  constructor(file: string, issues: Array<{ path: string; message: string }>) {
-    const details = issues
-      .map((issue) => (issue.path ? `${issue.path}: ${issue.message}` : issue.message))
-      .join('; ');
-    super(`Invalid content in ${file}: ${details}`);
+  constructor(file: string, issues: string[]) {
+    super(`${file}: ${issues.join('; ')}`);
     this.name = 'ContentValidationError';
-    this.file = file;
-    this.issues = issues;
   }
 }
 
-const singleLineString = z
-  .string()
-  .trim()
-  .min(1, 'Field is required and cannot be empty')
-  .refine((val) => !/[\r\n]/.test(val), 'Single-line field cannot contain line breaks');
-
-const textBlock = z
-  .string()
-  .trim()
-  .min(1, 'Field is required and cannot be empty');
-
-const logicalMediaPath = singleLineString.refine(
-  (val) => val.startsWith('/media/'),
-  'Image path must start with "/media/"'
-);
-
-export const photoSchema = z
-  .object({
-    src: logicalMediaPath,
-    alt: singleLineString,
-  })
-  .strict();
-
-export const metadataSchema = z
-  .object({
-    title: singleLineString,
-    description: textBlock,
-  })
-  .strict();
-
-export const pairSchema = z
-  .object({
-    title: singleLineString,
-    text: textBlock,
-  })
-  .strict();
-
-export const closingSchema = z
-  .object({
-    title: singleLineString,
-    action: singleLineString,
-  })
-  .strict();
-
-export const heroSchema = z
-  .object({
-    title: singleLineString,
-    intro: textBlock,
-    action: singleLineString,
-    image: photoSchema,
-  })
-  .strict();
-
-export const serviceSchema = z
-  .object({
-    title: singleLineString,
-    question: singleLineString,
-    intro: textBlock,
-    focus: singleLineString,
-    items: z.array(singleLineString).min(1, 'At least 1 item is required').max(8, 'At most 8 items are allowed'),
-    image: photoSchema,
-  })
-  .strict();
-
-const emailField = singleLineString.superRefine((val, ctx) => {
+function parseContent<K extends DocumentKey>(key: K, raw: string): Documents[K] {
+  const file = contentFile(key);
+  let input: unknown;
   try {
-    validateEmailAddress(val);
-  } catch (err) {
-    ctx.addIssue({
-      code: 'custom',
-      message: err instanceof Error ? err.message : 'Invalid email address',
-    });
+    const doc = parseDocument(raw, { prettyErrors: false });
+    if (doc.errors.length || doc.warnings.length) throw new Error();
+    input = doc.toJS({ maxAliasCount: 0 });
+  } catch {
+    throw new ContentValidationError(file, ['$: Invalid YAML']);
   }
-});
-
-const phoneField = singleLineString.superRefine((val, ctx) => {
-  try {
-    normalizeItalianPhone(val);
-  } catch (err) {
-    ctx.addIssue({
-      code: 'custom',
-      message: err instanceof Error ? err.message : 'Invalid Italian phone number',
-    });
-  }
-});
-
-const httpsUrlField = singleLineString.superRefine((val, ctx) => {
-  try {
-    validateHttpsUrl(val);
-  } catch (err) {
-    ctx.addIssue({
-      code: 'custom',
-      message: err instanceof Error ? err.message : 'Invalid HTTPS URL',
-    });
-  }
-});
-
-const optionalLegalLine = z.preprocess(
-  (value) => {
-    if (value === null || value === undefined) return undefined;
-    if (typeof value === 'string') {
-      const trimmed = value.trim();
-      return trimmed.length === 0 ? undefined : trimmed;
-    }
-    return value;
-  },
-  singleLineString.optional()
-);
-
-export const siteSchema = z
-  .object({
-    name: singleLineString,
-    brand: singleLineString,
-    role: singleLineString,
-    logo: photoSchema,
-    nav: z
-      .object({
-        home: singleLineString,
-        about: singleLineString,
-        services: singleLineString,
-        contact: singleLineString,
-        privacy: singleLineString,
-      })
-      .strict(),
-    ui: z
-      .object({
-        skip: singleLineString,
-        primary: singleLineString,
-        secondary: singleLineString,
-        open: singleLineString,
-        close: singleLineString,
-        back: singleLineString,
-        returnHome: singleLineString,
-      })
-      .strict(),
-    channels: z
-      .object({
-        email: emailField,
-        phone: phoneField,
-        emailLabel: singleLineString,
-        phoneLabel: singleLineString,
-        chatLabel: singleLineString,
-      })
-      .strict(),
-    legalLine: optionalLegalLine,
-  })
-  .strict();
-
-export const voiceEntrySchema = z
-  .object({
-    quote: textBlock,
-    attribution: singleLineString,
-  })
-  .strict();
-
-const normalizedVoiceEntries = z.preprocess(
-  (value) => {
-    if (value === null || value === undefined) return [];
-    return value;
-  },
-  z.array(voiceEntrySchema).max(3, 'At most 3 testimonial entries are allowed')
-);
-
-export const homeSchema = z
-  .object({
-    seo: metadataSchema,
-    hero: heroSchema,
-    method: z
-      .object({
-        title: singleLineString,
-        intro: textBlock,
-        steps: z.array(pairSchema).length(3, 'Exactly 3 method steps are required'),
-        image: photoSchema,
-        action: singleLineString,
-      })
-      .strict(),
-    directory: z
-      .object({
-        title: singleLineString,
-        intro: textBlock,
-      })
-      .strict(),
-    voices: z
-      .object({
-        title: singleLineString,
-        entries: normalizedVoiceEntries,
-      })
-      .strict(),
-    closing: closingSchema,
-  })
-  .strict();
-
-export const aboutSchema = z
-  .object({
-    seo: metadataSchema,
-    hero: heroSchema
-      .extend({
-        text: textBlock,
-      })
-      .strict(),
-    vision: z
-      .object({
-        title: singleLineString,
-        lines: z.array(pairSchema).length(3, 'Exactly 3 vision lines are required'),
-      })
-      .strict(),
-    values: z
-      .object({
-        title: singleLineString,
-        items: z.array(pairSchema).min(1, 'At least 1 value is required').max(7, 'At most 7 values are allowed'),
-        image: photoSchema,
-      })
-      .strict(),
-    training: z
-      .object({
-        title: singleLineString,
-        items: z
-          .array(pairSchema)
-          .min(1, 'At least 1 training item is required')
-          .max(10, 'At most 10 training items are allowed'),
-      })
-      .strict(),
-    closing: closingSchema,
-  })
-  .strict();
-
-export const servicesSchema = z
-  .object({
-    seo: metadataSchema,
-    hero: heroSchema
-      .extend({
-        indexLabel: singleLineString,
-      })
-      .strict(),
-    consulting: serviceSchema,
-    classroom: serviceSchema,
-    onsite: serviceSchema,
-    medical: serviceSchema,
-    faq: z
-      .object({
-        title: singleLineString,
-        items: z.array(pairSchema).min(1, 'At least 1 FAQ item is required').max(8, 'At most 8 FAQ items are allowed'),
-      })
-      .strict(),
-    closing: closingSchema,
-  })
-  .strict();
-
-export const contactSchema = z
-  .object({
-    seo: metadataSchema,
-    hero: z
-      .object({
-        title: singleLineString,
-        intro: textBlock,
-        reply: textBlock,
-        image: photoSchema,
-      })
-      .strict(),
-    privacy: z
-      .object({
-        title: singleLineString,
-        items: z
-          .array(pairSchema)
-          .min(1, 'At least 1 privacy paragraph is required')
-          .max(10, 'At most 10 privacy paragraphs are allowed'),
-        providerLabel: singleLineString,
-        providerUrl: httpsUrlField,
-      })
-      .strict(),
-  })
-  .strict();
-
-export type PhotoData = z.infer<typeof photoSchema>;
-export type MetadataContent = z.infer<typeof metadataSchema>;
-export type PairContent = z.infer<typeof pairSchema>;
-export type ClosingContent = z.infer<typeof closingSchema>;
-export type HeroContent = z.infer<typeof heroSchema>;
-export type ServiceContent = z.infer<typeof serviceSchema>;
-export type VoiceEntry = z.infer<typeof voiceEntrySchema>;
-export type SiteContent = z.infer<typeof siteSchema>;
-export type SiteChannels = SiteContent['channels'];
-export type HomeContent = z.infer<typeof homeSchema>;
-export type AboutContent = z.infer<typeof aboutSchema>;
-export type ServicesContent = z.infer<typeof servicesSchema>;
-export type ContactContent = z.infer<typeof contactSchema>;
-
-export interface OrderedServiceItem {
-  key: ServiceKey;
-  fragment: string;
-  href: string;
-  inPageHref: string;
-  data: ServiceContent;
-}
-
-function parseAndValidate<T extends z.ZodType>(file: string, rawYaml: string, schema: T): z.infer<T> {
-  let parsed: unknown;
-  try {
-    parsed = parseYaml(rawYaml);
-  } catch (err) {
-    throw new ContentValidationError(file, [
-      { path: '', message: err instanceof Error ? err.message : 'YAML syntax error' },
-    ]);
-  }
-
-  const result = schema.safeParse(parsed);
+  const result = schemas[key].safeParse(input);
   if (!result.success) {
-    const issues = result.error.issues.map((issue) => ({
-      path: issue.path.join('.'),
-      message: issue.message,
+    throw new ContentValidationError(file, result.error.issues.map((issue) => {
+      const field = issue.path.length ? issue.path.map(String).join('.') : '$';
+      // Unknown property names can themselves contain sensitive data.
+      const constraint = issue.code === 'unrecognized_keys' ? 'Unexpected fields' : issue.message;
+      return `${field}: ${constraint}`;
     }));
-    throw new ContentValidationError(file, issues);
   }
-
-  return result.data;
+  return result.data as Documents[K];
 }
 
-export function parseSiteYaml(raw: string, file = 'src/content/site.yml'): SiteContent {
-  return parseAndValidate(file, raw, siteSchema);
-}
-
-export function parseHomeYaml(raw: string, file = 'src/content/home.yml'): HomeContent {
-  return parseAndValidate(file, raw, homeSchema);
-}
-
-export function parseAboutYaml(raw: string, file = 'src/content/about.yml'): AboutContent {
-  return parseAndValidate(file, raw, aboutSchema);
-}
-
-export function parseServicesYaml(raw: string, file = 'src/content/services.yml'): ServicesContent {
-  return parseAndValidate(file, raw, servicesSchema);
-}
-
-export function parseContactYaml(raw: string, file = 'src/content/contact.yml'): ContactContent {
-  return parseAndValidate(file, raw, contactSchema);
-}
-
-let cachedSite: SiteContent | undefined;
-let cachedHome: HomeContent | undefined;
-let cachedAbout: AboutContent | undefined;
-let cachedServices: ServicesContent | undefined;
-let cachedContact: ContactContent | undefined;
-
-export function getSiteContent(): SiteContent {
-  cachedSite ??= parseSiteYaml(siteRaw);
-  return cachedSite;
-}
-
-export function getHomeContent(): HomeContent {
-  cachedHome ??= parseHomeYaml(homeRaw);
-  return cachedHome;
-}
-
-export function getAboutContent(): AboutContent {
-  cachedAbout ??= parseAboutYaml(aboutRaw);
-  return cachedAbout;
-}
-
-export function getServicesContent(): ServicesContent {
-  cachedServices ??= parseServicesYaml(servicesRaw);
-  return cachedServices;
-}
-
-export function getContactContent(): ContactContent {
-  cachedContact ??= parseContactYaml(contactRaw);
-  return cachedContact;
-}
-
-export function getPageSeo(page: PageKey): MetadataContent {
-  switch (page) {
-    case 'home':
-      return getHomeContent().seo;
-    case 'about':
-      return getAboutContent().seo;
-    case 'services':
-      return getServicesContent().seo;
-    case 'contact':
-      return getContactContent().seo;
+export function loadContent(raw: Record<DocumentKey, string> = sources): Documents {
+  const documents = {
+    site: parseContent('site', raw.site),
+    guide: parseContent('guide', raw.guide),
+    center: parseContent('center', raw.center),
+    clinic: parseContent('clinic', raw.clinic),
+    training: parseContent('training', raw.training),
+    contact: parseContent('contact', raw.contact),
+  };
+  const rules = contactRules(documents.contact.channels);
+  function inspect(key: DocumentKey, value: unknown, field = '') {
+    if (typeof value === 'string') {
+      if (key === 'contact' && (field === 'channels.email' || field === 'channels.phone')) return;
+      const leak = findContactLeak(value, rules);
+      if (leak) throw new ContentValidationError(contentFile(key), [`${field}: ${leak}`]);
+    } else if (value && typeof value === 'object') {
+      for (const [part, entry] of Object.entries(value)) inspect(key, entry, field ? `${field}.${part}` : part);
+    }
   }
+  for (const key of Object.keys(schemas) as DocumentKey[]) inspect(key, documents[key]);
+  return documents;
 }
 
-export function getOrderedServices(services: ServicesContent = getServicesContent()): OrderedServiceItem[] {
-  return SERVICE_KEYS.map((key) => ({
-    key,
-    fragment: getServiceFragment(key),
-    href: getServiceHref(key),
-    inPageHref: getServiceHref(key, { inPage: true }),
-    data: services[key],
-  }));
+let cache: Documents | undefined;
+const getContent = () => cache ??= loadContent();
+export const getSiteContent = () => getContent().site;
+export const getGuideContent = () => getContent().guide;
+export const getAudienceContent = (key: AudienceKey) => getContent()[key];
+export const getContactContent = () => getContent().contact;
+export const getPageSeo = (page: PageKey) => getContent()[page].seo;
+export const getPagePrompt = (page: PageKey) => getContent()[page].prompt;
+
+export function getAudiences(documents = getContent()) {
+  return AUDIENCE_KEYS.map((key) => ({ key, href: getPagePath(key), label: documents[key].label }));
+}
+
+export function getFormats(guide = getGuideContent()) {
+  return FORMAT_KEYS.map((key) => {
+    const fragment = FORMAT_FRAGMENTS[key];
+    return { key, fragment, href: guideFragment(fragment), localHref: localFragment(fragment), ...guide.method[key] };
+  });
+}
+
+export function getTiming(page: PageKey, documents = getContent()): PairContent {
+  const { timing } = documents.guide;
+  return page === 'guide' ? timing : { ...timing, text: documents[page].duration ?? timing.text };
 }

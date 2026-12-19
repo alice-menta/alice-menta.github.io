@@ -1,34 +1,32 @@
 ---
+import Head from '../components/Head.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import TextLink from '../components/TextLink.astro';
+import ContactSection from '../components/ContactSection.astro';
+import PrivacyNote from '../components/PrivacyNote.astro';
+import { getPagePrompt, getSiteContent } from '../lib/content';
+import { FRAGMENTS, localFragment, type PageKey } from '../lib/routes';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/layout.css';
 import '../styles/motion.css';
 
-import { getSiteContent } from '../lib/content';
-import { FRAGMENTS, type PageKey } from '../lib/routes';
-import Footer from '../components/Footer.astro';
-import Head from '../components/Head.astro';
-import Header from '../components/Header.astro';
-
-export interface Props {
-  page: PageKey;
-  mainClass?: string;
-}
-
-const { page, mainClass } = Astro.props;
-const site = getSiteContent();
+interface Props { page: PageKey }
+const { page } = Astro.props;
 ---
-
 <!doctype html>
 <html lang="it">
-  <Head page={page} />
-  <body id={FRAGMENTS.top} tabindex="-1">
-    <a class="skip-link" href={`#${FRAGMENTS.main}`}>{site.ui.skip}</a>
-    <Header currentPage={page} />
-    <main id={FRAGMENTS.main} tabindex="-1" class={mainClass}>
+  <Head {page} />
+  <body id={FRAGMENTS.top} tabindex="-1" data-type="service">
+    <TextLink class="skip-link" href={localFragment(FRAGMENTS.main)} label={getSiteContent().ui.skip} icon="arrow-down" />
+    <Header />
+    <main id={FRAGMENTS.main} tabindex="-1">
       <slot />
+      <ContactSection prompt={getPagePrompt(page)} />
+      {page === 'guide' && <PrivacyNote />}
     </main>
-    <Footer currentPage={page} />
+    <Footer {page} />
     <script>
       import '../scripts/menu';
       import '../scripts/moments';
