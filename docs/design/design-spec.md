@@ -1,164 +1,217 @@
-# Alice Menta · Direzione creativa e specifica del sito
+# Alice Menta · Specifica di progetto v2
 
-## A due voci
+## Il passaggio di mano
 
-Una cliente telefona al centro. Quando arriva, deve raccontare tutto da capo? In questa piccola scena si vedono l’organizzazione, l’ascolto e il ruolo di chi lavora alla reception. È il punto di partenza del sito. Chi legge riconosce una situazione del proprio lavoro e Alice risponde con un gesto che si può provare.
+Un’estetista saluta una cliente ancora incerta. Al banco, chi la accoglie le chiede se ha già deciso o le propone di controllare insieme gli orari? In studio una domanda torna al medico. In aula una frase imparata la mattina deve servire al lavoro il giorno dopo. Sono questi i passaggi in cui si vede il mestiere di Alice. Il sito ne mette uno nelle mani del lettore, gli fa provare una scelta e gli lascia una domanda con cui valutarla.
 
-La pagina si impagina come un’intervista. Le domande hanno il respiro di una rivista, le risposte la precisione di un appunto di lavoro. Una sottile riga orizzontale, interrotta da uno spazio, riprende il vuoto che attraversa la M del marchio. A sinistra si apre la domanda, a destra si legge la risposta. Sul telefono si ritrovano una sotto l’altra. La riga ricompare soltanto nell’indice dei servizi, nei principi di Alice e nei contatti.
+**Scelta rispetto alla v1.** Abbandono *A due voci* come impianto. L’intervista dava ritmo alla lettura, ma per arrivare al proprio caso bisognava riconoscersi in un nome di servizio e cercare altrove esperienza e recapiti. Qui il primo gesto è scegliere il proprio ambiente. La singola pagina contiene esempio, modo di lavorare, tempi, ragione per fidarsi e un invito pertinente. Tengo la carta e il calcare degli interni, la ruggine della giacca in aula e la coppia Newsreader e DM Sans. Sono riconoscibili nelle foto, leggibili e già ottimizzati. Cambio la gerarchia. Il corsivo spetta alla domanda che il lettore porta con sé, il colore pieno all’azione, lo spazio bianco ai passaggi tra persone. Sparisce il filetto che in v1 si confondeva con i link.
 
-Il ritratto guarda chi legge. Poi si entra nel centro, si assiste a una lezione e ci si siede al tavolo con Alice. Il colore viene dalla giacca che indossa in aula. Evitare foglie di menta, oro, sigilli, fotografie di repertorio, finti biglietti da visita, griglie di riquadri identici e promesse di risultati. Il lavoro delle persone è la materia visiva del progetto.
+Servizio professionale, `data-type="service"`, meta `page-type=service` e `site-kind=other`. Fotografie originali, composizioni piane, margini uguali e una decisione per scena. Nessun materiale di repertorio, cornice da dispositivo, carosello, filtro, diagramma, gradiente, ombra, testo sulle foto o didascalia. La densità segue la lettura. Su schermi bassi e con testi CMS estesi la pagina cresce. I fatti vengono da `_source/content.md` e dalle scelte già documentate in v1. Gli esempi sono ipotetici. Nessuna cifra di rendimento, prestazione sanitaria, durata, tariffa, referenza o presenza geografica dedotta.
 
-**Obiettivo.** Un titolare, un medico o chi organizza corsi deve riconoscere il tipo di intervento che gli serve e raggiungere Alice direttamente. La voce è in prima persona, dà del tu, distingue cliente e paziente. I verbi descrivono azioni osservabili. Le domande sono esempi editoriali, mai parole attribuite a clienti.
+## Architettura e percorsi
 
-## Impianto e mappa
+Quattro URL indicizzabili in una struttura a un solo livello. La radice è una scelta e una guida trasversale. Le altre tre sono risposte autonome, condivisibili anche senza passare dalla radice. Documento dei testi in [copy.md](copy.md), tipi e configurazione in [content-model.md](content-model.md). Le chiavi dopo il nome del documento sono ID redazionali. Gli slug italiani fanno parte del contenuto pubblico, mentre file, commenti e identificativi tecnici sono in inglese.
 
-Sito di servizi professionali, lingua `it`. Astro nella versione stabile più recente all’avvio, output statico, nessun framework UI, CSS condiviso e poche righe di JavaScript vanilla per il menu e due interventi tipografici. Contenuto disponibile nell’HTML iniziale. GitHub Pages da `main` del repository `alice-menta/alice-menta.github.io` tramite GitHub Actions. Origine `https://www.alicementabeautyconsultant.com`, base `/`, URL di pagina con slash finale. `public/CNAME` entra solo nella fase di cambio DNS.
-
-| URL | Voce e documento | Funzione |
+| Chiave e URL | Prima decisione | Risposta e criterio osservabile |
 | --- | --- | --- |
-| `/` | `site.nav.home` · `home` | Riconoscere il problema e scegliere il servizio |
-| `/chi-sono/` | `site.nav.about` · `about` | Conoscere Alice e leggere il percorso formativo |
-| `/servizi/` | `site.nav.services` · `services` | Confrontare consulenza, aula, presenza in struttura e lavoro con gli studi |
-| `/contatti/` | `site.nav.contact` · `contact` | Scrivere o chiamare |
-| `/contatti/#privacy` | `site.nav.privacy` · `contact.privacy` | Leggere la nota sui dati dal footer di ogni pagina |
+| `guide` · `/` | Qual è il mio ambiente? Oppure conosco già Alice. | Tre ingressi subito, confronto operativo, esperienza e formazione raggiungibili direttamente. |
+| `center` · `/centri-estetici/` | Come seguire una proposta che resta aperta? | Dalla cabina al banco. Il team confronta il valore delle proposte con quello dei percorsi acquistati e indaga le ragioni delle esitazioni. |
+| `clinic` · `/studi-medici/` | Come coordinare medico e personale? | Dalla visita alla reception. Il paziente sa a chi riportare un dubbio clinico e chi si occupa del calendario. |
+| `training` · `/societa-di-formazione/` | Che cosa saprà fare chi torna in cabina o al banco? | Dal programma alla prova. Ogni partecipante può formulare una domanda utile al proprio ruolo. |
 
-Ogni riferimento puntato corrisponde a un blocco di [copy.md](copy.md). Il [modello dei contenuti](content-model.md) definisce campi, dipendenze e configurazione da copiare. I componenti possiedono il layout, mai il testo. Anche alt, nomi accessibili, SEO e immagini sono dati editoriali. Le scritte già impresse nelle foto e nel logo fanno parte dei rispettivi file sostituibili.
+**Unica azione primaria** `site.action`, inizialmente «Contatta Alice», verso `#parliamone` della pagina corrente. Sempre visibile nella testata in flusso, anche a menu chiuso. Ricompare dopo il confronto in guida e dopo le modalità nei percorsi. Nessuna seconda azione piena nello stesso gruppo. Nel punto di arrivo il visitatore trova un suggerimento specifico su cosa raccontare, l’email per prima e poi le altre modalità. Nessun modulo, prenotazione simulata o testo inviato automaticamente.
 
-## Colore
+**Strade brevi.** Chi arriva su raccomandazione sceglie `/#alice` dalla testata, può leggere `/#formazione` o passare subito ai recapiti. Chi deve scegliere tra un corso e un affiancamento va a `/#come-lavoro`. Chi arriva da un motore di ricerca trova sul percorso tutto ciò che serve a decidere, anche la durata, e può cambiare ambiente dal footer. Nessun filtro client, quiz, scheda nascosta o scelta salvata.
 
-I valori riportano il contrasto WCAG in sRGB a piena opacità, arrotondato a due decimali. L’ordine delle tre colonne è sempre carta, calcare, fondo del marchio.
+| Destinazioni pubbliche stabili | Uso |
+| --- | --- |
+| `/#percorsi`, `/#come-lavoro`, `/#alice`, `/#formazione`, `/#privacy` | Selettore, confronto, profilo, curriculum, informativa |
+| `/#consulenza`, `/#aula`, `/#affiancamento`, `/#studi-medici` | Righe del confronto da `guide.method` nell’ordine `consulting`, `classroom`, `onsite`, `medical` |
+| `#esempio`, `#lavoro` | Scena e modalità di ciascuna delle tre pagine di destinazione |
+| `#top`, `#main`, `#parliamone` | Inizio, contenuto e recapiti locali su tutte le pagine canoniche |
 
-| Token | Hex | Uso | Su carta | Su calcare | Su fondo del marchio |
-| --- | --- | --- | ---: | ---: | ---: |
-| `paper` | `#F8F5F0` | Sfondo principale, testo su accento | — | — | — |
-| `stone` | `#EEE6DC` | Superficie secondaria e chiusure | — | — | — |
-| `brand-surface` | `#F4F4F4` | Testata, uguale al bordo del JPEG originale | — | — | — |
-| `ink` | `#25211F` | Titoli e testo corrente | 14,67 | 12,91 | 14,51 |
-| `muted` | `#5E554F` | Ruolo, note, informazioni di servizio | 6,69 | 5,88 | 6,61 |
-| `rust` | `#A03919` | Link, pulsante, focus e parola in evidenza | 6,24 | 5,49 | 6,17 |
-| `rust-deep` | `#7E2B13` | Hover e pressione | 8,61 | 7,58 | 8,52 |
-| `rule` | `#CCBFB3` | Solo separatori ornamentali, mai segnale unico | — | — | — |
+**Compatibilità.** Da un’unica mappa generare con Astro quattro file indice statici, senza router né dipendenza da regole server. Il canonical è assoluto e senza hash sulla radice. Titolo da `guide.seo.title`, `noindex,follow`, refresh HTML immediato alla destinazione relativa alla root e link di riserva visibile con lo stesso href. Il link ha gli stessi stati di ogni link testuale. Nessun altro contenuto, script di contatto, grafo o voce sitemap. Non promettere redirect HTTP. Verificare anche la normalizzazione senza slash su Pages.
 
-Sul pulsante ruggine il testo carta raggiunge 6,24:1, su ruggine scuro 8,61:1. L’unica fascia satura usa carta su ruggine e il pulsante inverso usa ruggine su carta. Controlli, segni di apertura e indicatori di stato usano `ink`, `rust` o `paper` sul rispettivo fondo ammesso. Soglia minima 4,5:1 per tutto il testo vivo, 3:1 per bordi funzionali e focus. Nessun testo sopra le fotografie. Niente opacità ridotta per link già visitati.
-
-## Tipografia
-
-[Newsreader](https://fontsource.org/fonts/newsreader) riprende il contrasto tra aste del monogramma e si legge bene anche nelle domande lunghe. [DM Sans](https://fontsource.org/fonts/dm-sans) dà alle risposte una voce diretta. Usare `@fontsource-variable/newsreader` e `@fontsource-variable/dm-sans`, WOFF2 Latin locali, tondo e vero corsivo per Newsreader, solo tondo per DM Sans. Includere accenti italiani, apostrofo curvo e ®. `font-display: swap`, niente sintesi. Fallback Georgia, serif e Arial, sans-serif rispettivamente.
-
-| Stile | Famiglia e peso | px a 375 / 768 / 1440 | Interlinea | Spaziatura lettere |
-| --- | --- | --- | --- | --- |
-| Frase dei principi | Newsreader 450 | 44 / 64 / 88 | 1,04 | −0,035 em |
-| H1 | Newsreader 450 | 40 / 52 / 72 | 1,04 | −0,035 em |
-| H2 | Newsreader 450 | 34 / 44 / 54 | 1,09 | −0,025 em |
-| Domanda o citazione | Newsreader 400 corsivo | 25 / 30 / 36 | 1,18 | −0,012 em |
-| H3 e nomi dei servizi nell’indice | DM Sans 600 | 19 / 21 / 23 | 1,28 | −0,015 em |
-| Apertura | DM Sans 400 | 18 / 19 / 21 | 1,5 | −0,01 em |
-| Corpo, liste e FAQ | DM Sans 400 | 16 / 17 / 18 | 1,58 | 0 |
-| Menu, link e azioni | DM Sans 600 | 16 / 16 / 16 | 1,35 | 0 |
-| Note e ruolo | DM Sans 500 | 14 / 14 / 15 | 1,5 | 0,015 em |
-
-Convertire in rem con base 16. Interpolare linearmente con `clamp` tra le tre misure, arrestarsi agli estremi. A 320 px H1 minimo 36 px. Corpo massimo 62ch, apertura 46ch, H1 18ch, H2 25ch. Bilanciare i titoli con `text-wrap: balance`, prosa con `pretty` se disponibile. Nessun a capo nei dati, nessun taglio a numero di righe. Consentire sillabazione italiana nel corpo e a capo di emergenza per email, titoli lunghi e zoom. Corsivo riservato alla voce di chi pone la domanda e alle citazioni autorizzate. Nessuna maiuscola imposta.
-
-## Griglia e ritmo
-
-- Usare spazi di 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96 e 120 px, convertiti in rem. Lasciare 16 px tra paragrafi, 24 tra titolo e corpo, 32 tra corpo e azione. Sul telefono rispettivamente 12, 16 e 24.
-- Da 1024 px, contenitore centrato di larghezza `min(100% - 128px, 1248px)` con 12 colonne e canali da 24 px. A 1440 i bordi sono a x 96 e 1344, colonne da 82. Nelle indicazioni seguenti gli intervalli sono inclusivi.
-- Fra 768 e 1023 px, 8 colonne, margini 40 e canali 20. A 768 restano 688 px. Usare 4+4 per le coppie brevi e 3+5 per titolo e lista. Per le aperture seguire le eccezioni di pagina. Sotto 768 px, 4 colonne di costruzione, margini 20 e canali 12, un solo flusso di lettura. Margini 16 sotto 360 px. A 375 il testo dispone di 335 px.
-- A 1440 × 900 l’apertura con testata occupa il primo schermo. Testata in flusso alta 96 px, apertura con altezza minima pari al resto di 100svh. Centrare verticalmente la composizione. A 768 testata 80, su telefono 72. Su schermi bassi e telefono il contenuto detta l’altezza, CTA prima della foto e foto visibilmente avviata se lo spazio lo consente. Nessun taglio per imporre la piega.
-- Ogni capitolo principale presenta una sola idea, H2 in testa e una composizione completa. A 1440 × 900 mirare a uno schermo per capitolo, con 96 px di respiro sopra e sotto inclusi nella misura. Usare lo spazio restante per distribuire righe e immagine. Indice, FAQ o formazione possono condividere la chiusura nello stesso schermo terminale. Nessun vuoto di un’intera schermata dopo l’ultima riga. A tablet 80 px per lato verticale, a telefono 64. Minimi, mai altezze bloccate. Se cresce il contenuto, si allunga la sezione senza sovrapposizioni.
-- Angoli a 0 per immagini e liste, 4 px per controlli e focus. Nessuna ombra. Divisori 1 px continui. La riga interrotta è una coppia di filetti da 1 px sulle due colonne con interruzione pari al canale. Sul telefono il filetto ha un’apertura di 12 px a tre quarti della larghezza. Si disegna con CSS, senza contenuto testuale generato.
-
-## Fotografie
-
-Tutti i 13 file sono stati esaminati. Il ritratto è `home-02.jpg`, mentre `home-01.jpg` mostra un interno. I nomi di sinistra identificano le fonti e quelli di destra le copie in `src/assets/media/`. Coordinate in pixel dall’angolo superiore sinistro. Rapporti larghezza/altezza. Le percentuali indicano `object-position` orizzontale e verticale per `cover`. Dove indicato “intera” rispettare il rapporto intrinseco e usare `contain`. Usare colore naturale, nessun filtro, viraggio, duotone, sfumatura o didascalia.
-
-| Fonte e dimensioni | Copia e collocazione | Inquadratura desktop, tablet e telefono |
+| Alias | Destinazione anche senza JS | Testo link |
 | --- | --- | --- |
-| `logo-01.jpg` 360×282 | `logo.jpg` · testata | Intera, larga 88 / 76 / 64 px. Conservare il fondo e la firma. |
-| `home-02.jpg` 1280×853 | `portrait.jpg` · `home.hero` | 7:8 al 51% 42%, 3:2 a tablet, 5:4 a telefono. Ricci interi e occhi nel terzo alto. |
-| `home-01.jpg` 1536×2048 | `reception.jpg` · `home.method` | 4:5 nell’area delle nicchie, 60% 100%. Tablet 4:5, telefono 3:2 allo stesso fuoco. Escludere la bocchetta in alto. |
-| `servizi-03.jpg` 1200×1200 | `lecture.jpg` · `about.hero` | Quadrata intera alle tre larghezze. Preservare gesto, giacca e titolo proiettato. |
-| `chi-sono-02.jpg` 215×609 | `speaker.jpg` · `about.values` | Intera, figura verticale isolata nel margine, larga al massimo 160 / 128 / 104 px. Mai sfondo o banda. |
-| `servizi-04.jpg` 1154×1154 | `arch.jpg` · `services.hero` | 4:5 al 72% 45%, 2:1 al 60% 0% a tablet, 4:3 al 64% 0% su telefono. Mantenere la sommità dell’arco. |
-| `servizi-02.jpg` 591×591 | `consultation.jpg` · `services.consulting` | Prima copia ritagliata x 0, y 0, 591×552 per escludere la barra inferiore. Poi intera, massimo 400 px. Conservare volto a sinistra e penna. |
-| `home-04.jpg` 353×279 | `workshop.jpg` · `services.classroom` | Intera, inserto largo al massimo 224 / 180 / 168 px. Includere la prima fila. |
-| `chi-sono-01.jpg` 1962×2048 | `entrance.jpg` · `services.onsite` | Vista ampia 5:4 al 50% 70%, 4:5 a tablet e 3:2 al 50% 65% su telefono. Lasciare visibili passaggio e panca. |
-| `servizi-05.jpg` 642×642 | `office.jpg` · `services.medical` | Quadrata intera, massimo 416 px, scrivania e lettino nello stesso quadro. |
-| `contatti-01.jpg` 1280×591 | `conversation.jpg` · `contact.hero` | Prima copia x 200, y 0, 880×564 per rimuovere bande nere laterali e barra bianca. Usarla intera, massimo 612 px. Mantenere entrambe le interlocutrici. |
-| `home-03.jpg` 640×480 | Archivio | Schermo blu con marchio di terzi in primo piano. Escludere per evitare di suggerire una collaborazione. |
-| `servizi-01.jpg` 2560×1706 | Archivio | Sfocatura astratta, senza soggetto leggibile. L’arco identifica meglio l’ambiente di lavoro. |
+| `/home-page/` | `/` | `site.ui.returnHome` |
+| `/chi-sono/` | `/#alice` | `site.nav.profile` |
+| `/servizi/` | `/#come-lavoro` | `site.nav.method` |
+| `/contatti/` | `/#parliamone` | `site.action` |
 
-Per `reception.jpg` preparare una copia iniziale x 0, y 512, 1536×1536 prima dei tagli responsive. Così il condizionatore rimane fuori anche a 4:5. Usare copie senza metadati di posizione, orientate correttamente. Le dimensioni massime si intendono in pixel CSS, sempre entro la colonna e senza ingrandire file piccoli. Un’immagine statica non simula un link.
+Per i segnalibri v1, prima del refresh un piccolo script inline confronta pathname e hash con una lista chiusa. Da `/servizi/` inoltrare i quattro hash del confronto, da `/chi-sono/#formazione` a `/#formazione` e da `/contatti/#privacy` a `/#privacy` con `location.replace`. Solo costanti della mappa, mai riflettere input libero. Senza JS o con hash ignoto vale la destinazione base in tabella. Verificare che il refresh successivo non prevalga, Back non rimandi in ciclo e la pagina di destinazione offra anche il percorso ai contenuti più specifici.
+
+## Fondamenta e confini
+
+Astro statico, TypeScript strict, `site` invariato a `https://www.alicementabeautyconsultant.com`, base `/` e slash finale, GitHub Pages tramite Actions esistente. Nessun framework UI, servizio di invio, tracker, SDK CMS o chiamata remota al caricamento. JavaScript vanilla circoscritto alle interazioni indicate.
+
+| Decisione | Ambito e conseguenza |
+| --- | --- |
+| **KEEP · conservare** | Toolchain, lockfile, workflow, parser YAML con cache ed errori puntuali, resolver ricorsivo, `Photo` con `Picture`, generazione favicon e cover, pulizia `dist-media.ts`, font locali, griglia, `Icon` con attributi inoltrati, dialogo nativo, osservatore e test con Astro Container, Vitest e Chrome di `tests/e2e/chrome.mjs`. Sono già verificabili con sostituzioni CMS e browser reale. |
+| **ADAPT · adattare** | Schemi, loader e `.pages.yml` ai sei file. Mappe di `routes.ts`, slot, priorità, `sizes` e fonte social, `Head` e `metadata.ts` ai nuovi URL e al grafo minimo. `SiteLayout`, `Header`, `Footer`, `Action`, `menu.ts`, `moments.ts` e quattro CSS globali ai nuovi percorsi, focus e stati. Adattare l’alias, il filtro sitemap e le prove comportamentali. Rendere obbligatoria la verifica dell’artefatto finito. |
+| **REWRITE · riscrivere** | Composizioni e test delle pagine, vecchi gruppi Home, profilo, servizi e contatti, `IndexRow`, `Closing`, CSS di pagina e regole orizzontali. Sostituire `getContactHrefs`, `ContactLinks` e l’email della nota privacy con un solo punto di resa locale e un collegamento interno. Eliminare i vecchi contratti pubblici senza mantenere copie parallele nelle route storiche. |
+
+## Sistema visivo
+
+### Token
+
+Tutti i colori sono opachi. Su carta, calcare e fondo marchio il contrasto minimo dei testi sotto indicati è rispettivamente 6,24, 5,49 e 6,17 a 1. Soglia di progetto 4,5 a 1 per testo e 3 a 1 per segni funzionali e focus.
+
+| Token | Valore | Uso |
+| --- | --- | --- |
+| `paper` | `#F8F5F0` | Corpo pagina, testo sull’azione |
+| `stone` | `#EEE6DC` | Scena, confronto e zona recapiti quando adiacenti alla carta |
+| `brand-surface` | `#F4F4F4` | Testata in continuità con il JPEG del marchio e fondo icona |
+| `ink` | `#25211F` | Titoli e corpo |
+| `muted` | `#5E554F` | Ruoli e note |
+| `rust` | `#A03919` | Azione, testo dei link, accento tipografico e focus |
+| `rust-deep` | `#7E2B13` | Hover, pressione e testo in evidenza su calcare |
+
+Ritirare `rule`. Una sola famiglia di controlli, raggio 4 px. Foto a spigolo vivo. Spazi in rem equivalenti a 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96 e 120 px. Tra paragrafi 12 / 16 / 16, dal titolo al corpo 16 / 24 / 24, all’azione 24 / 32 / 32. Tutte le terne da qui in avanti seguono **375 / 768 / 1440**.
+
+| Token tipografico | Famiglia e peso | px di riferimento | Interlinea e tracking in em |
+| --- | --- | --- | --- |
+| H1 | Newsreader 450 | 40 / 52 / 68 | 1,04 · −0,035 |
+| H2 | Newsreader 450 | 34 / 42 / 52 | 1,09 · −0,025 |
+| Passaggio, termini `first` e `next` | Newsreader 450 | 32 / 40 / 56 | 1,08 · −0,025 |
+| Verifica e principio | Newsreader corsivo 400 | 25 / 30 / 36 | 1,2 · −0,012 |
+| Dato di contatto | Newsreader 450 | 30 / 32 / 36 | 1,2 · 0 |
+| H3 ordinario e scelta dell’attività | DM Sans 600 | 19 / 21 / 23 | 1,28 · −0,015 |
+| Apertura | DM Sans 400 | 18 / 19 / 21 | 1,5 · −0,01 |
+| Corpo, liste | DM Sans 400 | 16 / 17 / 18 | 1,58 · 0 |
+| Link di servizio e comandi | DM Sans 600 | 16 / 16 / 16 | 1,35 · 0 |
+| Etichette e note | DM Sans 500 | 14 / 14 / 15 | 1,5 · 0,015 |
+
+Conservare i due variabili Latin tondi e il vero corsivo locale 400. `font-display: swap`, niente sintesi, Georgia e Arial di riserva. Verificare accenti, apostrofo curvo e ®. Interpolazione lineare con `clamp` tra le tre misure in rem su base 16 e H1 fino a 36 a 320. H1 entro 19ch, H2 26ch, corpo 62ch, apertura 46ch. Bilanciare titoli e pulsanti lunghi, allineare a sinistra la prosa. Nessun a capo nel dato CMS, ellissi o altezza bloccata. Italiano sillababile solo nella prosa.
+
+### Misure e ritmo
+
+| Vista | Griglia centrata | Altezza minima testata | Respiro verticale ordinario per lato |
+| --- | --- | --- | --- |
+| 375×812, sotto 768 | 4 colonne di costruzione, margini 20 e canali 12, utile 335. Sotto 360 margini 16 | 72 | 56 |
+| 768×1024, fino a 1023 | 8 colonne, margini 40 e canali 20, utile 688 | 80 | 72 |
+| 1440×900, da 1024 | 12 colonne, `min(100% - 128px, 1248px)`, canali 24, bordi a 96 e 1344 | 96 | 96 |
+
+Comporre il primo schermo con sola apertura e testata. A 1440×900 centrare il contenuto in almeno 804 px residui, calcolo fluido `min(100svh, 900px)` meno la testata. Sotto 1024 far precedere il testo alla foto, con 24 / 32 px tra i due e prima azione già nella testata. Nessun taglio per far entrare una sezione. A telefono privilegiare le tre scelte rispetto alla foto. I capitoli maggiori sono composizioni da uno schermo di riferimento, con altezza naturale se il contenuto è breve. Evitare i 200 px vuoti della vecchia aula. Niente scroll obbligato, allineamenti sfalsati o nuovi bordi fuori griglia.
 
 ## Componenti e stati
 
-**Testata.** Sfondo `brand-surface`, divisore inferiore, logo a sinistra verso `/`. Il link contiene l’immagine con alt e `site.ui.returnHome` visivamente nascosto. A destra nav con `site.ui.primary`, quattro link nell’ordine della mappa, distanza 32 px. Contatti è un link marcato da freccia diagonale. Pagina attiva con `aria-current=page` e linea ruggine di 2 px sempre presente. Link normali con sottolineatura al passaggio e focus. Nessuna barra fissa.
+**Regola globale link e separatori.** La sola linea orizzontale sotto una parola è la sottolineatura di un collegamento. Tutti i link testuali, compresi quelli di navigazione, alias, privacy, recapiti, footer e salto, sono ruggine con `text-decoration-line: underline` sul solo span del testo, spessore 2 px, offset 0,18 em, `skip-ink: auto`. Segue ciascuna riga, anche dopo un ritorno a capo. Una freccia SVG decorativa da 20 px, separata di 8 px e non comprimibile, indica avanti, giù, su o uscita secondo destinazione. Mai bordo sotto un link, pseudo-elemento lineare, tratto sull’intera larghezza, sottolineatura di un titolo o filetto di destinazione. Logo immagine e azione piena sono le sole eccezioni alla sottolineatura. Visitato uguale al normale. Hover e focus portano a ruggine scuro e 3 px senza reflow. Il focus aggiunge sempre il contorno.
 
-**Menu sotto 768 px.** Mostrare testo `ui.open` e due tratti da 18 px. Solo dopo l’inizializzazione sostituire la nav in flusso con il comando che apre un dialogo nativo a tutto schermo, fondo carta, titolo accessibile `ui.primary`, chiusura `ui.close` e quattro link verticali in Newsreader 34. Stesse destinazioni e stato corrente del desktop. `aria-controls` ed `aria-expanded` sincronizzati, primo focus sulla chiusura, Tab confinato nel dialogo, Esc e scelta chiudono, ripristino del focus al comando salvo navigazione a destinazione. Bloccare lo scorrimento esterno solo durante l’apertura. Al ritorno a desktop chiudere e liberare lo scroll. Senza JS mantenere i quattro link visibili e nascondere i comandi inattivi.
+**Dividere con spazio e superficie.** Zero filetti orizzontali in tutto il sito, inclusi testata, menu, liste, alias e footer. Rimuovere `hr` decorativi, `.split-rule`, `.rule`, accenti animati e residui negli stili scoped. Gruppi indipendenti distano almeno 32 px. Se cambia argomento, usare carta contro calcare o 48 px di respiro. Il focus rettangolare e il bordo chiuso dei comandi non sono divisori. Verificare in scala di grigi, con puntatore fermo, senza CSS personalizzato del browser, con colori forzati e con link su due righe. In colori forzati usare LinkText, ButtonText, Canvas e Highlight, conservando forme e sottolineature.
 
-**Azioni.** Un solo pulsante pieno per gruppo, altezza minima 52, padding 16×24, ruggine su fondo chiaro come riempimento, testo carta. Su fascia ruggine invertire i colori. A 375 larghezza piena. Hover a `rust-deep` con spostamento verso l’alto di 2 px, pressione verso il basso di 1 px. Variante inversa in hover con fondo calcare e testo ruggine scuro. Secondaria come link ruggine con sottolineatura da 1 a 2 px e freccia che avanza di 3 px. Visitati invariati. Usare link per navigare, button solo per comandi. Nessuno stato disabilitato necessario.
+**Testata.** Marchio intero verso `/` con alt e `ui.returnHome` nascosto visivamente. Poi `nav.contexts`, `nav.method` e `nav.profile` con href alla radice e relativi frammenti, infine l’azione locale. A 1440 distanze 32, a 768 minimo 12 con ritorno naturale se serve. Sotto 768 logo, azione compatta e comando menu con `ui.open` e icona. A 320 o con testi lunghi la riga cresce o va a capo. Nessuna barra fissa. Il dialogo mobile contiene le tre voci e ripete l’azione perché il resto della pagina è inerte. Titolo accessibile `ui.primary`, chiusura `ui.close`, focus iniziale sulla chiusura, Tab confinato, Esc ripristina comando e scroll. Chiudere anche al passaggio desktop. Su scelta di un frammento locale evitare che il ripristino del focus al toggle scavalchi l’ancora, verificare anche la seconda scelta dello stesso hash. Senza JS, dialogo o `matchMedia` lasciare le voci in flusso e il comando nascosto. Esporlo solo dopo aver installato i listener. Nessun `aria-current=page` su tre hash della stessa pagina.
 
-**Righe e liste.** L’unica scheda è una riga di indice senza scatola, ombra o icona illustrativa. Un solo link avvolge domanda, titolo e freccia. Al passaggio la riga sale di 2 px, il titolo si sottolinea e la freccia avanza. Focus sull’intera riga. Principi e valori come lista di definizioni, fasi come elenco ordinato senza numeri stampati, attività come lista con breve tratto ruggine decorativo. Distanza 12 px tra voci, 24 tra righe complesse. Nessun elemento interattivo annidato.
+**Azione e comandi.** `Action` come link pieno con fondo ruggine, testo carta e freccia giù, minimo 52 px, padding 16×24, piena larghezza mobile fuori testata. Versione compatta minimo 44 px e padding laterale 12. Hover scuro, pressione e focus distinguibili. Per menu e copia, `button type=button` con perimetro chiuso da 2 px, fondo della superficie, testo ink, hover con bordo e testo ruggine scuro. Tutti i controlli autonomi almeno 44×44, distanza libera minima 8 px. Nessun controllo annidato, nessun link su foto di contenuto. Solo SVG funzionali `aria-hidden` con `currentColor` e attributi di scope inoltrati.
 
-**FAQ e testimonianze.** `details/summary` nativi indipendenti, inizialmente chiusi, area minima 56 px e domanda su più righe. Segno più che diventa meno all’apertura, testo sempre nel DOM, risposta in corpo fino a 60ch. Nessuna animazione dell’altezza. Se autorizzate, testimonianze in `blockquote` con firma nel footer della citazione, separate da filetti e mai a rotazione.
+**Footer.** Carta, padding 40 / 48 / 64. Nome, ruolo e `legalLine` se presente, nav `ui.secondary` con le tre attività, poi privacy e `ui.back` verso `#top`. A 375 una colonna, a 768 identità e attività 4+4 con utilità sotto, a 1440 colonne 1–4, 5–8 e 9–12. La pagina corrente nell’elenco ha `aria-current=page`, grassetto e fondo calcare oltre alla sottolineatura. Nessuna replica di email o telefono.
 
-**Chiusura e footer.** La fascia di invito è il finale del capitolo precedente, H2 su colonne 1–8 e singola azione a destra su 9–12. A tablet 5+3, a telefono impilare con 24 px di distanza. Padding verticale 64 / 48 / 40. Fondo ruggine su Home e Servizi, calcare su Chi sono, assente in Contatti. Footer carta, 64 px sopra e sotto, nome e ruolo sulle colonne 1–4, nav secondaria 5–7, email e telefono 8–12. Ultima riga con `legalLine` se presente, privacy e `ui.back` verso `#top`. A tablet identità e nav 4+4 poi recapiti, a telefono una colonna. Rispettare un ordine DOM sensato e identico per tastiera. Nessuna data, social o indirizzo aggiunto.
+## Composizione delle pagine
 
-**Iconografia e focus.** Solo frecce, segni menu e più/meno in SVG inline o CSS, tratto 1,5 px, box 20×20, `currentColor`, nascosti alle tecnologie assistive. WhatsApp è un collegamento testuale. Contorno di focus visibile da 3 px, offset 4, ruggine sul chiaro e carta sulla fascia. Non tagliarlo con overflow. Ogni bersaglio autonomo almeno 44×44, 8 px fra bersagli vicini.
+Le colonne sono inclusive. La prima colonna di misura indica anche l’ordine DOM. Ogni blocco di lettura mantiene lo stesso ordine quando si affianca alla fotografia. H1 unico nell’apertura, H2 a ogni cambio di argomento, H3 per i passaggi e le voci interne. Tutti i blocchi della tabella si leggono per intero senza dover espandere una risposta.
+
+### Guida · `/`
+
+| Sezione | 375 | 768 | 1440 |
+| --- | --- | --- | --- |
+| `guide.hero` · carta | H1, intro, `#percorsi` con domanda e tre link verticali da almeno 48 px, poi conversazione. Padding iniziale 24. | Titolo e intro su 8. Domanda e scelte sotto, su due righe se necessario. Foto intera centrata entro 612. | Titolo, intro e domanda su 1–6. Scelte verticali sotto la domanda. Conversazione su 7–12 centrata rispetto al gruppo, con Alice rivolta alla scelta. |
+| `#come-lavoro` · calcare | H2, intro, quattro coppie con H3 e testo, `timing` e azione. 32 fra le coppie. | H2 e intro a tutta larghezza, poi per ciascuna coppia titolo 1–3 e testo 4–8. Durata e azione sotto. | H2, intro e azione nella colonna 1–5, confronto e durata 7–12. Tenere l’azione per ultima nel DOM e in basso a sinistra tramite griglia. |
+| `#alice` · carta | Nome e ruolo, H2, intro, ritratto, testo, principio in corsivo e link alla formazione. | Ritratto panoramico dopo l’intro su 8, testo e principio sotto. | Nome, ruolo, H2, intro, testo, principio e link 1–6. Ritratto verticale 7–12. |
+| `#formazione` · carta | H2 e tappe aperte in ordine, H3 e paragrafo per tappa. | Titolo 1–3, elenco 4–8. | Titolo 1–4, elenco 5–12 con misura di testo limitata. Lasciare 48 px dal profilo e ridurre il padding adiacente. |
+| `#parliamone` · calcare | Blocco comune con `guide.prompt`. | Come sotto. | Come sotto. |
+| `#privacy` · carta | H2, `contact.privacy.items` aperti, link al fornitore e link ai recapiti locali, poi footer. | H2 1–3, articoli e link 4–8. | H2 1–4, articoli e link 5–12. Link esterno `rel=noreferrer` senza anteprima. |
+
+La domanda `hero.question` denomina una `nav` di scelta con lista non numerata e tre link `label` in ordine. Allineare i tre nomi allo stesso margine e le frecce a una seconda verticale comune. Le sottolineature seguono le diverse lunghezze dei nomi. Al primo sguardo si devono distinguere tre destinazioni e un solo pulsante pieno. Un solo bersaglio per voce. I quattro titoli del confronto sono contenuto statico con hash, senza freccia. Primo momento tipografico sui termini del confronto, secondo sul principio del profilo.
+
+### Percorsi autonomi
+
+In ciascuna apertura mostrare `label` come riferimento di settore, H1, `intro`, `aim` e foto. `#esempio` apre con `ui.exampleLabel`, H2 e premessa. Una lista ordinata di due passaggi ha titoli grandi `first.title` e `next.title`, ciascuno con il proprio testo. `ui.checkLabel` precede `check` in corsivo. È un esercizio proposto e non una citazione. `#lavoro` mostra H2, elenco di `work.items` con H3, durata esplicita, link `ui.methodLink`, `trust` firmato con `site.name` e `site.role`, link `ui.profileLink` e azione. Durata e fiducia restano visibili anche entrando direttamente. Ritmo specifico nelle tre pagine seguenti.
+
+### Centri estetici · `/centri-estetici/`
+
+| Sezione | 375 | 768 | 1440 |
+| --- | --- | --- | --- |
+| `center.hero` · carta | Testo e arco 4:3. | Testo su 8 e arco panoramico sotto. | Testo 1–6, arco alto 8–12. Lasciare libero il passaggio centrale. |
+| `center.example` · calcare | Premessa, banco, primo gesto, secondo gesto, verifica. | Premessa su 8, banco 1–3 e coppia verticale 4–8, verifica su 8. | Premessa 1–5 e coppia 7–12. Foto sotto la premessa su 1–5, verifica sotto il secondo gesto a destra. Foto e lista sono elementi fratelli. |
+| `center.work` · carta | Elenco verticale, durata, confronto, firma, link e azione. | H2 su 8, voci 3+5, poi durata e firma impilate. | H2 su 1–8. Per ogni voce allineare H3 1–4 e testo 5–12 sulla prima linea di base. Durata e confronto 1–5, firma, profilo e azione 7–12. |
+| `#parliamone` · calcare | `center.prompt` e recapiti. | Blocco comune. | Blocco comune. |
+
+### Studi medici e cliniche · `/studi-medici/`
+
+| Sezione | 375 | 768 | 1440 |
+| --- | --- | --- | --- |
+| `clinic.hero` · carta | Testo e studio quadrato intero. | Testo su 8, studio centrato entro 416 px. | Testo 1–7, studio allineato al bordo destro su 9–12. Non stirarlo. |
+| `clinic.example` · calcare | Premessa, due ruoli, verifica e foto di ascolto. | Premessa su 8, passaggi in 4+4. Verifica 1–4, foto 5–8. | Premessa 1–7, due passaggi sulla stessa linea di base in 6+6. Sotto, domanda 1–7 e foto 9–12 con penna visibile. |
+| `clinic.work` · carta | Attività, durata, confronto e responsabilità di Alice prima del link e dell’azione. | H2 su 8, attività in sequenza su 1–5, durata e confronto 6–8, firma e azione sotto. | H2 e attività 1–6, durata e confronto 8–12. La distinzione tra formazione e competenza medica chiude a tutta larghezza con firma, profilo e azione. |
+| `#parliamone` · calcare | `clinic.prompt` e cautela prima dei link. | Blocco comune. | Blocco comune. |
+
+### Società di formazione · `/societa-di-formazione/`
+
+| Sezione | 375 | 768 | 1440 |
+| --- | --- | --- | --- |
+| `training.hero` · carta | Testo, poi lezione quadrata. | Testo su 8 e lezione centrata fino a 520 px. | Testo 1–6, proiezione intera 7–12. |
+| `training.example` · calcare | Premessa, prima fila come piccolo inserto, due passaggi, verifica. | Titolo e inserto su 1–3, premessa e passaggi su 4–8, verifica su 8. | Titolo, premessa e inserto 1–4. Passaggi verticali 6–12. Domanda conclusiva sotto su 1–10. Nessun vuoto imposto all’inserto. |
+| `training.work` · carta | Programma, durata, confronto, qualifica, link e azione. | Titolo e programma su 8, durata e firma sotto in 4+4. | H2 1–4, programma ordinato 5–12. Sotto, durata e confronto 1–5, qualifica, profilo e azione 7–12. |
+| `#parliamone` · calcare | `training.prompt` e recapiti. | Blocco comune. | Blocco comune. |
+
+**Recapiti comuni.** A 375 H2, `prompt` della pagina, `contact.caution`, poi posta, eventuale risposta, telefono e chat facoltativa, comandi di copia accanto al proprio gruppo su riga autonoma. Spazio 32 tra canali. A 768 introduzione su 8, email e telefono impilati su 8, copia accanto se resta spazio, chat dopo. A 1440 introduzione 1–5, canali 7–12 e pulsanti di copia sotto i valori. Mai comprimere la freccia o ridurre il corpo dell’indirizzo per fare posto a un pulsante. Nessuna foto tra invito e valori. Il footer segue subito, salvo la nota privacy in guida.
+
+## Fotografie
+
+Dopo la verifica dei tredici originali, usare nove copie già presenti in `src/assets/media`. La conversazione è l’apertura della guida perché la mano di Alice e la persona vista di spalle mostrano un incontro. Il ritratto serve a riconoscerla nel profilo e nelle anteprime. I due ambienti distinguono centro e studio, la proiezione documenta il lavoro d’aula. Rapporti larghezza/altezza e posizioni `x% y%` per `cover`. Intera significa `contain` al rapporto intrinseco. Limiti in pixel CSS sempre entro griglia e dimensioni effettive della sorgente.
+
+| Originale → slot e copia JPG | 375 / 768 / 1440 | Controllo visivo |
+| --- | --- | --- |
+| `logo-01.jpg` → `logo` | intero 64 / 76 / 88 | M, firma e fondo intatti |
+| `contatti-01.jpg` → `conversation` | intera, massimo 612 ovunque | Copia x200 y0 880×564, entrambe le interlocutrici, niente nero o barra bianca |
+| `home-02.jpg` → `portrait` | 5:4 / 3:2 / 7:8, 51% 42% | Ricci completi, occhi nel terzo alto, desktop 612×699 circa |
+| `servizi-04.jpg` → `arch` | 4:3 64% 0% / 2:1 60% 0% / 4:5 72% 45% | Sommità dell’arco e postazione |
+| `home-01.jpg` → `reception` | 3:2 60% 70% / 4:5 e 4:5 60% 100% | Copia x0 y512 1536×1536. Nicchie senza bocchetta, poco pavimento |
+| `servizi-05.jpg` → `office` | intera, massimo 416 | Scrivania e lettino insieme |
+| `servizi-02.jpg` → `consultation` | intera, massimo 400 | Copia x0 y0 591×552. Volto, mano e penna senza barra |
+| `servizi-03.jpg` → `lecture` | intera, massimo 520 / 520 / 612 | Titolo proiettato, gesto e giacca integri |
+| `home-04.jpg` → `workshop` | intera, massimo 168 / 180 / 224 | Prima fila e docente leggibili |
+
+Lasciare fuori `chi-sono-01.jpg`, quasi duplicato della reception, e `chi-sono-02.jpg`, ritaglio verticale molto stretto della stessa docente. Escludere `home-03.jpg` per il marchio di terzi e `servizi-01.jpg` per la sfocatura senza soggetto. Nessuna foto falsa di pazienti o collaboratori. Le coordinate iniziali descrivono le copie esistenti, non filtri da riapplicare.
 
 ## Movimento
 
-- Ingresso comune una volta per caricamento. Con `prefers-reduced-motion: no-preference` titolo e apertura da 8 px sotto e opacità 0,8 a posizione finale in 420 ms. Azione dopo 70 ms per 300 ms. La fotografia già visibile passa da scala 1,025 a 1 nel proprio quadro in 620 ms. Curva `cubic-bezier(.22,1,.36,1)`. Nessuna attesa di font, JS o scroll per mostrare il contenuto principale.
-- Interazioni da 160 ms, curva `cubic-bezier(.2,0,.2,1)`, pressione 90 ms. Hover animato solo con puntatore preciso e capace di hover. Il logo, unica immagine collegata, passa a 1,02 in 200 ms. Apertura menu da 6 px in 180 ms, chiusura immediata. Focus sempre istantaneo.
-- Momenti distintivi descritti nelle singole pagine. Un unico `IntersectionObserver`, soglia 0,25 sul gruppo delle righe, avvia una volta i due accenti di Home e Chi sono e poi smette di osservarli. Solo decorazione e cambio tra colori già accessibili. Su Servizi e Contatti bastano stati CSS. Niente ingressi ripetuti delle sezioni, parallasse, scroll forzato o loop.
-- Con movimento ridotto, assenza di JS o API indisponibile, testi e immagini nella posizione definitiva, righe intere, enfasi finale già applicata. Disattivare trasformazioni, transizioni, animazioni e scorrimento dolce. Mantenere variazioni istantanee di sottolineatura, focus e segno di apertura.
+- Conservare `html[data-motion=enhanced]` solo con JS inizializzato, API disponibili e `prefers-reduced-motion: no-preference`. Ingresso una volta, H1 e intro da +8 px e opacità 0,8 in 420 ms, foto da scala 1,025 a 1 in 620 ms nel suo quadro, curva `cubic-bezier(.22,1,.36,1)` e fill `backwards`. Nessuna attesa per leggere o agire. Con ingresso diretto a frammento evitare il movimento iniziale.
+- Un solo osservatore, `isIntersecting` e rapporto almeno 0,25 sul gruppo breve, poi `unobserve`. In guida i quattro titoli delle modalità e successivamente il principio del profilo passano da ink a rust. Nei percorsi sono i due titoli dei gesti a cambiare in ordine. Durata 320 ms, intervallo 100 ms. Nessuna riga che appare scorrendo. Ancore `:target` segnalate da un riquadro di fondo a contrasto carta o calcare sul titolo con piccolo rombo decorativo a lato, senza linea, salto o dipendenza dal colore.
+- Sul solo puntatore fine con hover le frecce avanzano di 3 px lungo l’asse, il marchio cresce a 1,02, l’azione sale 2 px. Durata 160 ms, curva `cubic-bezier(.2,0,.2,1)`. Pressione +1 px in 90 ms. Dialogo da 6 px in 180 ms, chiusura immediata. Foto statiche ferme dopo l’ingresso.
+- Senza JS, con API mancanti o movimento ridotto applicare lo stato finale, azzerare animazioni, transizioni e trasformazioni anche a hover e pressione. Focus, feedback di copia e hash istantanei. Scroll nativo immediato per tutte le ancore. Il recupero dei recapiti è indipendente da menu e movimento.
 
-## Percorso per pagina
+## Recapiti
 
-Le misure e i fuochi della tavola fotografica valgono per ogni riga. Salvo eccezioni esplicite, a tablet usare la coppia 4+4 e a telefono titolo, testo, azione, immagine. Testata, ingresso, footer e `seo` sono comuni. Le sezioni senza foto sono composizioni tipografiche intenzionali.
+### Confine di pubblicazione
 
-### Home
+La protezione ostacola la raccolta automatica dal sorgente statico. Uno script che esegue la pagina o decodifica il dato può recuperarlo. Se il repository è pubblico anche YAML, documenti, sorgenti e cronologia sono leggibili separatamente. La misura riguarda l’artefatto pubblicato, non offre segretezza né impedisce la lettura del DOM finale. L’unico artefatto distribuito è `dist/`.
 
-1. **`home.hero`, carta.** Testo 1–6, `home-02.jpg` 7–12. Titolo in tre o quattro righe, apertura, pulsante verso `/servizi/`. A 1440 il ritratto misura circa 612×699. A 768 impilare su 8 colonne, testo largo al massimo 620 e ritratto orizzontale. A 375 CTA prima del ritratto. Il viso è il primo punto di attenzione insieme al titolo.
-2. **`home.method`, calcare.** `home-01.jpg` 1–5, domanda, esempio, tre passaggi e link verso `/chi-sono/` su 7–12. Titoli dei passaggi allineati in una colonna stretta a fianco delle spiegazioni. A tablet foto 1–3 e testo 4–8, passaggi impilati. A telefono foto tra esempio e passaggi, link alla fine. Il testo rimane leggibile senza interazione.
-3. **`home.directory`, carta.** H2 1–6, destinatari 7–12. Sotto, quattro righe a tutta griglia, con `services.{chiave}.question` in corsivo 1–6, `title` 7–11, freccia 12. Ciascuna apre il frammento del servizio. A tablet 4+4, a telefono domanda e risposta sulla stessa verticale, freccia a destra. **Momento Home** al primo incontro con l’indice, un sottile tratto ruggine percorre i primi 48 px del filetto della risposta in 360 ms, con ritardo di 70 ms tra righe. Il testo resta fermo.
-4. **`home.voices`, solo con contenuti.** H2 1–4, citazioni 5–12, a tablet 3+5 e a telefono una colonna con firma sotto ogni testo. Nessuna traccia se vuoto.
-5. **`home.closing`.** Fascia ruggine verso `/contatti/`. Nessuna immagine aggiuntiva.
+1. Validare in build i valori in chiaro come nel modello. Conservare l’indirizzo e il telefono formattato per la lettura. Formare una tupla versionata `[1, email, phoneDisplay, mailPrefix, callPrefix, chatPrefixOrNull]`. I tre prefissi sono esattamente `mailto:`, `tel:` e `https://wa.me/`. Se manca `chatLabel` l’ultimo elemento è null. Nessun href completo è preparato dal template.
+2. Serializzare la tupla con `JSON.stringify`, convertire in byte UTF-8 e codificare l’intera sequenza una volta in Base64 standard con padding. Passare all’HTML unicamente quel risultato in `data-contact`, una sola istanza per pagina canonica. I prefissi sono **dentro** la tupla. Mai letterali nel bundle, nemmeno come concatenazioni che il minificatore possa ricomporre. Non importare nel client il modulo di build, i documenti o costanti dei protocolli. Non esporre valori in commenti, testi nascosti, CSS, attributi, dati di idratazione, mappe, JSON-LD, anteprime, endpoint o URL di asset.
+3. Astro genera in build sezione, invito, cautela, `contact.fallback` visibile per impostazione iniziale, regione di stato vuota e un `template` inerte per sole etichette, icone e comandi CMS. Nessun href di contatto, link fittizio, aria-label col valore, cifra disegnata o dato spezzato. Anche se lo script non parte il fallback resta. Non usare solo `noscript`. Riservare lo spazio stimato dei canali con minimi responsive, senza altezza fissa o buchi permanenti in modalità senza JS. Verificare CLS anche all’accesso diretto con hash.
+4. Un modulo locale differito e indipendente decodifica `atob` → `Uint8Array` → `TextDecoder` UTF-8 rigoroso → `JSON.parse`. Verificare versione, lunghezza, tipi e valori ammessi con le stesse restrizioni del modello. Controllare i prefissi con sequenze di codici ASCII numerici ricostruite a runtime, non con letterali in chiaro. Rifiutare extra, controlli, destinazioni arbitrarie e chat incoerente con `chatLabel`. Solo ora comporre i tre href nel browser. Unire il prefisso di posta all’indirizzo, quello di chiamata al numero privato dei soli spazi e quello della chat, se presente, alle stesse cifre internazionali senza il più. Nessun parametro o messaggio precompilato. Per ogni canale creare un vero `a` con testo e href nel DOM tramite API sicure, mai `innerHTML`. Completare il frammento DOM fuori pagina e sostituire il fallback soltanto a successo completo, eliminare `data-contact` e non re-inizializzare. Se i dati sono corrotti mostrare `contact.error`, se mancano le API conservare `fallback`. Niente caricamenti, prefetch o invii prima della scelta.
+5. Il contenitore `address` in stile normale contiene una lista. Associare etichetta visibile e valore del link con ID univoci e `aria-labelledby`, nell’ordine azione e dato. L’eventuale `reply` è descrizione della sola email. Chat mostra `chatLabel`, freccia esterna e `rel="noopener noreferrer"`. Il focus resta all’utente. L’informativa usa `privacy.contactLink` verso `#parliamone`. Senza JS si può leggere tutto il resto, inclusa la privacy, ma non scrivere o chiamare dal sito.
 
-### Chi sono
+### Selezione, copia e verifica
 
-1. **`about.hero`, carta.** Testo 1–6, `servizi-03.jpg` 7–12. Dopo H1, `site.role`, apertura e secondo paragrafo. L’azione va a `#formazione`. A tablet testo su otto colonne e foto centrata entro 600 px. A telefono tenere l’azione subito dopo l’introduzione, poi secondo paragrafo e foto intera.
-2. **`about.vision`, calcare.** H2 in testa, tre righe con i principi in Newsreader 1–6 e i gesti corrispondenti 7–12, allineamento alla prima linea di base. A tablet 4+4, sul telefono coppie verticali. **Momento Chi sono** le tre espressioni passano in sequenza da inchiostro a ruggine, 320 ms ciascuna con intervallo di 120 ms. Mantenere il colore finale. La cliente che esita dà continuità alle risposte.
-3. **`about.values`, carta.** H2 1–4 e figura `chi-sono-02.jpg` sotto il titolo allineata al bordo sinistro. Cinque coppie termine e spiegazione 6–12 con filetti. A tablet 3+5. A telefono titolo sopra, figura stretta fra titolo ed elenco, allineata a sinistra. Non stirare la foto per riempire il margine.
-4. **`about.training`, `#formazione`.** H2 1–4, percorso 5–12 in ordine di fonte con H3 e un paragrafo per tappa. A tablet 3+5 e a telefono sequenza lineare. Tutto aperto e stampabile. Divisori sottili, nessuna linea del tempo con date presunte.
-5. **`about.closing`.** Fascia calcare verso `/servizi/`.
+Testo reale selezionabile, nessun canvas, immagine del testo, CSS invertito, spazi invisibili o intercettazione del copia nativo. Separare i nodi dell’indirizzo dopo `@` con `wbr` senza spazi aggiunti. Consentire `overflow-wrap:anywhere` come ultima risorsa e `min-width:0`, mantenere il dominio insieme quando possibile. Il numero mostra gli spazi del CMS. I pulsanti `copy.email` e `copy.phone` sono fratelli dei link e appaiono solo in contesto sicuro con `navigator.clipboard.writeText` disponibile. Al gesto esplicito copiare l’indirizzo esatto o il numero internazionale con più e senza spazi. La selezione manuale conserva la grafia visibile. Solo a promessa risolta annunciare `emailSuccess` o `phoneSuccess` nella regione `role=status`, `aria-live=polite` e `aria-atomic=true`. Su rifiuto annunciare `failure` e lasciare intatti selezione, link e focus. Ripetere l’annuncio anche alla seconda attivazione. Nessuna lettura degli appunti o salvataggio locale.
 
-### Servizi
+**Prova bloccante di produzione.** Il workflow attuale esegue i test prima della compilazione. Collegare un test Node dedicato in coda a `npm run build` dopo `astro build` e la pulizia, mantenendo lo stesso workflow. Un test condizionale su una vecchia `dist` è insufficiente. Fallire anche con directory assente, vuota o pagine mancanti.
 
-1. **`services.hero`, carta.** Colonne 1–6 per H1, introduzione, azione verso `/contatti/` e indice di quattro link testuali con freccia verso il basso. `servizi-04.jpg` su 8–12. Nav locale denominata da `indexLabel`. A tablet titolo, testo e azione a tutta larghezza, indice su due colonne e arco panoramico sotto. A telefono indice verticale prima dell’immagine. Ogni voce usa il titolo della sezione collegata.
-2. **`services.consulting`, `#consulenza`.** Calcare. Titolo e domanda 1–5, poi `servizi-02.jpg`. Introduzione, H3 `focus` e `items` su 7–12. A tablet 4+4. Sul telefono mostrare titolo, domanda, intro, foto e lista.
-3. **`services.classroom`, `#aula`.** Carta. H2 e domanda a sinistra 1–6, `home-04.jpg` sotto come inserto. A destra 7–12, esempio introduttivo e lista di temi separati da filetti. A tablet 4+4. Sul telefono inserto tra esempio e temi, allineato al margine iniziale. Il piccolo formato permette di vedere le persone in aula senza sgranare la foto.
-4. **`services.onsite`, `#affiancamento`.** Calcare. H2, domanda, intro e lista 1–6, `chi-sono-01.jpg` 7–12 centrata verticalmente. A tablet 4+4 e a telefono foto dopo la domanda, poi testo e attività.
-5. **`services.medical`, `#studi-medici`.** Carta. H2 e domanda su una riga di griglia 6+6, sotto `servizi-05.jpg` su 1–5, introduzione e punti 7–12. A tablet 4+4 su entrambe le righe. A telefono H2, domanda, testo, lista e foto. Nessun invito a prenotare prestazioni sanitarie.
-6. **`services.faq`.** H2 1–4 e domande su 5–12. A tablet 3+5, a telefono flusso verticale. L’apertura di una voce lascia invariate le altre. **Momento Servizi** quando si sceglie un capitolo, anche dalla Home, `:target` traccia sotto il titolo una linea ruggine da 0 a 64 px in 380 ms. Rimane visibile finché il frammento è attivo. Lo stato riguarda i quattro capitoli, senza animare la FAQ.
-7. **`services.closing`.** Fascia ruggine verso `/contatti/`.
+- Visitare ricorsivamente ogni file e nome, anche nascosto, senza lista di estensioni. Controllare byte grezzi anche nei binari e testo UTF-8, incluse varianti con entità HTML o percent encoding nei formati testuali. Se esistono artefatti compressi ispezionare anche il contenuto decompresso. Vietare sorgenti, mappe e dati CMS copiati. Cercare senza distinzione di maiuscole `mailto:`, `tel:`, `wa.me`, indirizzi email e numero CMS in grafia originale, internazionale, con e senza più, nazionale, con spazi, punti, trattini o parentesi. Cercare anche altre email e sequenze telefoniche plausibili nei testi visibili e metadati. Non ridurre l’intero bundle a una sola catena di cifre.
+- Derivare gli attesi dai file correnti e provare fixture isolate con valore diverso, contaminazioni in HTML, JS minificato, JSON, CSS, XML, TXT, file senza estensione e metadati binari. Un controllo positivo deve accettare il payload Base64 e rifiutare la stessa tupla esposta. Verificare a parte andata e ritorno della tupla, chiavi proibite nel grafo, link effettivi nel browser, fallback e copia. Errori con percorso e regola, mai contenuto. Non applicare la ricerca del chiaro al DOM **dopo** il montaggio.
 
-### Contatti
+## Ricerca e anteprime
 
-1. **`contact.hero` e `site.channels`, carta.** Colonne 1–6 per H1, invito e tre collegamenti. Email e telefono mostrano etichetta e dato in chiaro su righe distinte. `reply` appartiene alla sola email. WhatsApp è un link con freccia diagonale. `contatti-01.jpg` 7–12, allineata al gruppo dei recapiti. A tablet testo e recapiti su otto colonne, foto sotto. Su telefono mostrare i tre canali prima dell’immagine e consentire il ritorno a capo dell’email. **Momento Contatti** nella composizione a due voci le etichette sono in DM Sans e i dati in Newsreader 30 / 32 / 36 px. Al focus o hover il filetto sotto il dato si colora da sinistra a destra in 240 ms, mentre la freccia segue la direzione del gesto. Il dato resta selezionabile. Nessun modulo, mappa o app incorporata.
-2. **`contact.privacy`, `#privacy`, calcare.** H2 1–4, paragrafi con H3, link al fornitore e recapito `site.channels.email` 5–12. A tablet 3+5, sul telefono una colonna. Tutto leggibile senza aprire pannelli. Footer subito dopo, senza ulteriore invito.
+`lang=it`, UTF-8, viewport scalabile, theme color carta. Titolo e descrizione esatti da `seo`. Canonical HTTPS assoluto per pagina, niente hash o query. Sitemap limitata tramite elenco positivo ai quattro URL canonici, robots con sitemap assoluta. OG `website`, `it_IT`, `site.brand`, titolo, descrizione e URL canonico. Conservare `summary_large_image`, JPEG 1200×630 da `guide.profile.image` centrato in alto col volto intero, URL assoluto, dimensioni e alt del ritratto, PNG 64×64 dal logo intero centrato sul fondo del marchio. Aggiornare anche i context predefiniti dei generatori.
 
-## Ricerca, anteprime e dati strutturati
+Grafo JSON-LD a campi espliciti, serializzazione sicura già presente. `Person` con `@id` e `url` assoluti a `/#alice`, `name`, `jobTitle` e ritratto ottimizzato. Solo in guida quattro `Service` dai contenuti visibili del confronto, `@id` e `url` assoluti con relativo hash, `name` e `serviceType` dal titolo, `description` dal testo, `provider` riferito alla persona. Eliminare dai tipi, dalla generazione e dai test positivi `email`, `telephone` e ogni `contactPoint`. Nessun recapito nemmeno codificato nel grafo. Niente voti, prezzi, indirizzi, dati clinici o qualifiche dedotte.
 
-- Valori finali in `home.seo`, `about.seo`, `services.seo` e `contact.seo` di [copy.md](copy.md). Prendere `title` e `description` integralmente, senza suffisso automatico. `lang=it`, UTF-8, viewport scalabile, theme color carta. Canonical assoluto da `site` Astro e percorso normalizzato, senza parametri o hash. Sitemap XML con i quattro URL, `robots.txt` con indirizzo assoluto della sitemap. Mantenere `/home-page/` come alias statico verso `/` con canonical di Home, noindex e link visibile `site.ui.returnHome`. Escluderlo dalla sitemap. Nessun controllo sugli URL dell’host di Google.
-- Open Graph usa `website`, `it_IT`, `site.brand`, titolo, descrizione e URL canonico. Generare con `getImage` un JPEG 1200×630 da `home.hero.image`, taglio orizzontale centrato con priorità in alto, volto completo, senza testo aggiunto. Pubblicare URL assoluto, dimensioni e alt della foto. Riutilizzarli per `summary_large_image`. Favicon PNG 64×64 dal logo intero centrato sul suo fondo quadrato, senza ridisegnare il marchio.
-- JSON-LD serializzato in sicurezza in fase di build. Su tutte le pagine `Person` con `@id` assoluto `/#alice`, `name`, `jobTitle`, `email` e `telephone` normalizzato da `site`, `url` verso Chi sono e ritratto ottimizzato assoluto. Su Servizi aggiungere al grafo un [Service](https://schema.org/Service) per intervento con `@id` e `url` pari al relativo URL assoluto con frammento, `name` e `serviceType` dal titolo, `description` da intro, `provider` riferito a `/#alice`. [ProfessionalService](https://schema.org/ProfessionalService) è deprecato. Nessuna sede, prezzo, valutazione, titolo medico o area geografica inventata.
-- Nessun tracker, cookie, embed, chiamata esterna di font o caricamento anticipato di WhatsApp. Nessun banner. La [registrazione degli IP da parte dell’hosting](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) è menzionata nella nota. Verificare con la titolare le informazioni effettive prima del lancio, secondo le [indicazioni del Garante](https://www.garanteprivacy.it/home/principi-fondamentali-del-trattamento) e le [FAQ sui cookie](https://www.garanteprivacy.it/faq/cookie).
+Nessun cookie applicativo o analytics. La nota sul [trattamento degli IP di GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) descrive l’hosting. Far completare l’informativa sulla gestione effettiva delle richieste prima di pubblicare.
 
 ## Accessibilità e prestazioni
 
-- Obiettivo WCAG 2.2 AA. Skip link `site.ui.skip` primo al Tab, destinazione `main` focalizzabile, `#top` in cima. Un H1, poi H2 e H3 senza salti. Landmark denominati, `address` per i recapiti, alt da CMS e SVG decorativi esclusi dall’albero accessibile. Frammenti con `scroll-margin-block-start` 24 px e destinazione focalizzabile con `tabindex=-1`. Non spostare il focus al caricamento ordinario.
-- Verificare tastiera in entrambe le direzioni, Esc, lettore di schermo, modalità contrasto elevato, zoom 200%, reflow a 320 CSS px, riduzione movimento e JS spento. Nessun contenuto esclusivo di hover, testo tagliato, scroll orizzontale o focus occultato. Provare le CTA su dispositivo senza inviare messaggi o chiamare.
-- `astro:assets` con dimensioni intrinseche, box a rapporto riservato e `Picture` AVIF e WebP, fallback JPEG. Larghezze candidate 320, 480, 640, 768, 960, 1200 e originale fino a 1440, filtrate per sorgente e limite di 2× lo slot. Inserire larghezze dedicate 104, 128, 160, 168, 180, 208, 224 e dimensione naturale per i piccoli inserti, 64, 76, 88, 128, 152 e 176 per il logo. Non ingrandire. `sizes` segue la larghezza misurata per breakpoint, compresi limiti degli inserti. Per il ritratto considerare i pixel persi dal ritaglio verticale, generare varianti già ritagliate per rapporto con `getImage` quando serve. Nessun doppio download desktop/mobile.
-- Un’unica foto di apertura eager ad alta priorità. Logo eager a priorità normale, altre immagini lazy e decodifica asincrona. Precaricare solo il tondo principale se migliora LCP. Obiettivo per foto principale 180 KiB mobile e 260 KiB desktop, altre foto entro 160 KiB ciascuna. Font complessivi entro 150 KiB, CSS entro 25 KiB gzip, JS entro 5 KiB gzip, primo schermo mobile entro 500 KiB trasferiti a cache fredda. Niente librerie di animazione.
-- Sulla build di produzione misurare la mediana di tre corse Lighthouse mobile per URL e richiedere Performance ≥ 95, Accessibilità 100, Best Practices ≥ 95, SEO 100. LCP ≤ 2,5 s, CLS ≤ 0,05, TBT ≤ 150 ms. INP obiettivo ≤ 200 ms quando esistono dati reali, senza installare telemetria. Il controllo manuale delle foto, dei percorsi e dell’accessibilità rimane obbligatorio.
+- Obiettivo WCAG 2.2 AA. Salto `ui.skip` primo al Tab, landmark denominati, `main` e `body#top` focalizzabili. Ogni frammento ha ID unico, `tabindex=-1` e margine di scorrimento 24 px. Contorno di 3 px offset 4, interno sui bersagli a tutta larghezza, mai coperto o ritagliato. Controllare Tab successivo, Shift+Tab, Esc, cronologia, accesso diretto, lettore di schermo, zoom 200%, reflow a 320, colori forzati, assenza di JS, movimento ridotto e stampa del curriculum.
+- Dimensioni intrinseche e rapporto riservato. AVIF, WebP e JPEG tramite `Picture`. Una sola priorità hero per URL, rispettivamente `conversation`, `arch`, `office`, `lecture`. Logo eager normale, altre immagini lazy e decode asincrono, compreso `portrait`. Ricalcolare `sizes` dai nuovi span effettivi, canali e limiti incluso 320 e 1023, compensando i pixel persi da cover. Candidati 320, 480, 640, 768, 960, 1200 e naturale fino a 1440, tagli dedicati per marchio e inserto, mai oltre sorgente o 2× lo spazio utile corretto per il ritaglio. Controllare larghezze reali, nessun doppio download o file inutilizzato.
+- Budget per foto di apertura 180 KiB mobile e 260 desktop, altre 160 ciascuna. Font totali 150 KiB, CSS 25 KiB gzip, JS 5 KiB gzip per pagina compresi recapiti. Primo schermo mobile entro 500 KiB a cache fredda. Mediana di tre corse Lighthouse mobile per URL su produzione. Performance e Best Practices almeno 95, Accessibilità e SEO 100. LCP ≤ 2,5 s, CLS ≤ 0,05, TBT ≤ 150 ms, obiettivo INP ≤ 200 ms se misurabile senza nuova telemetria.

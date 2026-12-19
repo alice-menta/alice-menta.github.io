@@ -1,88 +1,68 @@
-# Contenuti, immagini e Pages CMS
+# Alice Menta · Modello dei contenuti v2
 
-## Contratto editoriale
+## Una sola fonte per ogni decisione
 
-Cinque file YAML UTF-8, cinque voci fisse nella barra di Pages CMS. Ogni blocco di [copy.md](copy.md) è già il valore iniziale dell’intero documento. Usare le chiavi in inglese così come sono. Nessun front matter, rich text, HTML libero, elenco di pagine generico o testo di riserva nei componenti. L’editor vede etichette italiane. La pubblicazione è statica, senza richieste al CMS dal browser.
+Sei documenti YAML UTF-8 senza front matter, ciascuno con un modulo Pages CMS. I sei blocchi di [copy.md](copy.md), nello stesso ordine della configurazione, sono i dati iniziali completi. Importare i file esplicitamente con `?raw` solo nel codice Astro di build, leggere con `yaml`, validare con Zod strict anche gli oggetti interni, derivare i tipi e mantenere la cache per build. Niente SDK nel browser. In caso di errore fermarsi indicando file, percorso del campo e vincolo, senza stampare recapiti, righe sorgente o interi oggetti.
 
-```text
-.pages.yml
-src/
-  content/
-    site.yml
-    home.yml
-    about.yml
-    services.yml
-    contact.yml
-  assets/
-    media/
-      logo.jpg
-      portrait.jpg
-      reception.jpg
-      lecture.jpg
-      speaker.jpg
-      arch.jpg
-      consultation.jpg
-      workshop.jpg
-      entrance.jpg
-      office.jpg
-      conversation.jpg
-  lib/
-    content.ts
-    media.ts
-    routes.ts
-```
-
-`content.ts` legge i cinque file a build time come testo con import Vite `?raw`, li analizza con `yaml` e valida con schemi stretti. Importare esclusivamente dal lato server di Astro. Derivare i tipi dagli schemi. Niente SDK, API GitHub, token o script dell’editor nel sito. Conservare file, componenti, commenti e identificativi tecnici in inglese. Gli slug italiani fanno parte degli URL pubblici.
+Migrare nella stessa modifica dati, schema e chiamanti. `site.yml` conserva identità, marchio e comandi. `guide.yml` raccoglie orientamento, formati, profilo e formazione personale. Le tre pagine di destinazione hanno documenti distinti. `contact.yml` diventa un blocco comune e riceve i due valori da `site.channels`. Confrontare i dati editoriali correnti prima di migrare, preservare eventuali aggiornamenti approvati, ritirare `home.yml`, `about.yml` e `services.yml` e i relativi import. Nessun caricamento automatico di vecchi file. Niente testimonianze o relative intestazioni nella v2.
 
 ## Dizionario
 
-Ogni radice e ogni gruppo con sottochiavi è un oggetto. Qui `S` è `string` su una riga, `T` è `text` semplice, `I` è `image` singola, serializzata come stringa. Le parentesi quadre indicano array ordinati. Trimmare gli spazi esterni e rifiutare i campi obbligatori vuoti. Testo multilinea in un unico paragrafo con normali spazi HTML. Le voci di una lista hanno ciascuna il proprio elemento semantico.
+`S` indica una stringa su una riga, `T` testo semplice anche multilinea reso come un paragrafo, `I` un singolo percorso immagine. `?` identifica i soli campi facoltativi. Ogni altro campo è obbligatorio. Togliere spazi periferici, rifiutare stringhe obbligatorie vuote, a capo nei campi S, chiavi inattese, tipi sbagliati e liste fuori dai limiti. I testi vengono sottoposti a escape come testo. Non interpretare HTML, Markdown, URL nei paragrafi o istruzioni CSS. Le chiavi sono ID stabili in inglese. Modificare titoli, ruoli e ordine di liste non cambia URL né frammenti.
 
-| Tipo riusato | Campi e tipi |
+| Tipo | Campi |
 | --- | --- |
-| `photo` | `src I`, `alt S` descrittivo, senza prefisso “foto di” |
-| `metadata` | `title S`, `description T` completi, già comprensivi del marchio quando serve |
+| `metadata` | `title S`, `description T` |
+| `photo` | `src I` e `alt S` descrittivo, inclusi logo e copertina |
 | `pair` | `title S`, `text T` |
-| `closing` | `title S`, `action S` |
-| `hero` | `title S`, `intro T`, `action S`, `image photo` |
-| `service` | `title S`, `question S`, `intro T`, `focus S`, `items [S]` da 1 a 8, `image photo` |
+| `opening` | `title S`, `intro T`, `aim T`, `image photo` |
+| `example` | `title S`, `intro T`, `first pair`, `next pair`, `check T`, `image photo` |
+| `work` | `title S`, `items pair[1..6]` |
 
-| Documento | Struttura completa |
+| File o gruppo | Campi |
 | --- | --- |
-| `site` | `name S`, `brand S`, `role S`, `logo photo`, `legalLine S` facoltativa |
-| `site.nav` | `home S`, `about S`, `services S`, `contact S`, `privacy S` |
-| `site.ui` | `skip S`, `primary S`, `secondary S`, `open S`, `close S`, `back S`, `returnHome S` |
-| `site.channels` | `email S`, `phone S`, `emailLabel S`, `phoneLabel S`, `chatLabel S` |
-| Tutte le pagine | `seo metadata` |
-| `home` | `hero hero`, `method {title S, intro T, steps [pair] 3, image photo, action S}`, `directory {title S, intro T}`, `voices {title S, entries [{quote T, attribution S}] 0–3}`, `closing closing` |
-| `about` | `hero` con i campi di `hero` più `text T`, `vision {title S, lines [pair] 3}`, `values {title S, items [pair] 1–7, image photo}`, `training {title S, items [pair] 1–10}`, `closing closing` |
-| `services` | `hero` con i campi di `hero` più `indexLabel S`, `consulting service`, `classroom service`, `onsite service`, `medical service`, `faq {title S, items [pair] 1–8}`, `closing closing` |
-| `contact` | `hero {title S, intro T, reply T, image photo}`, `privacy {title S, items [pair] 1–10, providerLabel S, providerUrl S}` |
+| `site` | `name S`, `brand S`, `role S`, `logo photo`, `nav`, `action S`, `ui`, `legalLine S?` |
+| `site.nav` | `contexts S`, `method S`, `profile S`, `privacy S` |
+| `site.ui` | `skip S`, `primary S`, `secondary S`, `open S`, `close S`, `back S`, `returnHome S`, `profileLink S`, `methodLink S`, `exampleLabel S`, `checkLabel S` |
+| `guide` | `seo metadata`, `hero`, `method`, `timing pair`, `profile`, `education`, `prompt T` |
+| `guide.hero` | `title S`, `intro T`, `question S`, `image photo` |
+| `guide.method` | `title S`, `intro T`, `consulting pair`, `classroom pair`, `onsite pair`, `medical pair` |
+| `guide.profile` | `title S`, `intro T`, `text T`, `principle S`, `trainingLink S`, `image photo` |
+| `guide.education` | `title S`, `items pair[1..10]` |
+| `center`, `clinic`, `training`, ciascuno | `label S`, `seo metadata`, `hero opening`, `example example`, `work work`, `duration T?`, `trust T`, `prompt T` |
+| `contact` | `title S`, `caution T`, `channels`, `copy`, `fallback T`, `error T`, `privacy` |
+| `contact.channels` | `email S`, `phone S`, `emailLabel S`, `phoneLabel S`, `chatLabel S?`, `reply T?` |
+| `contact.copy` | `email S`, `phone S`, `emailSuccess S`, `phoneSuccess S`, `failure T` |
+| `contact.privacy` | `title S`, `items pair[1..10]`, `providerLabel S`, `providerUrl S`, `contactLink S` |
 
-Tutti i campi sono obbligatori salvo `legalLine` ed `entries`. Normalizzare assente, null o stringa vuota per la prima e assente, null o array vuoto per la seconda. In entrambi i casi omettere il relativo blocco, inclusi titolo, divisori e spazio. Una testimonianza incompleta blocca la build. Inserire solo citazioni approvate e attribuzioni autorizzate. Nessuna recensione di esempio. Senza campi aggiuntivi imprevisti, il salvataggio strutturato del CMS mantiene tutti i dati.
+## Dati derivati
 
-## Dati derivati e collegamenti
+- `getSiteContent()`, `getGuideContent()`, `getAudienceContent(key)` e `getContactContent()` restano lato build. `getPageSeo(page)` seleziona il documento corretto. `getAudiences()` restituisce chiave, href e `label` nell’ordine `center`, `clinic`, `training`. `getFormats()` restituisce le quattro coppie di `guide.method` con i frammenti fissi. Le mappe di [design-spec.md](design-spec.md) sono l’unica autorità sugli URL. Il CMS cambia le etichette, mai le relazioni.
+- `guide.hero.question` denomina la scelta delle attività, `site.nav.contexts` vi rimanda. `site.nav.profile` e `site.ui.profileLink` portano ad Alice, `site.nav.method` e `site.ui.methodLink` al confronto, `site.action` ai recapiti locali. `guide.profile.trainingLink` porta a `/#formazione`. Usare `site.name` e `site.role` per firma e persona, `site.brand` per Open Graph. Nessun suffisso SEO automatico. `site.ui.exampleLabel` e `site.ui.checkLabel` guidano la lettura delle tre scene. Il titolo del blocco finale è `contact.title`, la richiesta iniziale è `page.prompt`.
+- Normalizzare assente, null, vuoto e soli spazi nei campi facoltativi in `undefined`. Omettere il relativo testo, contenitore, spazio e qualsiasi elemento accessibile associato. Senza `duration` usare `guide.timing.text`, altrimenti sostituire solo la risposta, mantenendo `guide.timing.title`. La pagina iniziale mostra sempre la coppia comune. `reply` vale solo per la posta. Senza `chatLabel` niente collegamento, prefisso codificato o invito WhatsApp. Senza `legalLine` nessuna riga professionale residua. Un errore in un campo obbligatorio blocca la pubblicazione.
+- Le due stringhe sensibili sono soltanto `contact.channels.email` e `contact.channels.phone`. Salvare la seconda tra virgolette con prefisso italiano, più e spazi di lettura. Rifiutare controlli prima del trim, URI, parametri, frammenti e ritorni a capo. Per l’email accettare parte locale ASCII alfanumerica con `.`, `_`, `+` e `-`, senza punti iniziali, finali o doppi, una sola chiocciola e dominio con almeno due etichette valide. Per il telefono richiedere `+39` seguito da 6–13 cifre nazionali intervallate solo da spazi semplici, conservando eventuali zeri. Convalidare `providerUrl` tramite URL assoluto HTTPS con host, senza credenziali. Il controllo nel CMS facilita l’inserimento, la validazione di build è vincolante.
+- Rifiutare recapiti e URI di contatto nelle altre stringhe, inclusi alt, titoli SEO, percorso media, nota legale, URL del fornitore e stati di errore. Verificare anche la resa finale di ogni file. Passare al renderer pubblico solo i campi consentiti e i valori codificati secondo la [specifica dei recapiti](design-spec.md#recapiti). Nessuna serializzazione indiscriminata di `channels`, neppure in test pubblici o dati strutturati.
+- Tutto il testo del sito, inclusi nomi accessibili, testo dei comandi, fallback, stati di copia, metadati e link di riserva, viene dai sei moduli. Frecce e simboli sono decorativi. Non costruire frasi per concatenazione. Suggerimenti editoriali indicativi di 65 caratteri per H1, 25 per azione, 60 per titolo SEO, 155 per descrizione. Verificare anche valori più lunghi.
 
-- `routes.ts` associa `home`, `about`, `services`, `contact` a `/`, `/chi-sono/`, `/servizi/`, `/contatti/`. `privacy` punta a `/contatti/#privacy`. Gli URL e i ruoli semantici sono struttura. Il loro testo visibile viene sempre dai cinque documenti, inclusi nomi accessibili, testo dei controlli, logo, menu e metadati.
-- Ordine stabile `consulting → classroom → onsite → medical`. I relativi frammenti sono `#consulenza`, `#aula`, `#affiancamento`, `#studi-medici`. Una sola mappa alimenta indice, Home, dettagli e JSON-LD. Non generare gli ID dai titoli. Destinazioni delle altre azioni definite nella [specifica](design-spec.md).
-- `phone` è una stringa internazionale italiana con spazi. Togliere gli spazi per `tel:+393473096150` e anche il più per `https://wa.me/393473096150`. L’email validata alimenta `mailto:alicementa81@gmail.com`. I tre valori qui mostrati sono risultati attesi, mai costanti di rendering. Vietare parametri, ritorni a capo e protocolli nei recapiti. Consentire solo HTTPS per `providerUrl`. Non aggiungere testo automatico ai messaggi.
-- Per la condivisione si usa `home.hero.image` e il suo alt ovunque. L’icona del sito deriva da `site.logo.src`. `site.name` e `site.role` alimentano l’identità della persona. `site.brand` è il nome del sito. La grafica funzionale è decorativa, le frecce non aggiungono caratteri al testo. Anche la navigazione accessibile usa campi CMS. Nessuna frase costruita concatenando frammenti tradotti.
-- Come riferimento per la redazione tenere H1 entro 65 caratteri, pulsanti entro 30, titolo SEO intorno a 60, descrizione intorno a 155, alt entro 150. Se si supera la misura la pagina cresce. Controllare gli a capo nelle tre viste del piano.
+## Foto e sostituzioni
 
-## Percorso delle immagini
+Mantenere la libreria unica e il resolver esistente. `/media/team/session.jpg` è la chiave logica di `src/assets/media/team/session.jpg`. Il glob letterale ricorsivo di `src/lib/media.ts` indicizza JPG, JPEG, PNG e WebP anche a estensione mista. Mantenere corrispondenza esatta del case, rifiuto di URL esterni, traversal, segmenti vuoti, backslash, escape, query e hash, cache per percorso e controllo del descrittore senza attivare il getter tracciato `meta.src`. `Photo` riceve oggetto, slot e `context` con file e campo esatti. Usare `ImageMetadata` e `astro:assets`, mai il percorso logico come URL di rete. Conservare la pulizia delle immagini inutilizzate a fine build.
 
-1. Gli originali restano in `_source/images/`. Importare solo le copie selezionate con i nomi inglesi e i tre ritagli iniziali della [tavola fotografica](design-spec.md#fotografie) (inclusa `reception.jpg`). Nessuna dipendenza di build da `_source`. Non caricare originali, sorgenti di lavoro o cartelle di appoggio in `public`.
-2. L’unica libreria salva il file in `src/assets/media` e scrive nel contenuto il percorso logico `/media/...`. Per esempio, un upload salvato in `src/assets/media/team/session.jpg` dà `/media/team/session.jpg`. Il prefisso è la chiave di lookup del CMS, non una richiesta HTTP da inserire nel markup. L’anteprima CMS usa la propria libreria.
-3. In `media.ts` indicizzare con `import.meta.glob` letterale e ricorsivo su `/src/assets/media/**/*` limitato alle estensioni JPEG, JPG, PNG e WebP, anche miste di maiuscole e minuscole tramite classi di caratteri nel glob. Le chiavi Vite hanno slash POSIX iniziale. Per ogni `src` verificare il prefisso esatto `/media/`, rifiutare segmenti vuoti, `.`, `..`, backslash, query, hash, escape e URL remoti. Anteporre `/src/assets` alla stringa invariata e cercare la chiave esatta conservando il case anche su Windows. Attendere il modulo e passare il suo `default`, di tipo `ImageMetadata`, a `Picture`, `Image` o `getImage` di `astro:assets`. Memorizzare il risultato per percorso durante la build.
-4. Dimensioni, formati, focalizzazione e `sizes` dipendono dallo slot della specifica. Le correzioni di barre e bordi si fanno solo una volta sulle copie iniziali, mai tramite regola automatica per i successivi upload. Foto nuove già pulite, soggetto nella zona prevista, idealmente larghe il doppio dello spazio CSS. La copertina sociale richiede una zona utile di almeno 1200 × 630. Accettare file fino a 6 MiB. Rifiutare un asset assente, corrotto o troppo piccolo per la copertina con documento, campo, dimensioni richieste e percorso nell’errore. Mai sostituirlo con una foto fissa.
-5. Le risorse consegnate dal sito hanno URL prodotti da Astro. Controllare nel risultato HTML che non esistano `src` o `srcset` con i percorsi logici, `/src/` o nomi temporanei del CMS. Solo i file ottimizzati utilizzati entrano nelle pagine. Caricare il nuovo file, selezionarlo, aggiornare l’alt, salvare e attendere la build prima di rimuovere una vecchia immagine. Niente eliminazioni di file ancora referenziati.
-6. Il test di andata e ritorno modifica un campo annidato, riordina una lista, sostituisce una foto con un nuovo upload e riapre il file nel CMS. Verificare anteprima, differenze nel repository, output statico, assenza di chiavi perse e ripristino. Provare anche un nome mancante in una copia di test. La build deve fermarsi prima del deploy.
+| Documento | Campo → slot |
+| --- | --- |
+| `site` | `logo → logo`, anche favicon |
+| `guide` | `hero.image → conversation`, `profile.image → portrait`, quest’ultima anche immagine Person e copertina |
+| `center` | `hero.image → arch`, `example.image → reception` |
+| `clinic` | `hero.image → office`, `example.image → consultation` |
+| `training` | `hero.image → lecture`, `example.image → workshop` |
 
-La configurazione segue la [panoramica](https://pagescms.org/docs/), [file singoli](https://pagescms.org/docs/configuration/content/), [formati](https://pagescms.org/docs/configuration/content/formats/), [media](https://pagescms.org/docs/configuration/media/), [componenti](https://pagescms.org/docs/configuration/components/), [tipi e liste](https://pagescms.org/docs/configuration/fields/), [oggetti](https://pagescms.org/docs/configuration/fields/object/), [immagini](https://pagescms.org/docs/configuration/fields/image/). Per il resolver seguire la [ricetta ufficiale di Astro](https://docs.astro.build/en/recipes/dynamically-importing-images/) e l’[API degli asset](https://docs.astro.build/en/reference/modules/astro-assets/).
+Le copie esistenti sono già pulite. Per i fuochi e le dimensioni seguire la [tavola fotografica](design-spec.md#fotografie). Lasciare `speaker.jpg` e `entrance.jpg` nella libreria, fuori dalla build finché inutilizzate. Non vincolare i test a questo inventario. Non applicare i tagli iniziali a nuove foto. Caricare il nuovo file autorizzato, già orientato, senza metadati personali, scritte con recapiti o barre, entro 6 MiB e idealmente a 2× lo slot. Selezionarlo, cambiare l’alt, salvare, riaprire, verificare anteprima e sito compilato prima di ritirare il precedente. File mancante, illeggibile o ritratto con meno di 1200×630 pixel utili bloccano la build. Nessun ripiego fisso.
+
+Configurazione basata sui riferimenti Pages CMS per [componenti](https://pagescms.org/docs/configuration/components/), [campi e liste](https://pagescms.org/docs/configuration/fields/) e [media](https://pagescms.org/docs/configuration/media/). Verificare salvataggio e riapertura reali sul ramo di prova.
 
 ## Configurazione integrale
 
-Copiare il seguente blocco in `.pages.yml` alla radice. Il formato YAML dei cinque documenti è inferito dall’estensione. Le etichette nel blocco guidano la redazione e non sono stringhe pubbliche.
+Copiare il solo blocco seguente in `.pages.yml` alla radice. Il formato dei file è dedotto dall’estensione.
 
 ```yaml
 media:
@@ -95,7 +75,7 @@ media:
 components:
   metadata:
     type: object
-    label: Titolo e descrizione per i motori di ricerca
+    label: Motori di ricerca
     fields:
       - {name: title, label: Titolo SEO, type: string, required: true}
       - {name: description, label: Descrizione SEO, type: text, required: true}
@@ -108,23 +88,32 @@ components:
   pair:
     type: object
     fields:
-      - {name: title, label: Titolo o domanda, type: string, required: true}
-      - {name: text, label: Testo o risposta, type: text, required: true}
-  closing:
+      - {name: title, label: Titolo, type: string, required: true}
+      - {name: text, label: Testo, type: text, required: true}
+  opening:
     type: object
-    label: Invito finale
+    label: Apertura
     fields:
-      - {name: title, label: Domanda, type: string, required: true}
-      - {name: action, label: Testo del pulsante, type: string, required: true}
-  service:
-    type: object
-    fields:
-      - {name: title, label: Nome del servizio, type: string, required: true}
-      - {name: question, label: Domanda mostrata anche in home, type: string, required: true}
-      - {name: intro, label: Presentazione, type: text, required: true}
-      - {name: focus, label: Titolo elenco, type: string, required: true}
-      - {name: items, label: Punti, type: string, required: true, list: {min: 1, max: 8}}
+      - {name: title, label: Titolo, type: string, required: true}
+      - {name: intro, label: Situazione, type: text, required: true}
+      - {name: aim, label: Obiettivo, type: text, required: true}
       - {name: image, component: photo, required: true}
+  example:
+    type: object
+    label: Esempio pratico
+    fields:
+      - {name: title, label: Titolo, type: string, required: true}
+      - {name: intro, label: Premessa, type: text, required: true}
+      - {name: first, label: Primo momento, component: pair, required: true}
+      - {name: next, label: Momento successivo, component: pair, required: true}
+      - {name: check, label: Domanda di verifica, type: text, required: true}
+      - {name: image, component: photo, required: true}
+  work:
+    type: object
+    label: Organizzazione del lavoro
+    fields:
+      - {name: title, label: Titolo, type: string, required: true}
+      - {name: items, label: Attività, component: pair, required: true, list: {min: 1, max: 6}}
 
 content:
   - name: site
@@ -135,29 +124,131 @@ content:
       - {name: name, label: Nome e cognome, type: string, required: true}
       - {name: brand, label: Nome del sito, type: string, required: true}
       - {name: role, label: Ruolo, type: string, required: true}
-      - {name: logo, label: Marchio, component: photo, required: true}
+      - {name: logo, label: Marchio e icona, component: photo, required: true}
       - name: nav
-        label: Voci di navigazione
         type: object
+        label: Navigazione
         required: true
         fields:
-          - {name: home, label: Pagina iniziale, type: string, required: true}
-          - {name: about, label: Profilo, type: string, required: true}
-          - {name: services, label: Servizi, type: string, required: true}
-          - {name: contact, label: Contatti, type: string, required: true}
-          - {name: privacy, label: Privacy, type: string, required: true}
+          - {name: contexts, label: Scelta del settore, type: string, required: true}
+          - {name: method, label: Modalità, type: string, required: true}
+          - {name: profile, label: Profilo, type: string, required: true}
+          - {name: privacy, label: Informativa, type: string, required: true}
+      - {name: action, label: Azione principale, type: string, required: true}
       - name: ui
-        label: Controlli e accessibilità
         type: object
+        label: Comandi ed etichette
         required: true
         fields:
           - {name: skip, label: Salto al contenuto, type: string, required: true}
           - {name: primary, label: Nome del menu principale, type: string, required: true}
-          - {name: secondary, label: Nome del menu in fondo, type: string, required: true}
+          - {name: secondary, label: Nome della navigazione in fondo, type: string, required: true}
           - {name: open, label: Apertura menu, type: string, required: true}
           - {name: close, label: Chiusura menu, type: string, required: true}
           - {name: back, label: Ritorno in alto, type: string, required: true}
-          - {name: returnHome, label: Collegamento del logo, type: string, required: true}
+          - {name: returnHome, label: Destinazione del marchio, type: string, required: true}
+          - {name: profileLink, label: Link al profilo, type: string, required: true}
+          - {name: methodLink, label: Link al confronto, type: string, required: true}
+          - {name: exampleLabel, label: Introduzione alla scena, type: string, required: true}
+          - {name: checkLabel, label: Introduzione alla verifica, type: string, required: true}
+      - {name: legalLine, label: Dati professionali facoltativi, type: string}
+
+  - name: guide
+    label: Orientamento e percorso di Alice
+    type: file
+    path: src/content/guide.yml
+    fields:
+      - {name: seo, component: metadata, required: true}
+      - name: hero
+        label: Apertura
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text, required: true}
+          - {name: question, label: Domanda per la scelta, type: string, required: true}
+          - {name: image, component: photo, required: true}
+      - name: method
+        label: Confronto delle modalità
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text, required: true}
+          - {name: consulting, label: Consulenza, component: pair, required: true}
+          - {name: classroom, label: Aula, component: pair, required: true}
+          - {name: onsite, label: Affiancamento, component: pair, required: true}
+          - {name: medical, label: Studio medico, component: pair, required: true}
+      - {name: timing, label: Durata comune a tutti i percorsi, component: pair, required: true}
+      - name: profile
+        label: Profilo di Alice
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text, required: true}
+          - {name: text, label: Esperienza, type: text, required: true}
+          - {name: principle, label: Principio, type: string, required: true}
+          - {name: trainingLink, label: Link agli studi, type: string, required: true}
+          - {name: image, label: Ritratto e copertina social, component: photo, required: true}
+      - name: education
+        label: Formazione di Alice
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: items, label: Tappe, component: pair, required: true, list: {min: 1, max: 10}}
+      - {name: prompt, label: Invito al contatto, type: text, required: true}
+
+  - name: center
+    label: Centri estetici
+    type: file
+    path: src/content/center.yml
+    fields:
+      - {name: label, label: Nome breve per la navigazione, type: string, required: true}
+      - {name: seo, component: metadata, required: true}
+      - {name: hero, component: opening, required: true}
+      - {name: example, component: example, required: true}
+      - {name: work, component: work, required: true}
+      - {name: duration, label: Durata specifica se confermata, type: text}
+      - {name: trust, label: Esperienza e ruolo di Alice, type: text, required: true}
+      - {name: prompt, label: Invito al contatto, type: text, required: true}
+
+  - name: clinic
+    label: Studi medici e cliniche
+    type: file
+    path: src/content/clinic.yml
+    fields:
+      - {name: label, label: Nome breve per la navigazione, type: string, required: true}
+      - {name: seo, component: metadata, required: true}
+      - {name: hero, component: opening, required: true}
+      - {name: example, component: example, required: true}
+      - {name: work, component: work, required: true}
+      - {name: duration, label: Durata specifica se confermata, type: text}
+      - {name: trust, label: Esperienza e ruolo di Alice, type: text, required: true}
+      - {name: prompt, label: Invito al contatto, type: text, required: true}
+
+  - name: training
+    label: Società di formazione
+    type: file
+    path: src/content/training.yml
+    fields:
+      - {name: label, label: Nome breve per la navigazione, type: string, required: true}
+      - {name: seo, component: metadata, required: true}
+      - {name: hero, component: opening, required: true}
+      - {name: example, component: example, required: true}
+      - {name: work, component: work, required: true}
+      - {name: duration, label: Durata specifica se confermata, type: text}
+      - {name: trust, label: Esperienza e ruolo di Alice, type: text, required: true}
+      - {name: prompt, label: Invito al contatto, type: text, required: true}
+
+  - name: contact
+    label: Recapiti e privacy
+    type: file
+    path: src/content/contact.yml
+    fields:
+      - {name: title, label: Titolo, type: string, required: true}
+      - {name: caution, label: Avvertenza sui dati personali, type: text, required: true}
       - name: channels
         label: Recapiti
         type: object
@@ -167,155 +258,36 @@ content:
             label: Indirizzo email
             type: string
             required: true
-            pattern: '^[^ @]+@[^ @]+[.][^ @]+$'
+            pattern: '^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}$'
           - name: phone
-            label: Numero con prefisso italiano
+            label: Telefono con prefisso italiano
             type: string
             required: true
-            pattern: '^[+]39[ ]?[0-9][0-9 ]+[0-9]$'
-          - {name: emailLabel, label: Etichetta email, type: string, required: true}
-          - {name: phoneLabel, label: Etichetta telefono, type: string, required: true}
-          - {name: chatLabel, label: Azione WhatsApp, type: string, required: true}
-      - {name: legalLine, label: Dati professionali a piè di pagina, type: string}
-
-  - name: home
-    label: Home
-    type: file
-    path: src/content/home.yml
-    fields:
-      - {name: seo, component: metadata, required: true}
-      - name: hero
-        label: Apertura
+            pattern: '^[+]39( ?[0-9]){6,13}$'
+          - {name: emailLabel, label: Invito alla posta, type: string, required: true}
+          - {name: phoneLabel, label: Invito alla chiamata, type: string, required: true}
+          - {name: chatLabel, label: Invito a WhatsApp, description: Lascia vuoto per disattivare il collegamento., type: string}
+          - {name: reply, label: Tempo di risposta alla sola email, type: text}
+      - name: copy
+        label: Copia dei recapiti
         type: object
         required: true
         fields:
-          - {name: title, label: Titolo, type: string, required: true}
-          - {name: intro, label: Presentazione, type: text, required: true}
-          - {name: action, label: Link ai servizi, type: string, required: true}
-          - {name: image, label: Ritratto e copertina social, component: photo, required: true}
-      - name: method
-        label: Metodo
-        type: object
-        required: true
-        fields:
-          - {name: title, label: Domanda, type: string, required: true}
-          - {name: intro, label: Situazione, type: text, required: true}
-          - {name: steps, label: Passaggi, component: pair, required: true, list: {min: 3, max: 3}}
-          - {name: image, component: photo, required: true}
-          - {name: action, label: Link al profilo, type: string, required: true}
-      - name: directory
-        label: Introduzione ai servizi
-        type: object
-        required: true
-        fields:
-          - {name: title, label: Titolo, type: string, required: true}
-          - {name: intro, label: Destinatari, type: text, required: true}
-      - name: voices
-        label: Testimonianze autorizzate
-        type: object
-        required: true
-        fields:
-          - {name: title, label: Titolo, type: string, required: true}
-          - name: entries
-            label: Testimonianze
-            type: object
-            list: {max: 3}
-            fields:
-              - {name: quote, label: Testo autorizzato, type: text, required: true}
-              - {name: attribution, label: Firma autorizzata, type: string, required: true}
-      - {name: closing, component: closing, required: true}
-
-  - name: about
-    label: Chi sono
-    type: file
-    path: src/content/about.yml
-    fields:
-      - {name: seo, component: metadata, required: true}
-      - name: hero
-        label: Apertura
-        type: object
-        required: true
-        fields:
-          - {name: title, label: Titolo, type: string, required: true}
-          - {name: intro, label: Introduzione, type: text, required: true}
-          - {name: text, label: Presentazione, type: text, required: true}
-          - {name: action, label: Link alla formazione, type: string, required: true}
-          - {name: image, component: photo, required: true}
-      - name: vision
-        label: Visione
-        type: object
-        required: true
-        fields:
-          - {name: title, label: Titolo, type: string, required: true}
-          - {name: lines, label: Principi, component: pair, required: true, list: {min: 3, max: 3}}
-      - name: values
-        label: Valori
-        type: object
-        required: true
-        fields:
-          - {name: title, label: Titolo, type: string, required: true}
-          - {name: items, label: Valori, component: pair, required: true, list: {min: 1, max: 7}}
-          - {name: image, component: photo, required: true}
-      - name: training
-        label: Percorso formativo
-        type: object
-        required: true
-        fields:
-          - {name: title, label: Titolo, type: string, required: true}
-          - {name: items, label: Tappe, component: pair, required: true, list: {min: 1, max: 10}}
-      - {name: closing, component: closing, required: true}
-
-  - name: services
-    label: Servizi
-    type: file
-    path: src/content/services.yml
-    fields:
-      - {name: seo, component: metadata, required: true}
-      - name: hero
-        label: Apertura
-        type: object
-        required: true
-        fields:
-          - {name: title, label: Titolo, type: string, required: true}
-          - {name: intro, label: Introduzione, type: text, required: true}
-          - {name: action, label: Link ai contatti, type: string, required: true}
-          - {name: indexLabel, label: Nome accessibile dell’indice, type: string, required: true}
-          - {name: image, component: photo, required: true}
-      - {name: consulting, label: Consulenza, component: service, required: true}
-      - {name: classroom, label: Aula, component: service, required: true}
-      - {name: onsite, label: Affiancamento, component: service, required: true}
-      - {name: medical, label: Studi medici, component: service, required: true}
-      - name: faq
-        label: Domande frequenti
-        type: object
-        required: true
-        fields:
-          - {name: title, label: Titolo, type: string, required: true}
-          - {name: items, label: Domande e risposte, component: pair, required: true, list: {min: 1, max: 8}}
-      - {name: closing, component: closing, required: true}
-
-  - name: contact
-    label: Contatti e privacy
-    type: file
-    path: src/content/contact.yml
-    fields:
-      - {name: seo, component: metadata, required: true}
-      - name: hero
-        label: Apertura
-        type: object
-        required: true
-        fields:
-          - {name: title, label: Titolo, type: string, required: true}
-          - {name: intro, label: Invito, type: text, required: true}
-          - {name: reply, label: Risposta via email, type: text, required: true}
-          - {name: image, component: photo, required: true}
+          - {name: email, label: Comando per email, type: string, required: true}
+          - {name: phone, label: Comando per telefono, type: string, required: true}
+          - {name: emailSuccess, label: Conferma per email, type: string, required: true}
+          - {name: phoneSuccess, label: Conferma per telefono, type: string, required: true}
+          - {name: failure, label: Copia non riuscita, type: text, required: true}
+      - {name: fallback, label: Istruzioni senza JavaScript, type: text, required: true}
+      - {name: error, label: Recapiti non disponibili, type: text, required: true}
       - name: privacy
-        label: Nota sulla privacy
+        label: Informativa
         type: object
         required: true
         fields:
           - {name: title, label: Titolo, type: string, required: true}
           - {name: items, label: Paragrafi, component: pair, required: true, list: {min: 1, max: 10}}
-          - {name: providerLabel, label: Testo del link a GitHub, type: string, required: true}
-          - {name: providerUrl, label: URL informativa GitHub, type: string, required: true, pattern: '^https://.+'}
+          - {name: providerLabel, label: Link al fornitore, type: string, required: true}
+          - {name: providerUrl, label: URL informativa del fornitore, type: string, required: true, pattern: '^https://.+'}
+          - {name: contactLink, label: Link ai recapiti per richieste sui dati, type: string, required: true}
 ```

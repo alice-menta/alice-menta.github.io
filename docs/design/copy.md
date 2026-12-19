@@ -1,8 +1,8 @@
-# Alice Menta · Testi per il sito
+# Alice Menta · Testi v2 · Il passaggio di mano
 
-Ogni blocco YAML è il contenuto integrale del file omonimo in `src/content/`. Gli identificativi si leggono dal nome del file fino alla chiave, per esempio `home.method.steps`. Le chiavi dei servizi restano stabili anche se cambiano i titoli. Le righe di lista sono contenuti ordinati, senza URL propri. Le note fuori dai blocchi sono per la redazione.
+Un blocco per file in `src/content/`. Solo il contenuto dei blocchi va nel CMS. L’ID editoriale è il nome del file senza estensione seguito dalle chiavi, come `center.example.check`. Le liste senza destinazioni pubbliche mantengono l’ordine scelto in redazione. Gli esempi sono ipotesi di lavoro, da leggere nella voce di Alice. Nessun virgolettato è attribuito a un cliente.
 
-## Identità, navigazione e contatti · site.yml
+## Identità e comandi · site.yml
 
 ```yaml
 name: Alice Menta
@@ -12,11 +12,11 @@ logo:
   src: /media/logo.jpg
   alt: Alice Menta Beauty Consultant
 nav:
-  home: Home
-  about: Chi sono
-  services: Servizi
-  contact: Contatti
+  contexts: Per chi lavoro
+  method: Come lavoro
+  profile: Il mio percorso
   privacy: Privacy
+action: Contatta Alice
 ui:
   skip: Vai al contenuto
   primary: Navigazione principale
@@ -24,228 +24,226 @@ ui:
   open: Apri menu
   close: Chiudi menu
   back: Torna in alto
-  returnHome: Torna alla home
-channels:
-  email: alicementa81@gmail.com
-  phone: "+39 347 30 96 150"
-  emailLabel: Email
-  phoneLabel: Telefono
-  chatLabel: Scrivimi su WhatsApp
+  returnHome: Torna alla pagina iniziale
+  profileLink: Leggi il mio percorso
+  methodLink: Confronta le modalità di lavoro
+  exampleLabel: Un esempio
+  checkLabel: Cosa osservare
 legalLine: ""
 ```
 
-Il nome del collegamento al logo combina `logo.alt` e `ui.returnHome`. I recapiti sono unici per tutto il sito. Il piè di pagina riprende `name`, `role`, `nav` e i primi due recapiti. `legalLine` rimane invisibile finché la titolare non fornisce eventuali dati professionali da pubblicare.
+Il nome dell’azione principale è unico. I nomi delle tre attività vengono da `center.label`, `clinic.label` e `training.label`. Anche il menu e i collegamenti di riserva degli alias attingono a queste voci e a `site`.
 
-## Home · home.yml
+## Scelta, metodo e profilo · guide.yml
 
 ```yaml
 seo:
-  title: Alice Menta | Consulenza e formazione per il settore beauty
-  description: Affianco centri estetici e studi medico-estetici nella gestione del team, nella vendita consulenziale e nell’accoglienza di clienti e pazienti.
+  title: Alice Menta | Consulenza e formazione in estetica
+  description: Lavoro con centri estetici, studi medico-estetici e società di formazione. Scopri come affianco chi gestisce il team, accoglie le persone e propone percorsi.
 hero:
-  title: Consulenza e formazione per chi lavora nell’estetica
-  intro: Sono Alice Menta, Clinic Manager. Lavoro con centri estetici e studi medico-estetici per migliorare il modo in cui le persone si organizzano, si parlano e accolgono chi entra.
-  action: Scopri i servizi
+  title: Consulenza e formazione nel mondo dell’estetica
+  intro: Sono Alice Menta. Lavoro con chi gestisce un centro o uno studio, con chi accoglie clienti e pazienti e con chi progetta corsi per queste persone.
+  question: Dove lavori?
+  image:
+    src: /media/conversation.jpg
+    alt: Alice conversa con la persona seduta di fronte a lei e accompagna le parole con un gesto della mano.
+method:
+  title: Quando serve un corso e quando conviene lavorare sul campo?
+  intro: Prima di scegliere, raccontami un episodio. Se una cliente esce con un dubbio, mi interessa sapere in quale momento è nato e chi ha avuto l’occasione di ascoltarlo.
+  consulting:
+    title: Consulenza individuale
+    text: Se devi decidere da dove partire, ci incontriamo online o di persona. Analizziamo la tua attività, fissiamo le priorità e prepariamo un piano d’azione. Poi verifichiamo insieme come procede.
+  classroom:
+    title: Formazione in aula
+    text: Se vuoi che il team faccia pratica insieme, possiamo lavorare nel tuo centro o in un’aula condivisa con professioniste di altre strutture. Confrontiamo modi diversi di affrontare la stessa situazione.
+  onsite:
+    title: Affiancamento in struttura
+    text: Se in aula è tutto chiaro e poi al banco qualcosa si perde, vengo da te. Osservo un passaggio di lavoro e ti do un suggerimento che puoi provare subito.
+  medical:
+    title: Formazione per studi medici
+    text: Affianco il medico e il personale direttamente in studio. Possiamo dedicare gli incontri online alla strategia e all’organizzazione del lavoro.
+timing:
+  title: Quanto dura il percorso?
+  text: Per darti un’indicazione sui tempi ho bisogno di capire su cosa vuoi lavorare, chi sarà coinvolto e quanto spazio avete a disposizione. Possiamo parlarne già nel primo scambio.
+profile:
+  title: Cosa porto dall’attività di Clinic Manager in aula
+  intro: Ho imparato che spiegare bene un percorso e accorgersi che la persona davanti a te è ancora incerta sono due competenze diverse. Nella gestione di un centro mi servono entrambe.
+  text: Per questo in aula parto da quello che ho vissuto e provato sul lavoro. Mi piace fermarmi sul momento in cui una persona esita. A volte la cosa più utile che possiamo fare è lasciarle il tempo di scegliere.
+  principle: Sapere, saper fare, saper essere.
+  trainingLink: Vai alla mia formazione
   image:
     src: /media/portrait.jpg
     alt: Alice Menta sorride davanti agli scaffali di prodotti di un centro estetico.
-method:
-  title: Cosa succede dopo la prima telefonata?
-  intro: Una cliente chiama per un’informazione. Quando arriva al centro, deve raccontare tutto da capo? È da situazioni come questa che mi piace partire.
-  steps:
-    - title: Ascolto
-      text: Chiedo a chi risponde al telefono e a chi accoglie la cliente di raccontarmi quel passaggio, ciascuno dal proprio punto di vista.
-    - title: Scelta
-      text: Decidiamo insieme quali informazioni servono a chi riceverà la cliente e come farle arrivare.
-    - title: Prova
-      text: Mettiamo in pratica la soluzione. Al confronto successivo ci chiediamo cosa è diventato più semplice e dove ci si blocca ancora.
-  image:
-    src: /media/reception.jpg
-    alt: Il banco di accoglienza accanto a una parete con nicchie ad arco.
-  action: Conosci il mio percorso
-directory:
-  title: Di cosa ha bisogno il tuo team?
-  intro: Lavoro con titolari, manager, estetiste, receptionist e medici. Collaboro anche con aziende del settore beauty e società di formazione.
-voices:
-  title: Le parole di chi ha lavorato con me
-  entries: []
-closing:
-  title: Quale momento della giornata vorresti cambiare nel tuo centro?
-  action: Raccontami cosa succede
-```
-
-Le quattro righe di `home.directory` usano `question` e `title` dei servizi corrispondenti. L’esempio della telefonata è una situazione illustrativa. Non presentarlo come testimonianza o caso documentato. `home.voices` rimane interamente assente finché non ci sono testi e attribuzioni autorizzati.
-
-## Chi sono · about.yml
-
-```yaml
-seo:
-  title: Alice Menta | Clinic Manager, formatrice e consulente
-  description: Il mio percorso tra gestione di un centro, formazione in aula e coaching. Come lavoro con le persone nel settore beauty e medico-estetico.
-hero:
-  title: Sono Alice Menta
-  intro: Come Clinic Manager conosco la distanza che può esserci tra una lezione sulla comunicazione e il momento in cui una cliente, davanti a te, esprime un dubbio.
-  text: È lì che si incontrano i miei due lavori. In aula porto quello che ho sperimentato nella gestione di un centro. Nel centro affianco le persone mentre trovano le parole e i gesti più adatti al loro ruolo.
-  action: Esplora la mia formazione
-  image:
-    src: /media/lecture.jpg
-    alt: Alice Menta in giacca arancione indica una diapositiva durante una lezione sulle competenze nel settore estetico.
-vision:
-  title: La mia idea di formazione
-  lines:
-    - title: Sapere
-      text: Capire perché una cliente esita prima di scegliere un percorso.
-    - title: Saper fare
-      text: Fare una domanda, lasciarle il tempo di rispondere e spiegarle le possibilità con chiarezza.
-    - title: Saper essere
-      text: Rispettare la sua scelta, anche quando decide di aspettare.
-values:
-  title: Cosa conta per me quando lavoro con le persone
-  items:
-    - title: Ascolto
-      text: Prima di proporre un cambiamento voglio capire come vivi il tuo lavoro.
-    - title: Esperienza
-      text: Insegno ciò che ho avuto modo di mettere alla prova.
-    - title: Verità
-      text: Dico con rispetto anche quello che può essere difficile sentirsi dire.
-    - title: Studio
-      text: Continuo a studiare per rimettere in discussione le mie abitudini.
-    - title: Impegno
-      text: Torno insieme a te sui passaggi che richiedono più pratica.
-  image:
-    src: /media/speaker.jpg
-    alt: Alice con microfono e telecomando mentre si rivolge all’aula.
-training:
+education:
   title: La mia formazione
   items:
-    - title: Le basi della consulenza
-      text: Dopo il diploma al Liceo Linguistico Giuridico-Economico G. Parini ho approfondito la gestione dell’attività e la vendita con i corsi interni ed esterni del Metodo Figurella.
-    - title: La relazione con il cliente e con il team
-      text: Con lo Studio Dalla Dea ho studiato consulenza, leadership, comunicazione e gestione del team. Alla Beauty Training Academy ho approfondito vendita, accoglienza, organizzazione e metodo Insights®.
-    - title: La gestione di una struttura
-      text: Ho frequentato il Master in Leadership for Business People, dedicandomi al public speaking, alla gestione del team e al lean management. In parallelo ho studiato tecnologie, cosmetici, tecniche e protocolli in ambito medico-estetico.
-    - title: Il lavoro in aula
+    - title: Vendita e consulenza
+      text: Dopo il diploma al Liceo Linguistico Giuridico-Economico G. Parini ho seguito i corsi interni ed esterni del Metodo Figurella sulla gestione dell’attività e sulla vendita.
+    - title: Accoglienza e lavoro di squadra
+      text: Con lo Studio Dalla Dea ho studiato consulenza, leadership, comunicazione e gestione del team. Alla Beauty Training Academy ho approfondito la vendita, l’accoglienza, l’organizzazione e il metodo Insights®.
+    - title: Gestione di una struttura
+      text: Ho frequentato il Master in Leadership for Business People, con un lavoro sul public speaking, sulla gestione del team e sul lean management. In parallelo ho studiato tecnologie, cosmetici, tecniche e protocolli in ambito medico-estetico.
+    - title: Progettazione e conduzione dei corsi
       text: Ho conseguito il Master in Formazione Formatori presso l’Università Mercatorum. Alla Stefano Santori Academy ho ottenuto la certificazione Practitioner PNL e approfondito il public speaking avanzato e la gestione dell’aula.
-    - title: Il coaching
-      text: Oggi sono anche Professione Coach e NLP Certified Coach. Il coaching mi aiuta a capire che cosa una persona vuole cambiare e quale passo si sente pronta a fare.
-closing:
-  title: Come si traduce tutto questo nel tuo centro?
-  action: Guarda come lavoro
+    - title: Coaching
+      text: Oggi sono anche Professione Coach e NLP Certified Coach. Il coaching mi aiuta a capire che cosa una persona desidera cambiare nel proprio modo di lavorare.
+prompt: Raccontami cosa succede durante una giornata di lavoro e quale passaggio vorresti rendere più semplice.
 ```
 
-Affiancare `site.role` al nome in apertura. Le denominazioni dei percorsi sono quelle pubblicate da Alice. Non aggiungere enti, anni, gradi di studio o qualifiche sanitarie.
+`guide.timing` è la risposta comune alle quattro pagine. La fonte non dà durate standard. Se Alice conferma tempi diversi per attività, usare il campo facoltativo `duration` del relativo percorso. Il ritratto di `profile` alimenta anche l’anteprima social.
 
-## Servizi · services.yml
+## Centri estetici · center.yml
 
 ```yaml
+label: Centri estetici
 seo:
-  title: Consulenza e formazione per centri estetici e studi | Alice Menta
-  description: Consulenze individuali, formazione in aula e affiancamento in struttura per chi gestisce un centro estetico o lavora in uno studio medico-estetico.
+  title: Vendita e gestione del centro estetico | Alice Menta
+  description: Consulenza per titolari e manager, formazione e affiancamento per estetiste e reception. Lavoriamo su vendita, organizzazione e continuità con la cliente.
 hero:
-  title: Servizi per centri estetici e studi medico-estetici
-  intro: Possiamo lavorare insieme sulla gestione del centro, riunire il team in aula o affiancare le persone durante la giornata di lavoro.
-  action: Chiedimi informazioni
-  indexLabel: Vai a un servizio
+  title: La vendita nel centro estetico, dalla cabina alla reception
+  intro: Una cliente chiede tempo per pensarci. Quando torna al banco, chi la accoglie sa già che cosa le hai proposto e quali dubbi le sono rimasti?
+  aim: Ti aiuto a dare continuità alla proposta, rispettando la scelta della cliente.
   image:
     src: /media/arch.jpg
-    alt: Una postazione di lavoro accanto al passaggio ad arco di un centro estetico.
-consulting:
-  title: Consulenza personalizzata
-  question: Da dove comincio per riorganizzare il centro?
-  intro: Se hai molte decisioni da prendere, ti aiuto a scegliere la prima. Lavoro con titolari, responsabili, liberi professionisti, aziende beauty e società di formazione.
-  focus: Il piano di lavoro
-  items:
-    - In un colloquio individuale, in presenza oppure online, mi racconti cosa vuoi ottenere.
-    - Analizziamo come funziona oggi la tua attività e quali difficoltà incontri.
-    - Stabiliamo le priorità e prepariamo un piano d’azione.
-    - Confrontiamo i risultati con gli obiettivi e adattiamo il piano quando serve.
+    alt: Una postazione con sedia e specchio accanto al passaggio ad arco del centro.
+example:
+  title: Una proposta lasciata in sospeso
+  intro: Immagina che la cliente sia interessata, ma tema di non riuscire a seguire il percorso con regolarità.
+  first:
+    title: In cabina
+    text: L’estetista può chiederle quali impegni rendono difficile tornare. Prima di salutarla, chiarisce con lei che cosa vorrebbe verificare al banco.
+  next:
+    title: Alla reception
+    text: Chi la accoglie può ripartire dalla disponibilità degli orari. La cliente può decidere se fissare un appuntamento o prendersi ancora del tempo.
+  check: Per capire dove si interrompe la vendita, confronta con il team il valore delle proposte fatte e quello dei percorsi acquistati. Per le proposte rimaste aperte, sapete dire che cosa ha frenato la cliente?
   image:
-    src: /media/consultation.jpg
-    alt: Alice prende appunti mentre ascolta la persona seduta di fronte a lei.
-classroom:
-  title: Formazione in aula
-  question: Come parliamo di vendita con il team?
-  intro: Partiamo da un dubbio che una cliente potrebbe esprimere. Come risponderesti? Confrontare le risposte aiuta a riconoscere la differenza tra spiegare una proposta e fare pressione.
-  focus: I temi che possiamo approfondire
+    src: /media/reception.jpg
+    alt: Il banco di accoglienza e la parete con nicchie ad arco all’ingresso del centro.
+work:
+  title: Il lavoro con te e con il team
   items:
-    - Vendita consulenziale ed etica
-    - Comunicazione con la clientela e gestione delle obiezioni
-    - Esperienza del cliente e fidelizzazione
-    - Leadership e gestione del team
-    - Organizzazione interna e gestione del tempo
-  image:
-    src: /media/workshop.jpg
-    alt: Alice parla alle partecipanti di un corso sedute davanti a lei.
-onsite:
-  title: Affiancamento in struttura
-  question: Come portiamo nel lavoro quello che abbiamo imparato?
-  intro: Vengo nel tuo centro e lavoro accanto alle persone. Possiamo osservare, per esempio, come un’estetista presenta un percorso e come la reception riprende il discorso al momento di fissare l’appuntamento.
-  focus: Il lavoro sul campo
-  items:
-    - Osservo insieme a te i comportamenti e i passaggi tra ruoli.
-    - Affianco il team nell’accoglienza, nella vendita e nella gestione dei rapporti con i clienti.
-    - Do indicazioni sul momento, così chi le riceve può provarle subito.
-    - Uso il coaching per aiutare chi lavora nel centro a valutare cosa ha funzionato e cosa riprovare.
-  image:
-    src: /media/entrance.jpg
-    alt: L’ingresso del centro, con la panca curva e il corridoio verso le cabine.
-medical:
-  title: Formazione per studi medici
-  question: Come accompagniamo il paziente tra un incontro e il successivo?
-  intro: Lavoro con medici, receptionist, assistenti, collaboratori e coordinatori dell’area estetica. Ci occupiamo di come lo studio accoglie il paziente e gli spiega i passaggi del percorso indicato dal medico.
-  focus: La relazione con il paziente
-  items:
-    - Curare il primo contatto e l’accoglienza in studio.
-    - Presentare il percorso nel suo insieme e chiarire il ruolo dei singoli trattamenti.
-    - Ascoltare i dubbi e comunicare con chiarezza il valore dei protocolli.
-    - Coordinare chi segue il paziente nelle diverse fasi del percorso.
-  image:
-    src: /media/office.jpg
-    alt: Uno studio con scrivania, sedie e lettino per i trattamenti.
-faq:
-  title: Domande sui percorsi
-  items:
-    - title: Che ruolo ha la reception nella formazione?
-      text: Con chi lavora alla reception possiamo concentrarci sul primo contatto, sull’accoglienza e sul passaggio delle informazioni a chi seguirà il cliente o il paziente.
-    - title: Dove si svolge la formazione in aula?
-      text: Posso lavorare nel tuo centro con il tuo team oppure in un’aula condivisa, dove confrontarsi con professioniste di altre strutture.
-    - title: Quali attività possiamo svolgere online?
-      text: Possiamo fare online i colloqui individuali di consulenza e lavorare sulla strategia e sull’organizzazione dello studio medico. Per l’affiancamento operativo vengo in struttura.
-    - title: Lavori anche con le società di formazione?
-      text: Sì. Possiamo progettare insieme il percorso partendo dai ruoli dei partecipanti e dalle competenze che desideri sviluppare.
-closing:
-  title: Hai in mente un’esigenza precisa per il tuo team?
-  action: Parliamone insieme
+    - title: Con chi gestisce il centro
+      text: In un colloquio individuale online o in presenza scegliamo una priorità, dalla distribuzione dei compiti alla gestione delle vendite. Prepariamo un piano e ne seguiamo l’andamento.
+    - title: Con estetiste e receptionist
+      text: In aula, nel tuo centro o insieme ad altre professioniste, lavoriamo su ascolto, obiezioni e vendita consulenziale. Possiamo dedicare spazio anche alla gestione del tempo e alla fidelizzazione.
+    - title: Durante la giornata di lavoro
+      text: Con l’affiancamento in struttura osservo come vi passate le informazioni. Vi do indicazioni sul momento e riproviamo il passaggio insieme.
+trust: Come Clinic Manager so quanto sia delicato tenere insieme gli obiettivi di vendita e i tempi di ogni cliente.
+prompt: Dimmi chi segue la cliente in cabina, chi la accoglie al banco e dove senti che il discorso si interrompe.
 ```
 
-L’indice ripete i quattro `title`. Per ogni servizio `question` è la domanda del lettore, mai una citazione attribuita. In aula e in studio le modalità sono esplicitate anche dalle risposte della sezione finale.
-
-## Contatti e nota privacy · contact.yml
+## Studi medici e cliniche · clinic.yml
 
 ```yaml
+label: Studi medici e cliniche
 seo:
-  title: Contatti | Alice Menta Beauty Consultant
-  description: Scrivimi per una consulenza, un corso o una collaborazione nel settore beauty e medico-estetico. Puoi contattarmi via email, telefono o WhatsApp.
+  title: Formazione per studi e cliniche medico-estetiche | Alice Menta
+  description: Affianco medici, assistenti e reception nella comunicazione con il paziente. In studio lavoriamo sull’accoglienza, online anche sull’organizzazione.
 hero:
-  title: Contattami per una consulenza o un corso
-  intro: Raccontami che ruolo hai e cosa vorresti cambiare nel tuo centro o nel tuo studio. Se stai progettando un corso, mi interessa sapere chi sarà in aula.
-  reply: Per consulenze, formazione e collaborazioni ti rispondo via email entro 24 ore.
+  title: Formazione per chi accoglie il paziente in studio
+  intro: Il medico ha spiegato il percorso. Prima di uscire, il paziente fa un’altra domanda alla reception. Chi può rispondergli?
+  aim: Lavoro con medici e team medico-estetici perché il paziente sappia a chi rivolgersi in ogni momento.
   image:
-    src: /media/conversation.jpg
-    alt: Alice conversa con una professionista seduta dall’altra parte del tavolo.
+    src: /media/office.jpg
+    alt: La scrivania, le sedie e il lettino in uno studio medico-estetico.
+example:
+  title: Un dubbio alla fine della visita
+  intro: Immagina che il paziente voglia capire sia come organizzare il prossimo incontro sia perché il medico gli abbia indicato un trattamento.
+  first:
+    title: La parte organizzativa
+    text: Alla reception si può riprendere il calendario degli incontri e chiarire come fissare il prossimo appuntamento.
+  next:
+    title: La domanda per il medico
+    text: Per il dubbio sul trattamento, chi è al banco può spiegare al paziente come tornare a parlarne con il medico.
+  check: Provate a fare la stessa domanda a chi accoglie e a chi assiste il medico. Il paziente riceverebbe la stessa indicazione su chi contattare?
+  image:
+    src: /media/consultation.jpg
+    alt: Alice ascolta la persona di fronte a lei con la penna sul foglio.
+work:
+  title: I ruoli e i tempi dello studio
+  items:
+    - title: In studio con il team
+      text: Con medici, receptionist, assistenti e coordinatori ripercorriamo l’accoglienza e i passaggi tra un incontro e il successivo. Ci esercitiamo a spiegare il percorso indicato dal medico e ad ascoltare le perplessità del paziente.
+    - title: Anche online con chi organizza il lavoro
+      text: Possiamo dedicare gli incontri a distanza alla strategia e all’organizzazione. Stabiliamo chi segue ogni passaggio e come mantenere il contatto con il paziente.
+trust: Mi occupo della formazione del personale e dell’organizzazione dello studio. Le indicazioni cliniche restano di competenza del medico.
+prompt: Indicami i ruoli coinvolti e il momento in cui nascono più domande, dall’accoglienza al ritorno in studio.
+```
+
+## Società di formazione · training.yml
+
+```yaml
+label: Società di formazione
+seo:
+  title: Corsi per professionisti del settore beauty | Alice Menta
+  description: Collaboro con le società di formazione alla progettazione di corsi per estetiste, receptionist e responsabili. Dalla scelta del tema alla pratica in aula.
+hero:
+  title: Un corso per chi lavora nell’estetica
+  intro: Se organizzi un corso sulla vendita, la prima cosa che ti chiedo è chi avrò davanti. Un’estetista e una receptionist incontrano la stessa cliente in momenti diversi.
+  aim: Progettiamo la lezione a partire da quello che vorresti veder fare ai partecipanti al rientro al lavoro.
+  image:
+    src: /media/lecture.jpg
+    alt: Alice in giacca arancione indica una diapositiva sulle competenze nel settore estetico.
+example:
+  title: Dall’aula al primo colloquio con una cliente
+  intro: Prendiamo un tema ampio come la gestione delle obiezioni. Per fare pratica possiamo partire da una cliente che trova la proposta troppo costosa.
+  first:
+    title: In aula
+    text: Chiedo alle partecipanti come risponderebbero. Confrontiamo le domande che aiutano a capire il dubbio e le risposte che anticipano troppo la decisione.
+  next:
+    title: Al rientro al lavoro
+    text: Una domanda da provare potrebbe essere «Quale parte della proposta vorresti capire meglio?». Poi, anche se abbiamo molto da spiegare, lasciamo alla cliente il tempo di rispondere.
+  check: Alla fine dell’esercizio, ogni partecipante sa formulare una domanda adatta al proprio ruolo e spiegare che cosa vuole capire?
+  image:
+    src: /media/workshop.jpg
+    alt: Alice parla alle partecipanti sedute in prima fila durante un corso.
+work:
+  title: Come costruiamo il programma
+  items:
+    - title: I destinatari e il tema
+      text: Partiamo dai ruoli e dall’esperienza dei partecipanti. Possiamo lavorare sulla vendita etica, sulla comunicazione con la clientela, sulla leadership o sull’organizzazione del tempo.
+    - title: La scelta dell’aula
+      text: Se lavoriamo all’interno di un centro, prendiamo in esame le esigenze del suo team. In un’aula condivisa possiamo mettere a confronto abitudini di strutture diverse.
+    - title: La pratica
+      text: Scelgo con te una situazione da portare in aula. Dalle risposte dei partecipanti ricaviamo modi diversi di affrontarla e discutiamo quando usarli.
+trust: Ho conseguito il Master in Formazione Formatori presso l’Università Mercatorum. In aula porto anche la mia esperienza di Clinic Manager.
+prompt: Scrivimi a chi è rivolto il corso, quale tema hai in mente e quanto tempo avete a disposizione.
+```
+
+## Recapiti e informativa · contact.yml
+
+```yaml
+title: Come contattarmi
+caution: Per tutelare la riservatezza di tutti, lascia fuori nomi, dati sanitari e dettagli che possano identificare clienti o pazienti.
+channels:
+  email: alicementa81@gmail.com
+  phone: "+39 347 30 96 150"
+  emailLabel: Scrivimi via email
+  phoneLabel: Chiamami
+  chatLabel: Scrivimi su WhatsApp
+  reply: Per consulenze, formazione e collaborazioni ti rispondo via email entro 24 ore.
+copy:
+  email: Copia email
+  phone: Copia numero
+  emailSuccess: Email copiata.
+  phoneSuccess: Numero copiato.
+  failure: Non ho potuto copiare il recapito. Selezionalo e copialo manualmente.
+fallback: Per vedere i miei recapiti, attiva JavaScript per questo sito e ricarica la pagina.
+error: Non riesco a mostrare i recapiti. Ricarica la pagina con JavaScript attivo o prova con un altro browser.
 privacy:
   title: Privacy e contatti
   items:
     - title: Quando visiti il sito
-      text: Questo sito non usa cookie né strumenti di tracciamento. GitHub Pages, che ospita le pagine, registra l’indirizzo IP dei visitatori per ragioni di sicurezza.
-    - title: Quando mi contatti
-      text: Uso i recapiti e le informazioni che scegli di condividere per rispondere alla tua richiesta. Per farlo ho bisogno di un modo per ricontattarti. Evita di inviare dati sanitari o informazioni che identifichino clienti o pazienti.
-    - title: I servizi che scegli
-      text: I collegamenti aprono la tua applicazione di posta, il telefono o WhatsApp. A questi servizi si applicano le rispettive informative sulla privacy.
-    - title: I tuoi dati
-      text: Puoi scrivermi per chiedere accesso, rettifica o cancellazione dei tuoi dati, per limitarne il trattamento, opporti o richiederne la portabilità nei casi previsti. Puoi presentare reclamo al Garante per la protezione dei dati personali.
+      text: Questo sito non usa strumenti di tracciamento. GitHub Pages ospita il sito e registra l’indirizzo IP di chi lo visita per motivi di sicurezza.
+    - title: Quando mi scrivi o mi chiami
+      text: Uso le informazioni che mi comunichi per rispondere alla tua richiesta. Per ricontattarti mi serve un tuo recapito.
+    - title: Le applicazioni che usi
+      text: Quando scegli un recapito, si apre l’applicazione che usi per scrivere o chiamare. A questi servizi si applicano le rispettive informative sulla privacy.
+    - title: Le richieste sui tuoi dati
+      text: Per informazioni sull’uso dei tuoi dati o per chiederne la rettifica o la cancellazione puoi scrivermi ai recapiti indicati in questa pagina.
   providerLabel: Leggi l’informativa di GitHub
   providerUrl: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  contactLink: Vai ai recapiti di Alice
 ```
 
-Per i tre collegamenti e il riferimento a fine nota usare `site.channels`. La promessa delle 24 ore è presente nella fonte e riguarda le email. La nota descrive il sito previsto e il contatto diretto. Prima della pubblicazione va verificata con Alice rispetto alla gestione effettiva dei dati, come indicato nel piano.
+I valori di `channels` restano in chiaro nella sorgente editoriale. Solo il componente descritto nella [specifica](design-spec.md) può trasformarli in recapiti visibili. Il messaggio di risposta riguarda esclusivamente la posta. Svuotare `reply` per togliere la promessa e `chatLabel` per disattivare il canale se Alice non lo conferma. La nota privacy è una bozza tecnica da completare con la titolare prima del lancio. Nessuna delle note redazionali va pubblicata.
