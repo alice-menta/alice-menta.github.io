@@ -46,7 +46,8 @@ const {
     row-gap: var(--space-3);
     column-gap: var(--gutter);
     align-items: baseline;
-    padding-block: var(--space-6);
+    margin-block: var(--space-1);
+    padding-block: var(--space-5);
     text-decoration: none;
     color: var(--color-ink);
     min-block-size: 3.5rem;
@@ -133,7 +134,7 @@ const {
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    :global(html[data-motion='enhanced']) .index-row__link {
+    :global(html[data-motion='enhanced']) .index-row__link :is(.index-row__question, .index-row__answer) {
       transition: transform var(--duration-interaction) var(--ease-interaction);
     }
 
@@ -146,7 +147,7 @@ const {
     }
 
     @media (hover: hover) and (pointer: fine) {
-      :global(html[data-motion='enhanced']) .index-row__link:hover {
+      :global(html[data-motion='enhanced']) .index-row__link:hover :is(.index-row__question, .index-row__answer) {
         transform: translateY(-2px);
       }
 

@@ -38,8 +38,10 @@ describe('Contact page', () => {
     expect(main).toContain(escapeHtml(hero.intro));
     expect(rows).toHaveLength(3);
     expect(rows[0]).toContain(`href="${escapeHtml(emailHref)}"`);
-    expect(rows[0]).toContain(escapeHtml(channels.email));
-    expect(rows[0]).toContain('break-anywhere');
+    const [emailLocal, emailDomain] = channels.email.split('@');
+    expect(rows[0].replace(/<wbr\b[^>]*>/, '<wbr>')).toContain(
+      `${escapeHtml(emailLocal)}@<wbr>${escapeHtml(emailDomain)}`,
+    );
     expect(rows[0]).toContain(escapeHtml(hero.reply));
     expect(rows[1]).toContain(`href="tel:${phone}"`);
     expect(rows[1]).toContain(escapeHtml(channels.phone));

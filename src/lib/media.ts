@@ -194,7 +194,7 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
     position: {
       desktop: '60% 100%',
       tablet: '60% 100%',
-      mobile: '60% 100%',
+      mobile: '60% 70%',
     },
   },
   lecture: {

@@ -62,10 +62,6 @@ main {
   flex: 1 0 auto;
 }
 
-main:focus {
-  outline: none;
-}
-
 /* Fragment target scroll offset */
 [id] {
   scroll-margin-block-start: var(--space-6); /* 24px */
@@ -216,6 +212,11 @@ address {
   border-radius: var(--radius-control);
 }
 
+/* Keep the outline inside full-width destinations. */
+:is(body, main, section[tabindex='-1']):focus-visible {
+  outline-offset: calc(-1 * (var(--focus-width) + var(--focus-offset)));
+}
+
 /* Visually hidden utility */
 
 .sr-only {
@@ -348,7 +349,8 @@ address {
   justify-content: space-between;
   gap: var(--space-4);
   min-block-size: 3.5rem; /* 56px */
-  padding-block: var(--space-4);
+  margin-block: var(--space-1);
+  padding-block: var(--space-3);
   font-family: var(--font-sans);
   font-size: var(--text-body);
   font-weight: 400;

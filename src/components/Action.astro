@@ -73,8 +73,14 @@ const classes = ['action', `action--${variant}`, className];
   .action--primary,
   .action--inverse {
     min-block-size: 3.25rem; /* 52px */
-    padding: var(--space-4) var(--space-6); /* 16px 24px */
+    padding: var(--space-4) var(--action-padding-inline, var(--space-6));
     inline-size: 100%;
+  }
+
+  :is(.action--primary, .action--inverse) .action__label {
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   @media (min-width: 48rem) {

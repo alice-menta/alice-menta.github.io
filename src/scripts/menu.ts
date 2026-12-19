@@ -10,14 +10,17 @@ export function initMobileMenu(): void {
   const dialog = document.querySelector<HTMLDialogElement>('[data-menu-dialog]');
   const closeBtn = dialog?.querySelector<HTMLButtonElement>('[data-menu-close]') ?? null;
 
-  if (!header || !openBtn || !dialog || typeof dialog.showModal !== 'function') {
+  if (
+    !header || !openBtn || !dialog || !closeBtn ||
+    typeof dialog.showModal !== 'function' || typeof dialog.close !== 'function' ||
+    typeof window.matchMedia !== 'function'
+  ) {
     return;
   }
 
-  header.dataset.menuEnhanced = 'true';
-  openBtn.hidden = false;
-
   const desktopMq = window.matchMedia('(min-width: 48rem)');
+  if (typeof desktopMq?.addEventListener !== 'function') return;
+
   let navigatingAway = false;
   let previousOverflow = '';
 
@@ -40,7 +43,7 @@ export function initMobileMenu(): void {
     dialog.showModal();
     setExpanded(true);
     lockScroll();
-    closeBtn?.focus();
+    closeBtn.focus();
   };
 
   const closeMenu = (restoreFocus = true) => {
@@ -53,7 +56,7 @@ export function initMobileMenu(): void {
 
   openBtn.addEventListener('click', openMenu);
 
-  closeBtn?.addEventListener('click', () => closeMenu(true));
+  closeBtn.addEventListener('click', () => closeMenu(true));
 
   // Sync state for all close paths (Esc key, close button, link click, desktop resize)
   dialog.addEventListener('close', () => {
@@ -78,15 +81,14 @@ export function initMobileMenu(): void {
   }
 
   // Close dialog and release scroll lock when viewport crosses into tablet/desktop
-  const handleBreakpointChange = (event: MediaQueryListEvent | MediaQueryList) => {
+  desktopMq.addEventListener('change', (event) => {
     if (event.matches && dialog.open) {
       closeMenu(false);
     }
-  };
+  });
 
-  if (typeof desktopMq.addEventListener === 'function') {
-    desktopMq.addEventListener('change', handleBreakpointChange);
-  }
+  openBtn.hidden = false;
+  header.dataset.menuEnhanced = 'true';
 }
 
 initMobileMenu();

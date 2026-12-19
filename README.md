@@ -20,6 +20,7 @@ npm ci
 | `npm run dev` | Start the local Astro dev server |
 | `npm run check` | Run `astro check` (TypeScript + Astro diagnostics) |
 | `npm test` | Run Vitest suites (`tests/*.test.ts`) |
+| `npm run test:e2e` | Build and test the site in headless Chrome via Astro preview. Set `CHROME_BIN` for a custom Chromium path. |
 | `npm run build` | Build static site into `dist/` (HTML, sitemap, `robots.txt`, `favicon.png`, optimized images) |
 | `npm run preview` | Preview the built `dist/` site locally |
 

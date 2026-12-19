@@ -91,7 +91,7 @@
 ### 3.2 Revisione Astra dopo Home
 
 - File in lettura quelli di 3.1. Input build della Home e specifica. Procede appena pronta 3.1, anche durante lo sviluppo delle altre pagine.
-- [ ] Esaminare a 375px / 768px / 1440px la piega, i ricci nel ritratto, la leggibilità delle domande, le righe dell’indice e lo spazio della sezione assente.
+- [x] Esaminare a 375px / 768px / 1440px la piega, i ricci nel ritratto, la leggibilità delle domande, le righe dell’indice e lo spazio della sezione assente.
 - [ ] Controllare con tastiera, JS spento e movimento ridotto la testata, l’ingresso e gli href delle quattro risposte.
 - Accettazione con riscontro visivo di Astra dopo ogni correzione e nuove catture a tutte le larghezze interessate.
 
@@ -106,7 +106,7 @@
 ### 3.4 Revisione Astra dopo Chi sono
 
 - File in lettura quelli di 3.3. Input build del profilo e `_source/content.md`. Subito dopo 3.3, indipendente dalle altre revisioni.
-- [ ] Confrontare a 375px / 768px / 1440px l’inquadratura della lezione, il ritmo dei principi, i limiti della foto verticale e la leggibilità del curriculum.
+- [x] Confrontare a 375px / 768px / 1440px l’inquadratura della lezione, il ritmo dei principi, i limiti della foto verticale e la leggibilità del curriculum.
 - [ ] Verificare titoli di studio e certificazioni contro la fonte, navigazione alla formazione, focus e modalità senza movimento.
 - Accettazione con immagine mai ingrandita oltre il limite, curriculum fedele e correzioni ricontrollate da Astra.
 
@@ -122,7 +122,7 @@
 ### 3.6 Revisione Astra dopo Servizi
 
 - File in lettura quelli di 3.5. Input build dei servizi e indice previsto in Home. Subito dopo 3.5, indipendente dalle altre revisioni.
-- [ ] Esaminare a 375px / 768px / 1440px apertura, varietà dei capitoli, barre eliminate, penna visibile, ritagli e leggibilità delle liste.
+- [x] Esaminare a 375px / 768px / 1440px apertura, varietà dei capitoli, barre eliminate, penna visibile, ritagli e leggibilità delle liste.
 - [ ] Verificare i quattro ingressi con hash, il focus, gli stati aperti e chiusi delle FAQ e l’assenza di suggerimenti di prestazioni mediche offerte da Alice.
 - Accettazione con contenuto e ordine identici all’indice CMS e correzioni ricontrollate da Astra.
 
@@ -138,7 +138,7 @@
 ### 3.8 Revisione Astra dopo Contatti
 
 - File in lettura quelli di 3.7. Input build dei contatti e dati pubblicati nella fonte. Subito dopo 3.7, indipendente dalle altre revisioni.
-- [ ] Esaminare a 375px / 768px / 1440px le due interlocutrici, l’assenza di bande e barra, il ritorno a capo dell’email e l’ordine dei recapiti.
+- [x] Esaminare a 375px / 768px / 1440px le due interlocutrici, l’assenza di bande e barra, il ritorno a capo dell’email e l’ordine dei recapiti.
 - [ ] Verificare da tastiera e su telefono le destinazioni senza completare chiamate o inviare messaggi e raggiungere la privacy dal footer.
 - Accettazione con recapiti selezionabili, focus evidente, nessuna scadenza attribuita a WhatsApp e correzioni ricontrollate da Astra.
 

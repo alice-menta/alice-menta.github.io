@@ -34,6 +34,16 @@
   text-decoration-thickness: 2px;
 }
 
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html[data-motion='enhanced'] .services-index__link .icon {
+    transition: transform var(--duration-interaction) var(--ease-interaction);
+  }
+
+  html[data-motion='enhanced'] .services-index__link:hover .icon {
+    transform: translateY(3px);
+  }
+}
+
 .service-chapter__grid {
   row-gap: var(--rhythm-heading);
   align-items: start;
@@ -131,8 +141,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .service-chapter {
-    min-block-size: 100svh;
+  .service-chapter:not(.service-chapter--classroom) {
+    min-block-size: min(100svh, 56.25rem);
     display: grid;
     align-items: center;
   }

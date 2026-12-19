@@ -22,7 +22,7 @@ const site = getSiteContent();
 <!doctype html>
 <html lang="it">
   <Head page={page} />
-  <body id={FRAGMENTS.top}>
+  <body id={FRAGMENTS.top} tabindex="-1">
     <a class="skip-link" href={`#${FRAGMENTS.main}`}>{site.ui.skip}</a>
     <Header currentPage={page} />
     <main id={FRAGMENTS.main} tabindex="-1" class={mainClass}>

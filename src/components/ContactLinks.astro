@@ -14,6 +14,7 @@ export interface Props {
 const { variant, reply, class: className = '' } = Astro.props;
 const { channels } = getSiteContent();
 const hrefs = getContactHrefs(channels);
+const [emailLocal, emailDomain] = channels.email.split('@');
 ---
 
 <address class:list={['contact-links', `contact-links--${variant}`, className]}>
@@ -38,8 +39,8 @@ const hrefs = getContactHrefs(channels);
         <div class="split-rule" aria-hidden="true"></div>
         <div class="contact-links__row">
           <span class="contact-links__label t-note">{channels.emailLabel}</span>
-          <a href={hrefs.emailHref} class="contact-links__value break-anywhere">
-            <span class="contact-links__value-text">{channels.email}</span>
+          <a href={hrefs.emailHref} class="contact-links__value">
+            <span class="contact-links__value-text">{emailLocal}@<wbr />{emailDomain}</span>
             <Icon name="arrow-right" class="contact-links__arrow" />
           </a>
           {reply && <p class="contact-links__reply t-note">{reply}</p>}
@@ -125,7 +126,7 @@ const hrefs = getContactHrefs(channels);
     text-decoration-color: var(--color-rust);
   }
 
-  /* Contact page variant ("Momento Contatti") */
+  /* Contact page variant */
 
   .contact-links--contact .contact-links__list {
     gap: 0;
@@ -174,7 +175,13 @@ const hrefs = getContactHrefs(channels);
     background-color: transparent;
   }
 
+  .contact-links__value-text {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
   .contact-links__value :global(.contact-links__arrow) {
+    flex: none;
     color: var(--color-rust);
     align-self: center;
   }

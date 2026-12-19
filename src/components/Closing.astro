@@ -62,4 +62,10 @@ const actionVariant = tone === 'rust' ? 'inverse' : 'primary';
       justify-content: flex-end;
     }
   }
+
+  @media (48rem <= width < 64rem) {
+    .closing__action {
+      --action-padding-inline: var(--space-4);
+    }
+  }
 </style>
