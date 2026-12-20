@@ -2,9 +2,6 @@
   display: grid;
   gap: var(--space-8);
 }
-:is(.guide-hero-copy, .guide-method, .guide-profile, .guide-education) .target-heading {
-  margin-inline-start: calc(-1 * var(--space-4));
-}
 .guide-question, .guide-contexts .text-link {
   font: 600 var(--text-h3)/1.28 var(--font-sans);
   letter-spacing: -.015em;
@@ -45,9 +42,6 @@
 .guide-education {
   padding-block-start: var(--space-12);
 }
-.guide-education h2, .guide-format h3 {
-  align-self: start;
-}
 
 @media (48rem <= width < 64rem) {
   .guide-contexts {
@@ -73,6 +67,18 @@
 }
 
 @media (min-width: 64rem) {
+  .guide-method {
+    grid-template-rows: max-content 1fr;
+  }
+  .guide-method-intro {
+    gap: var(--space-4);
+  }
+  .guide-method-details .guide-pairs {
+    gap: var(--space-6);
+  }
+  .guide-format {
+    --rhythm-heading: var(--space-4);
+  }
   .guide-method-intro, .guide-profile-intro {
     grid-row: 1;
   }
@@ -82,7 +88,10 @@
   .guide-method-details, .guide-portrait {
     grid-row: 1 / span 2;
   }
-  .guide-method-action, .guide-profile-intro {
+  .guide-method-action {
+    align-self: start;
+  }
+  .guide-profile-intro {
     align-self: end;
   }
   .guide-profile-copy {

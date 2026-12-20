@@ -68,6 +68,10 @@
     grid-column: 1 / span 7;
   }
 
+  .clinic-hero [data-photo-slot="office"] {
+    grid-column: 8 / span 4;
+  }
+
   .clinic-timing {
     grid-row: 1 / span 2;
   }

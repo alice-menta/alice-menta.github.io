@@ -31,7 +31,7 @@ const { work, trust, site } = Astro.props;
     <div class="stack clinic-closing">
       <div class="prose">
         <p>{trust}</p>
-        <p>{site.name}<br /><span class="t-note">{site.role}</span></p>
+        <p><strong>{site.name}</strong><br /><span class="t-note">{site.role}</span></p>
       </div>
       <TextLink href={guideFragment(FRAGMENTS.profile)} label={site.ui.profileLink} />
       <Action class="clinic-action" />

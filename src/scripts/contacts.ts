@@ -44,8 +44,17 @@ function addLink(row: HTMLElement, href: string, value?: string) {
 
   if (value !== undefined) {
     const at = value.indexOf('@');
-    if (at < 0) text.textContent = value;
-    else text.replaceChildren(value.slice(0, at + 1), document.createElement('wbr'), value.slice(at + 1));
+    if (at < 0) {
+      text.textContent = value;
+    } else {
+      const arrow = placeholder.querySelector('svg');
+      if (!arrow) throw new Error('Incomplete contact template');
+      // Keep the arrow with the final character even when the domain needs to wrap.
+      const end = document.createElement('span');
+      end.className = 'contact-value__end';
+      end.append(value.slice(-1), arrow);
+      text.replaceChildren(value.slice(0, at + 1), document.createElement('wbr'), value.slice(at + 1, -1), end);
+    }
   }
   link.append(...placeholder.childNodes);
   placeholder.replaceWith(link);

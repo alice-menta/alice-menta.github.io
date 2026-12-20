@@ -41,14 +41,14 @@ const document = contentFile('training');
     </ol>
     <div class="stack col-t-1-4 col-d-1-5">
       <Timing page="training" />
-      <TextLink href={guideFragment(FRAGMENTS.method)} label={ui.methodLink} icon="arrow-down" />
+      <TextLink href={guideFragment(FRAGMENTS.method)} label={ui.methodLink} />
     </div>
     <div class="training-qualification col-t-5-8 col-d-7-12">
       <div class="prose">
         <p>{trust}</p>
-        <p class="t-note"><strong>{name}</strong><br />{role}</p>
+        <p><strong>{name}</strong><br /><span class="t-note">{role}</span></p>
       </div>
-      <TextLink href={guideFragment(FRAGMENTS.profile)} label={ui.profileLink} icon="arrow-down" />
+      <TextLink href={guideFragment(FRAGMENTS.profile)} label={ui.profileLink} />
       <Action class="training-action" />
     </div>
   </div>

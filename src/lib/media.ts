@@ -78,7 +78,7 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
     sizes: {
       mobile: { span: 4, aspect: 3 / 2, position: '60% 70%' },
       tablet: { span: 3, aspect: 4 / 5, position: '60% 100%' },
-      desktop: { span: 5, aspect: 4 / 5, position: '60% 100%' },
+      desktop: { span: 5, cap: 420, aspect: 4 / 5, position: '60% 100%' },
     },
   },
   office: {

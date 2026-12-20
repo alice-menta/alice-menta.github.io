@@ -4,9 +4,12 @@ import Icon from './Icon.astro';
 import Photo from './Photo.astro';
 import TextLink from './TextLink.astro';
 import { contentFile, getSiteContent } from '../lib/content';
-import { getPagePath, PRIMARY_LINKS } from '../lib/routes';
+import { getPagePath, PRIMARY_LINKS, type PageKey } from '../lib/routes';
 
+interface Props { page: PageKey }
+const { page } = Astro.props;
 const site = getSiteContent();
+const navIcon = page === 'guide' ? 'arrow-down' : 'arrow-right';
 ---
 <header class="surface-brand site-header" data-site-header>
   <div class="container header-content">
@@ -16,7 +19,7 @@ const site = getSiteContent();
     </a>
     <nav class="header-nav" aria-label={site.ui.primary}>
       <ul class="plain-list header-links">
-        {PRIMARY_LINKS.map(({ key, href }) => <li><TextLink {href} label={site.nav[key]} icon="arrow-down" /></li>)}
+        {PRIMARY_LINKS.map(({ key, href }) => <li><TextLink {href} label={site.nav[key]} icon={navIcon} /></li>)}
       </ul>
     </nav>
     <Action compact class="header-action" />
@@ -31,7 +34,7 @@ const site = getSiteContent();
       </button>
       <nav aria-label={site.ui.primary}>
         <ul class="plain-list">
-          {PRIMARY_LINKS.map(({ key, href }) => <li><TextLink {href} label={site.nav[key]} icon="arrow-down" /></li>)}
+          {PRIMARY_LINKS.map(({ key, href }) => <li><TextLink {href} label={site.nav[key]} icon={navIcon} /></li>)}
         </ul>
       </nav>
       <Action />
@@ -48,9 +51,10 @@ const site = getSiteContent();
     gap: var(--space-2);
   }
   .brand-link { display: block; flex: 0 0 auto; margin-inline-end: auto; }
-  .header-nav { order: 2; flex: 1 0 100%; }
+  .header-nav { flex: 1 0 100%; }
   .header-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
   .site-header:not([data-menu-enhanced]) .menu-toggle { display: none; }
+  .site-menu:not([open]) { display: none; }
   .site-menu {
     margin: 0;
     inset: 0;
@@ -66,9 +70,10 @@ const site = getSiteContent();
   @media (width < 48rem) {
     .site-header[data-menu-enhanced] .header-nav { display: none; }
   }
-  .menu-toggle { flex: 0 0 auto; white-space: nowrap; }
-  /* On the narrowest phones keep the toggle on one line: the label stays for assistive tech, the icon stays visible. */
-  @media (width < 24rem) {
+  .menu-toggle { padding-inline: .625rem; }
+  .menu-toggle__label { min-inline-size: 0; }
+  /* Keep the toggle label accessible on narrow phones. */
+  @media (width < 27rem) {
     .menu-toggle__label {
       position: absolute;
       inline-size: 1px;
@@ -78,9 +83,12 @@ const site = getSiteContent();
       white-space: nowrap;
     }
   }
+  @media (width < 22.5rem) {
+    .brand-link { inline-size: 3rem; min-block-size: 2.75rem; align-content: center; }
+  }
   @media (min-width: 48rem) {
     .header-content { gap: var(--space-3); }
-    .header-nav { order: 0; flex: 0 1 auto; }
+    .header-nav { flex: 0 1 auto; }
     .menu-toggle { display: none; }
   }
   @media (min-width: 64rem) {

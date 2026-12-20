@@ -6,6 +6,7 @@ import { FRAGMENTS, guideFragment, localFragment, type PageKey } from '../lib/ro
 interface Props { page: PageKey }
 const { page } = Astro.props;
 const site = getSiteContent();
+const privacyHref = page === 'guide' ? localFragment(FRAGMENTS.privacy) : guideFragment(FRAGMENTS.privacy);
 ---
 <footer class="surface-paper">
   <div class="container grid footer-grid">
@@ -20,7 +21,7 @@ const site = getSiteContent();
       </ul>
     </nav>
     <ul class="plain-list footer-links col-d-9-12">
-      <li><TextLink href={guideFragment(FRAGMENTS.privacy)} label={site.nav.privacy} icon="arrow-down" /></li>
+      <li><TextLink href={privacyHref} label={site.nav.privacy} icon={page === 'guide' ? 'arrow-up' : 'arrow-right'} /></li>
       <li><TextLink href={localFragment(FRAGMENTS.top)} label={site.ui.back} icon="arrow-up" /></li>
     </ul>
   </div>

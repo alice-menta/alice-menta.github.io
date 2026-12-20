@@ -6,7 +6,7 @@ import PrivacyNote from '../src/components/PrivacyNote.astro';
 import Header from '../src/components/Header.astro';
 import Footer from '../src/components/Footer.astro';
 import LegacyAliasPage from '../src/components/LegacyAlias.astro';
-import { getContactContent, getGuideContent, getSiteContent } from '../src/lib/content';
+import * as content from '../src/lib/content';
 import { FRAGMENTS, LEGACY_ALIASES, PRIMARY_LINKS, getCanonicalUrl, localFragment } from '../src/lib/routes';
 import { decodeContactPayload } from '../src/scripts/contacts';
 import { initMoments, MOMENT_VISIBILITY_THRESHOLD } from '../src/scripts/moments';
@@ -25,19 +25,22 @@ test('keeps link text, decoration and current state separate', async () => {
 
 test('renders one contact payload and an inert contact template with readable fallback', async () => {
   const container = await create();
-  const contact = getContactContent();
-  const html = await container.renderToString(ContactSection, { props: { prompt: getGuideContent().prompt } });
+  const contact = content.getContactContent();
+  const channels = { ...contact.channels, email: 'sample@example.test', phone: '+39 021 234 5678' };
+  const getContact = vi.spyOn(content, 'getContactContent').mockReturnValue({ ...contact, channels });
+  const html = await container.renderToString(ContactSection, { props: { prompt: content.getGuideContent().prompt } })
+    .finally(() => getContact.mockRestore());
   const payloads = [...html.matchAll(/data-contact="([^"]+)"/g)];
   expect(payloads).toHaveLength(1);
-  const values = decodeContactPayload(payloads[0][1], !!contact.channels.chatLabel);
-  expect(values.email).toBe(contact.channels.email);
-  expect(values.phone).toBe(contact.channels.phone);
+  const values = decodeContactPayload(payloads[0][1], !!channels.chatLabel);
+  expect(values.email).toBe(channels.email);
+  expect(values.phone).toBe(channels.phone);
   expect(html).toContain(contact.fallback);
   expect(html).toContain(contact.caution);
   expect(html).toMatch(/<template[^>]*>[\s\S]*data-channel="email"[\s\S]*<\/template>/);
   expect(html.match(/<template[^>]*>([\s\S]*?)<\/template>/)?.[1]).not.toMatch(/<a\b/);
-  expect(html).not.toContain(contact.channels.email);
-  expect(html).not.toContain(contact.channels.phone);
+  expect(html).not.toContain(channels.email);
+  expect(html).not.toContain(channels.phone);
   expect(html).not.toMatch(/mailto:|tel:|wa\.me/i);
   const privacy = await container.renderToString(PrivacyNote);
   expect(privacy).toContain(`href="${localFragment(FRAGMENTS.contact)}"`);
@@ -46,11 +49,14 @@ test('renders one contact payload and an inert contact template with readable fa
 
 test('shares the local action, navigation targets and footer semantics', async () => {
   const container = await create();
-  const header = await container.renderToString(Header);
-  expect(header).toContain(getSiteContent().action);
+  const header = await container.renderToString(Header, { props: { page: 'guide' } });
+  expect(header).toContain(content.getSiteContent().action);
   expect(header).toMatch(/<button[^>]*data-menu-open[^>]*hidden/);
   expect(header).not.toContain('aria-current');
   for (const { href } of PRIMARY_LINKS) expect(header).toContain(`href="${href}"`);
+  expect(header.match(/icon--arrow-down/g)).toHaveLength(8);
+  const audienceHeader = await container.renderToString(Header, { props: { page: 'center' } });
+  expect(audienceHeader.match(/icon--arrow-right/g)).toHaveLength(6);
   const footer = await container.renderToString(Footer, { props: { page: 'center' } });
   expect(footer.match(/aria-current="page"/g)).toHaveLength(1);
   expect(footer).not.toContain('data-contact');
@@ -60,6 +66,7 @@ test.each(LEGACY_ALIASES)('keeps a minimal noindex fallback for $slug', async (e
   const container = await create();
   const html = await container.renderToString(LegacyAliasPage, { props: { alias: entry } });
   expect(html).toContain(`href="${entry.target}"`);
+  expect(html).toContain('icon--arrow-right');
   expect(html).toContain(`content="0;url=${entry.target}"`);
   expect(html).toContain('noindex,follow');
   expect(html).toContain(getCanonicalUrl('guide'));

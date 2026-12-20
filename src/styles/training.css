@@ -67,8 +67,8 @@
 }
 
 @media (48rem <= width < 64rem) {
-  /* Narrow three-column heading: balancing strands "con" on its own line. */
   .training-example__heading .target-heading {
+    font-size: 2.25rem;
     text-wrap: pretty;
   }
 }

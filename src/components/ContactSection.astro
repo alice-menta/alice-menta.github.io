@@ -42,6 +42,11 @@ const { emailLabel, phoneLabel, chatLabel, reply } = channels;
     font: 450 var(--text-contact)/1.2 var(--font-serif);
     user-select: text;
   }
+  .contact-mount :global([data-channel="email"] .contact-value) {
+    display: inline-block;
+  }
+  .contact-mount :global(.contact-value__end) { white-space: nowrap; }
+  .contact-mount :global(.contact-value__end .icon) { margin-inline-start: var(--space-2); }
   [data-contact-status]:not(:empty) { margin-block-start: var(--space-4); }
   @media (scripting: enabled) {
     .contact-mount[data-contact], .contact-mount:has(:global(address)) { min-block-size: 16rem; }

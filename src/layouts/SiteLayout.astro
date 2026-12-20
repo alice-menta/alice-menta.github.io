@@ -20,7 +20,7 @@ const { page } = Astro.props;
   <Head {page} />
   <body id={FRAGMENTS.top} tabindex="-1" data-type="service">
     <TextLink class="skip-link" href={localFragment(FRAGMENTS.main)} label={getSiteContent().ui.skip} icon="arrow-down" />
-    <Header />
+    <Header {page} />
     <main id={FRAGMENTS.main} tabindex="-1">
       <slot />
       <ContactSection prompt={getPagePrompt(page)} />

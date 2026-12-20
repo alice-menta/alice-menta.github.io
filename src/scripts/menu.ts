@@ -38,8 +38,14 @@ export function initMobileMenu(): void {
   });
   desktop.addEventListener('change', () => {
     if (desktop.matches && dialog.open) {
+      const active = document.activeElement;
+      const links = Array.from(header.querySelectorAll<HTMLAnchorElement>('.header-content a[href]'));
+      const activeHref = active instanceof HTMLAnchorElement ? active.href : undefined;
+      const destination = links.find((link) => link.href === activeHref)
+        ?? header.querySelector<HTMLAnchorElement>('.header-nav a[href]');
       dialog.close();
       releaseScroll();
+      destination?.focus({ preventScroll: true });
     }
   });
 
@@ -51,15 +57,13 @@ export function initMobileMenu(): void {
       releaseScroll();
       if (destination.origin !== location.origin ||
           destination.pathname !== location.pathname || destination.search !== location.search) return;
+      // New fragments use native navigation. Reusing the fragment needs no new history entry.
+      if (location.hash !== destination.hash) return;
       const target = document.getElementById(destination.hash.slice(1));
       if (!target) return;
-      // Reusing the current fragment should scroll without adding a history entry.
-      if (location.hash === destination.hash) {
-        event.preventDefault();
-        target.scrollIntoView();
-      }
-      // Wait until native dialog focus restoration and fragment navigation finish.
-      requestAnimationFrame(() => target.focus({ preventScroll: true }));
+      event.preventDefault();
+      target.scrollIntoView();
+      target.focus({ preventScroll: true });
     });
   }
 

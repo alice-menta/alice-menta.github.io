@@ -5,18 +5,32 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { preview } from 'astro';
 import { parse } from 'yaml';
-import { FRAGMENTS, LEGACY_ALIASES, PAGE_KEYS, getCanonicalUrl, getPagePath } from '../../src/lib/routes.ts';
+import { encodeContactPayload } from '../../src/lib/contact-payload.ts';
+import { AUDIENCE_KEYS, FRAGMENTS, LEGACY_ALIASES, PAGE_KEYS, getCanonicalUrl, getPagePath } from '../../src/lib/routes.ts';
 import { launchChrome, until } from './chrome.mjs';
 
 let server;
 let pages;
 let page;
 let origin;
-const { channels, copy, fallback, error } = parse(await readFile('src/content/contact.yml', 'utf8'));
+const { channels: { chatLabel, reply }, copy, fallback, error } = parse(await readFile('src/content/contact.yml', 'utf8'));
+const channels = { email: 'sample.contact.fixture@example.test', phone: '+39 021 234 5678', chatLabel, reply };
+const longEmail = `${'long'.repeat(14)}@${'example'.repeat(8)}.test`;
 const contactHash = '#' + FRAGMENTS.contact;
+const privacyHash = '#' + FRAGMENTS.privacy;
+const emailLink = '[data-channel=email] a';
+const privacyLink = `footer a[href$="${privacyHash}"]`;
+const privacyProvider = '#privacy a[href^="https:"]';
+const educationLink = `#alice a[href="#${FRAGMENTS.education}"]`;
+const headerToggle = '[data-menu-open]';
+const menuClose = '[data-menu-close]';
+const menuAction = '.site-menu .action';
+const headerLink = (fragment, menu = false) => `${menu ? '.site-menu' : '.header-nav'} a[href="/#${fragment}"]`;
+const entrance = (key) => `.guide-contexts a[href="${getPagePath(key)}"]`;
 
 before(async () => {
   server = await preview({ logLevel: 'error', server: { host: '127.0.0.1', port: 0 } });
+  assert.notEqual(server.port, 4321);
   // `astro preview` answers 404 to slashless paths under trailingSlash "always"; GitHub Pages
   // redirects them to the slash form, so put the same normalization in front of the preview.
   const upstream = `http://127.0.0.1:${server.port}`;
@@ -29,10 +43,19 @@ before(async () => {
     const proxied = await fetch(upstream + request.url, { redirect: 'manual' });
     const headers = Object.fromEntries(proxied.headers);
     for (const name of ['content-encoding', 'content-length', 'transfer-encoding']) delete headers[name];
-    response.writeHead(proxied.status, headers).end(Buffer.from(await proxied.arrayBuffer()));
+    let body;
+    if (headers['content-type']?.startsWith('text/html')) {
+      const email = url.searchParams.has('long-contact') ? longEmail : channels.email;
+      const payload = encodeContactPayload({ ...channels, email, chatLabel: chatLabel?.trim() });
+      body = (await proxied.text()).replace(/\bdata-contact="[^"]+"/, `data-contact="${payload}"`);
+    } else {
+      body = Buffer.from(await proxied.arrayBuffer());
+    }
+    response.writeHead(proxied.status, headers).end(body);
   }).listen(0, '127.0.0.1');
   await once(pages, 'listening');
   origin = `http://127.0.0.1:${pages.address().port}`;
+  assert.notEqual(pages.address().port, 4321);
   page = await launchChrome();
   await page.send('Page.enable');
   await viewport(1440, 900);
@@ -65,9 +88,31 @@ async function navigate(path, destination = path) {
   await expectLocation(destination);
 }
 
-async function key(key, windowsVirtualKeyCode) {
-  await page.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key, windowsVirtualKeyCode });
-  await page.send('Input.dispatchKeyEvent', { type: 'keyUp', key, windowsVirtualKeyCode });
+async function key(key, windowsVirtualKeyCode, modifiers = 0) {
+  const params = { key, code: key, windowsVirtualKeyCode, modifiers };
+  await page.send('Input.dispatchKeyEvent', key === 'Enter'
+    ? { type: 'keyDown', text: '\r', ...params }
+    : { type: 'rawKeyDown', ...params });
+  await page.send('Input.dispatchKeyEvent', { type: 'keyUp', ...params });
+}
+
+function isFocused(selector) {
+  return page.evaluate(`document.activeElement?.matches(${JSON.stringify(selector)})`);
+}
+
+async function tabTo(selector, backwards = false) {
+  await key('Tab', 9, backwards ? 8 : 0);
+  const unexpected = await page.evaluate(`(() => {
+    const active = document.activeElement;
+    return active.matches(${JSON.stringify(selector)}) ? null : [active.tagName, active.id, active.className];
+  })()`);
+  assert.equal(unexpected, null, `Expected ${backwards ? 'Shift+Tab' : 'Tab'} to reach ${selector}`);
+}
+
+async function follow(path, target) {
+  await key('Enter', 13);
+  await expectLocation(path);
+  if (target) await until(() => isFocused(target), `focus on ${target}`);
 }
 
 async function withPreload(source, run) {
@@ -83,9 +128,8 @@ test('serves exactly the canonical documents with working contacts and separate 
 
   for (const key of PAGE_KEYS) {
     const path = getPagePath(key);
-    const raw = await fetch(origin + path).then((response) => response.text());
+    const raw = await fetch(`http://127.0.0.1:${server.port}` + path).then((response) => response.text());
     assert.match(raw, /data-contact="/);
-    assert.ok(!raw.includes(channels.email) && !raw.includes(channels.phone));
     assert.doesNotMatch(raw, /mailto:|tel:|wa\.me/i);
     await navigate(path + contactHash);
     await until(() => page.evaluate("!!document.querySelector('[data-channel=email] a[href]')"), 'assembled links');
@@ -121,21 +165,152 @@ test('serves exactly the canonical documents with working contacts and separate 
   }
 });
 
-test('keeps canonical content and contact fallback usable without JavaScript', async () => {
+const workLink = (fragment) => `#lavoro a[href="/#${fragment}"]`;
+const footerEntrance = (key) => `footer nav a[href="${getPagePath(key)}"]`;
+
+async function tabPastContacts(scripting, next) {
+  if (scripting) {
+    const phone = '[data-channel=phone] a';
+    await tabTo(emailLink);
+    await tabTo(phone);
+    await tabTo(emailLink, true);
+    await tabTo(phone);
+    if (chatLabel?.trim()) await tabTo('[data-channel=chat] a');
+  }
+  await tabTo(next);
+}
+
+for (const scripting of [false, true]) {
+  test(`traverses the canonical journeys by keyboard ${scripting ? 'with reduced motion' : 'without JavaScript'}`, async () => {
+    await viewport(375, 812);
+    await page.send('Emulation.setScriptExecutionDisabled', { value: !scripting });
+    try {
+      await withPreload("Object.defineProperty(navigator, 'clipboard', { value: undefined })", async () => {
+        await navigate(getPagePath('center'));
+        await navigate('/');
+        await tabTo('.skip-link');
+        await tabTo('.brand-link');
+        if (scripting) {
+          await tabTo('.header-action');
+          await tabTo(headerToggle);
+          await key('Enter', 13);
+          assert.equal(await isFocused(menuClose), true);
+          await tabTo(headerLink(FRAGMENTS.contexts, true));
+        } else {
+          const contexts = headerLink(FRAGMENTS.contexts);
+          const method = headerLink(FRAGMENTS.method);
+          const profile = headerLink(FRAGMENTS.profile);
+          await tabTo(contexts);
+          await tabTo(method);
+          await tabTo(profile);
+          await tabTo('.header-action');
+          await tabTo(profile, true);
+          await tabTo(method, true);
+          await tabTo(contexts, true);
+          assert.equal(await page.evaluate(`(() => {
+            const nav = document.querySelector('.header-nav');
+            const action = document.querySelector('.header-action');
+            const dialog = document.querySelector('.site-menu');
+            return nav.getBoundingClientRect().bottom <= action.getBoundingClientRect().top &&
+              getComputedStyle(dialog).display === 'none';
+          })()`), true);
+        }
+        const contextsHash = '#' + FRAGMENTS.contexts;
+        await follow('/' + contextsHash, contextsHash);
+        for (const audience of AUDIENCE_KEYS) await tabTo(entrance(audience));
+        for (const audience of AUDIENCE_KEYS.slice(0, -1).reverse()) await tabTo(entrance(audience), true);
+
+        for (const [index, audience] of AUDIENCE_KEYS.entries()) {
+          if (index > 0) {
+            await navigate('/' + contextsHash);
+            for (const choice of AUDIENCE_KEYS.slice(0, index + 1)) await tabTo(entrance(choice));
+          }
+          const path = getPagePath(audience);
+          await follow(path);
+          await tabTo('.skip-link');
+          await follow(path + '#main', '#main');
+          await tabTo(workLink(FRAGMENTS.method));
+          await tabTo(workLink(FRAGMENTS.profile));
+          await tabTo(workLink(FRAGMENTS.method), true);
+
+          if (audience === 'center') {
+            const method = '#' + FRAGMENTS.method;
+            await follow('/' + method, method);
+            await tabTo('.guide-method-action');
+            await tabTo(educationLink);
+            await tabTo('.guide-method-action', true);
+          } else if (audience === 'clinic') {
+            await tabTo(workLink(FRAGMENTS.profile));
+            const profile = '#' + FRAGMENTS.profile;
+            await follow('/' + profile, profile);
+            await tabTo(educationLink);
+            const education = '#' + FRAGMENTS.education;
+            await follow('/' + education, education);
+            await tabTo(scripting ? emailLink : privacyProvider);
+            await tabTo(educationLink, true);
+          }
+          if (audience !== 'training') {
+            await navigate(path + '#lavoro');
+            await tabTo(workLink(FRAGMENTS.method));
+          }
+          await tabTo(workLink(FRAGMENTS.profile));
+          await tabTo('#lavoro .action');
+          await follow(path + contactHash, contactHash);
+          if (!scripting) {
+            assert.equal(await page.evaluate(`document.querySelector('[data-contact-fallback]').textContent ===
+              ${JSON.stringify(fallback)} && !document.querySelector('address a')`), true);
+          }
+          await tabPastContacts(scripting, footerEntrance('center'));
+          for (const destination of AUDIENCE_KEYS.slice(1)) await tabTo(footerEntrance(destination));
+          await tabTo(privacyLink);
+          await tabTo(footerEntrance('training'), true);
+          await tabTo(privacyLink);
+          await follow('/' + privacyHash, privacyHash);
+          await tabTo(privacyProvider);
+          const privacyContact = `#privacy a[href="${contactHash}"]`;
+          await tabTo(privacyContact);
+          await tabTo(privacyProvider, true);
+          await tabTo(privacyContact);
+          await follow('/' + contactHash, contactHash);
+          await tabPastContacts(scripting, privacyProvider);
+        }
+        if (!scripting) {
+          for (const alias of LEGACY_ALIASES) await navigate('/' + alias.slug + '/', alias.target);
+        } else {
+          assert.equal(await page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.hasAttribute('data-motion')"), true);
+        }
+      });
+    } finally { await page.send('Emulation.setScriptExecutionDisabled', { value: false }); }
+  });
+}
+
+test('keeps the enhanced header on one row at all reviewed mobile widths', async () => {
   await viewport(375, 812);
-  await page.send('Emulation.setScriptExecutionDisabled', { value: true });
-  try {
-    await navigate('/' + contactHash);
-    const state = await page.evaluate(`({
-      fallback: document.querySelector('[data-contact-fallback]').textContent,
-      channels: document.querySelectorAll('address a').length,
-      nav: getComputedStyle(document.querySelector('.header-nav')).display,
-      menu: document.querySelector('[data-menu-open]').hidden,
-      focusable: document.querySelector('#main').tabIndex,
-    })`);
-    assert.deepEqual(state, { fallback, channels: 0, nav: 'block', menu: true, focusable: -1 });
-    for (const alias of LEGACY_ALIASES) await navigate('/' + alias.slug + '/', alias.target);
-  } finally { await page.send('Emulation.setScriptExecutionDisabled', { value: false }); }
+  await navigate('/');
+  await page.evaluate('document.fonts.ready.then(() => true)');
+  for (const width of [320, 375, 384, 390, 414, 432]) {
+    await viewport(width, 812);
+    const layout = await page.evaluate(`(() => {
+      const row = document.querySelector('.header-content').getBoundingClientRect();
+      const controls = [...document.querySelectorAll('.brand-link, .header-action, .menu-toggle')]
+        .map((control) => control.getBoundingClientRect());
+      const label = document.querySelector('.menu-toggle__label').getBoundingClientRect();
+      return {
+        oneRow: controls.every(({ top, bottom }) => Math.abs((top + bottom) / 2 - (row.top + row.bottom) / 2) < 1),
+        fits: controls.every(({ left, right }) => left >= row.left && right <= row.right + 1) &&
+          document.documentElement.scrollWidth <= innerWidth,
+        iconOnly: label.width === 1,
+      };
+    })()`);
+    assert.deepEqual(layout, { oneRow: true, fits: true, iconOnly: width < 432 }, `Header at ${width}px`);
+  }
+  const canWrap = await page.evaluate(`(() => {
+    const label = document.querySelector('.menu-toggle__label');
+    const height = label.getBoundingClientRect().height;
+    label.textContent = 'Apri il menu di navigazione per scegliere un percorso '.repeat(3);
+    return label.getBoundingClientRect().height > height && document.documentElement.scrollWidth <= innerWidth;
+  })()`);
+  assert.equal(canWrap, true);
 });
 
 test('rewrites only the closed list of legacy bookmarks and keeps Back out of the aliases', async () => {
@@ -162,36 +337,91 @@ test('mobile menu contains focus, closes across breakpoints and keeps repeat has
   const open = "document.querySelector('[data-menu-open]')";
   const dialog = "document.querySelector('[data-menu-dialog]')";
   await viewport(375, 812);
+  await navigate(getPagePath('center'));
   await navigate('/');
-  await until(() => page.evaluate(`!${open}.hidden`), 'enhanced menu toggle');
-
-  await page.evaluate(`${open}.click()`);
-  assert.equal(await page.evaluate("document.activeElement.hasAttribute('data-menu-close')"), true);
-  await key('Tab', 9);
-  assert.equal(await page.evaluate(`${dialog}.contains(document.activeElement)`), true);
+  await tabTo('.skip-link');
+  await tabTo('.brand-link');
+  await tabTo('.header-action');
+  await tabTo(headerToggle);
+  await key('Enter', 13);
+  assert.equal(await isFocused(menuClose), true);
+  await tabTo(headerLink(FRAGMENTS.contexts, true));
+  await tabTo(menuClose, true);
   await key('Escape', 27);
-  assert.equal(await page.evaluate(`!${dialog}.open && document.activeElement === ${open}`), true);
+  assert.equal(await isFocused(headerToggle), true);
+  assert.equal(await page.evaluate(`!${dialog}.open`), true);
 
   const before = await page.send('Page.getNavigationHistory');
   for (let attempt = 0; attempt < 2; attempt++) {
-    await page.evaluate(`${open}.click(); ${dialog}.querySelector('.action').click()`);
-    await expectLocation('/' + contactHash);
-    await until(() => page.evaluate(`document.activeElement.id === ${JSON.stringify(FRAGMENTS.contact)}`), 'contact fragment focus');
+    await key('Enter', 13);
+    for (const fragment of [FRAGMENTS.contexts, FRAGMENTS.method, FRAGMENTS.profile]) {
+      await tabTo(headerLink(fragment, true));
+    }
+    await tabTo(menuAction);
+    await follow('/' + contactHash, contactHash);
+    await tabTo(emailLink);
+    await tabTo(educationLink, true);
+    await tabTo('.guide-method-action', true);
+    for (const audience of [...AUDIENCE_KEYS].reverse()) await tabTo(entrance(audience), true);
+    await tabTo(headerToggle, true);
   }
 
-  const after = await page.send('Page.getNavigationHistory');
-  assert.equal(after.currentIndex, before.currentIndex + 1);
-  await page.send('Page.navigateToHistoryEntry', { entryId: before.entries[before.currentIndex].id });
-  await expectLocation('/');
-  await page.evaluate(`${open}.click()`);
+  const history = await page.send('Page.getNavigationHistory');
+  const previous = before.entries[before.currentIndex];
+  assert.equal(history.entries[history.currentIndex - 1]?.id, previous.id);
+  await key('Enter', 13);
+  await tabTo(headerLink(FRAGMENTS.contexts, true));
+  await tabTo(headerLink(FRAGMENTS.method, true));
   await viewport(768, 1024);
   await until(() => page.evaluate(`!${dialog}.open && document.documentElement.style.overflow !== 'hidden'`), 'desktop menu close');
+  assert.equal(await isFocused(headerLink(FRAGMENTS.method)), true);
+  await tabTo(headerLink(FRAGMENTS.profile));
+  await tabTo(headerLink(FRAGMENTS.method), true);
+  await page.send('Page.navigateToHistoryEntry', { entryId: previous.id });
+  await expectLocation('/');
   await viewport(375, 812);
   await withPreload('window.matchMedia = undefined', async () => {
     await navigate(getPagePath('clinic'));
     assert.equal(await page.evaluate(`${open}.hidden && document.querySelector('.header-nav').getClientRects().length > 0`), true);
     assert.equal(await page.evaluate("!!document.querySelector('address a[href]')"), true);
   });
+});
+
+test('keeps the contact arrow with the final line and preserves selection through emergency wraps', async () => {
+  for (const [width, query, email] of [[375, '', channels.email], [320, '?long-contact', longEmail]]) {
+    await viewport(width, 812);
+    const path = '/' + query + contactHash;
+    await navigate(path);
+    await until(() => page.evaluate(`!!document.querySelector(${JSON.stringify(emailLink)})`), 'assembled email link');
+    await page.evaluate('document.fonts.ready.then(() => true)');
+    const layout = await page.evaluate(`(() => {
+      const label = document.querySelector('[data-channel=email] .text-link__label');
+      const end = label.querySelector('.contact-value__end');
+      const range = document.createRange();
+      const textRect = (node) => {
+        range.selectNodeContents(node);
+        return range.getBoundingClientRect();
+      };
+      const first = textRect(label.firstChild);
+      const last = textRect(end.firstChild);
+      const arrow = end.querySelector('svg').getBoundingClientRect();
+      range.selectNodeContents(label);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      return {
+        wrapped: last.top > first.top,
+        attached: arrow.top < last.bottom && arrow.bottom > last.top && Math.abs(arrow.left - last.right - 8) < 1,
+        overflow: document.documentElement.scrollWidth > innerWidth,
+        breakAfter: label.querySelector('wbr').previousSibling.textContent,
+        selection: getSelection().toString(),
+      };
+    })()`);
+    assert.deepEqual(layout, {
+      wrapped: true, attached: true, overflow: false, breakAfter: email.split('@')[0] + '@', selection: email,
+    }, `Email at ${width}px`);
+    await tabTo(emailLink);
+    await tabTo(educationLink, true);
+  }
 });
 
 test('copies exact values on success, announces repeat and rejection, and preserves focus and manual selection', async () => {

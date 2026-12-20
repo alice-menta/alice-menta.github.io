@@ -35,8 +35,8 @@
 - File di competenza `src/lib/contact-payload.ts`, `src/components/{ContactSection,ContactLinks,PrivacyNote}.astro`, `src/scripts/contacts.ts`, `tests/{contacts,dist-contacts}.test.ts`, `scripts/check-dist-contacts.mjs` e `package.json`. Input 1.2–1.3.
 - [x] Ritirare la produzione diretta di href in `routes.ts`, footer, contatti e privacy e generare solo lato build la tupla versionata con valori, prefissi e chat opzionale codificata integralmente in Base64 UTF-8.
 - [x] Realizzare l’unica sezione locale `#parliamone` con invito contestuale, cautela, fallback visibile, template inerte, area di stato e attributo codificato, senza duplicati in fondo alla pagina.
-- [ ] Ricostruire lato client link nativi validati e testo selezionabile con `wbr` dopo la chiocciola, freccia non comprimibile, istruzioni ed errori da CMS e promessa di risposta limitata all’email.
-- [ ] Attivare i comandi di copia solo con API disponibile, verificare dato esatto, risposta positiva, rifiuto, ripetizione, conservazione del focus e selezione manuale.
+- [x] Ricostruire lato client link nativi validati e testo selezionabile con `wbr` dopo la chiocciola, freccia non comprimibile, istruzioni ed errori da CMS e promessa di risposta limitata all’email.
+- [x] Attivare i comandi di copia solo con API disponibile, verificare dato esatto, risposta positiva, rifiuto, ripetizione, conservazione del focus e selezione manuale.
 - [x] Testare codifica e decodifica, tupla corrotta, prefisso difforme, API mancanti e assenza dei prefissi nel JS compilato, senza dipendenze da menu e movimento.
 - [x] Aggiungere il controllo ricorsivo della specifica in coda a `npm run build` dopo Astro, con errore bloccante per output assente, incompleto o contaminato e senza modificare il workflow Actions.
 - [x] Dimostrare che il controllo fallisce su fixture isolate con email, numeri in più grafie, schemi e dominio vietati anche in bundle minificati, mappe, XML, file annidati senza estensione e binari.
@@ -48,9 +48,9 @@
 - [x] Far comporre da `src/pages/index.astro` la vista Guide e da `src/pages/[slug].astro` con `getStaticPaths` le altre tre viste e i quattro alias, ritirando le vecchie route concorrenti.
 - [x] Predisporre i quattro moduli vista della matrice con aperture e destinazioni CMS reali, CSS locali e composizione minima compilabile per verificare la struttura condivisa prima del passaggio di proprietà.
 - [x] Montare nel layout azione locale anche su telefono, skip link, menu, slot di pagina, recapiti con `prompt` della pagina, nota privacy solo nella guida e footer comune.
-- [ ] Correggere ripristino del focus sugli hash locali nel dialogo e provare apertura, Esc, ridimensionamento, navigazione indietro e fallback senza `matchMedia`.
+- [x] Correggere ripristino del focus sugli hash locali nel dialogo e provare apertura, Esc, ridimensionamento, navigazione indietro e fallback senza `matchMedia`.
 - [x] Conservare ingresso progressivo e soglia reale 0,25 per il singolo osservatore, sostituire i tratti con accenti tipografici e mantenere ogni contenuto leggibile a movimento ridotto.
-- [ ] Implementare alias statici con refresh, destinazioni corrette anche senza JS, link CMS, noindex, canonical, inoltro selettivo dei vecchi frammenti e filtro positivo della sitemap.
+- [x] Implementare alias statici con refresh, destinazioni corrette anche senza JS, link CMS, noindex, canonical, inoltro selettivo dei vecchi frammenti e filtro positivo della sitemap.
 - [x] Aggiornare Head, robots, anteprime e grafo con Person su ogni pagina canonica e quattro Service solo nella guida, eliminando email, telefono e riferimenti di contatto anche dai tipi e dalle asserzioni precedenti.
 - [x] Rimuovere componenti, stili e test obsoleti delle quattro pagine v1, trasferendo le verifiche pertinenti nei contratti condivisi e nel nuovo harness basato su `tests/e2e/chrome.mjs`.
 - Accettazione con otto documenti HTML distinti, quattro soli canonical indicizzabili, comandi verdi e nessuna dipendenza residua dalle route v1 salvo la compatibilità.
@@ -61,8 +61,8 @@
 - File in lettura quelli di fase 1. Il responsabile unico aggiorna `docs/dev-notes.md` e `README.md` per la futura implementazione. Input build completa della struttura comune e rapporti di test.
 - [x] Documentare proprietà, import, contratti di viste e componenti, slot e priorità, ID riservati, hook di movimento, registro degli alias e sequenza dei test.
 - [ ] Consegnare ad Astra schermate a 375×812, 768×1024 e 1440×900 di testata, menu applicabile, testo e link multilinea, recapiti con e senza JS, privacy, footer e link di riserva.
-- [ ] Verificare con Astra focus e Tab successivo, leggibilità dei canali, differenza tra link e separazioni, soglia del movimento, output della scansione e assenza di dati esposti negli artefatti.
-- [ ] Correggere i difetti condivisi, ripetere verifiche e schermate interessate e congelare i contratti prima di consegnare le viste.
+- [x] Verificare con Astra focus e Tab successivo, leggibilità dei canali, differenza tra link e separazioni, soglia del movimento, output della scansione e assenza di dati esposti negli artefatti.
+- [x] Correggere i difetti condivisi, ripetere verifiche e schermate interessate e congelare i contratti prima di consegnare le viste.
 - Accettazione con esito positivo di Astra sulla base comune. Nessuna approvazione implicita delle composizioni ancora da completare.
 
 ## 2. Pagine e sezioni in parallelo
@@ -76,7 +76,7 @@
 - D · Formazione · `src/views/Training.astro`, `src/components/training/**`, `src/styles/training.css`, `tests/training.test.ts`.
 - Con due persone assegnare A+D e B+C, con tre A, B e C+D, con quattro una riga ciascuno. Nessuna doppia assegnazione. Le viste importano solo CSS locale e moduli condivisi, mai componenti o fogli di un’altra riga.
 - Congelati configurazione, dipendenze, workflow, CMS, dati, foto, font, `src/pages/**`, layout, librerie, script, componenti comuni, CSS globali, test comuni ed e2e, documenti e ogni percorso fuori matrice. Solo il responsabile di fase 1 gestisce correzioni comuni in una finestra separata, poi ricontrolla tutte le viste coinvolte.
-- [ ] Registrare un solo proprietario per riga, confermare i confini e avviare 2.2, 2.4, 2.6 e 2.8 indipendentemente, con revisione immediata di ogni consegna.
+- [x] Registrare un solo proprietario per riga, confermare i confini e avviare 2.2, 2.4, 2.6 e 2.8 indipendentemente, con revisione immediata di ogni consegna.
 - Accettazione per ogni riga con test Astro Container derivati dai dati, fixture isolate, nessun vincolo su lunghezze o titoli iniziali e nessuna modifica condivisa.
 
 ### 2.2 Guida e profilo · A
@@ -90,8 +90,8 @@
 ### 2.3 Revisione Astra · Guida
 
 - Input 2.2 e schermate complete a 375×812, 768×1024 e 1440×900. File A in lettura.
-- [ ] Verificare prima piega, interlocutrici senza bande, ritmo del confronto, ricci del ritratto, leggibilità delle qualifiche e accesso diretto ad Alice.
-- [ ] Provare navigazione e focus dai tre ingressi, confronto, formazione, recapiti e privacy anche senza JS e con movimento ridotto.
+- [x] Verificare prima piega, interlocutrici senza bande, ritmo del confronto, ricci del ritratto, leggibilità delle qualifiche e accesso diretto ad Alice.
+- [x] Provare navigazione e focus dai tre ingressi, confronto, formazione, recapiti e privacy anche senza JS e con movimento ridotto.
 - Accettazione dopo riesame delle correzioni di A con nuove schermate alle tre larghezze.
 
 ### 2.4 Dalla cabina alla reception · B
@@ -105,8 +105,8 @@
 ### 2.5 Revisione Astra · Centri
 
 - Input 2.4 e schermate complete a 375×812, 768×1024 e 1440×900. File B in lettura.
-- [ ] Verificare sommità dell’arco, nicchie e fuoco mobile al 70%, due momenti della vendita, separazioni e leggibilità della verifica.
-- [ ] Provare tastiera, ritorno dal confronto, azione locale e invito coerente con il centro anche senza JS e con movimento ridotto.
+- [x] Verificare sommità dell’arco, nicchie e fuoco mobile al 70%, due momenti della vendita, separazioni e leggibilità della verifica.
+- [x] Provare tastiera, ritorno dal confronto, azione locale e invito coerente con il centro anche senza JS e con movimento ridotto.
 - Accettazione dopo riesame delle correzioni di B con nuove schermate alle tre larghezze.
 
 ### 2.6 Dal medico alla reception · C
@@ -120,8 +120,8 @@
 ### 2.7 Revisione Astra · Studi
 
 - Input 2.6 e schermate complete a 375×812, 768×1024 e 1440×900. File C in lettura.
-- [ ] Verificare scrivania e lettino, penna e volto senza barra, confronto dei ruoli e lettura della cautela prima dei canali.
-- [ ] Controllare copy medico, focus, ordine di Tab, percorso alla formazione di Alice e fallback con JS spento e movimento ridotto.
+- [x] Verificare scrivania e lettino, penna e volto senza barra, confronto dei ruoli e lettura della cautela prima dei canali.
+- [x] Controllare copy medico, focus, ordine di Tab, percorso alla formazione di Alice e fallback con JS spento e movimento ridotto.
 - Accettazione dopo riesame delle correzioni di C con nuove schermate alle tre larghezze.
 
 ### 2.8 Dall’aula al lavoro · D
@@ -135,8 +135,8 @@
 ### 2.9 Revisione Astra · Formazione
 
 - Input 2.8 e schermate complete a 375×812, 768×1024 e 1440×900. File D in lettura.
-- [ ] Verificare proiezione e gesto, inserto entro 168 / 180 / 224 px, ritmo senza vuoti forzati e gerarchia tra esercizio e programma.
-- [ ] Provare profilo, azione e navigazione da tastiera anche senza JS e con movimento ridotto, verificando denominazione del master e invito per l’organizzatore.
+- [x] Verificare proiezione e gesto, inserto entro 168 / 180 / 224 px, ritmo senza vuoti forzati e gerarchia tra esercizio e programma.
+- [x] Provare profilo, azione e navigazione da tastiera anche senza JS e con movimento ridotto, verificando denominazione del master e invito per l’organizzatore.
 - Accettazione dopo riesame delle correzioni di D con nuove schermate alle tre larghezze.
 
 ## 3. Collaudo dell’intero sito
@@ -144,9 +144,9 @@
 ### 3.1 Artefatto e navigazione · Responsabile qualità
 
 - Input quattro revisioni positive e installazione pulita. File di competenza `tests/integration/**`, `tests/accessibility/**` e `tests/e2e/**`. Correzioni dei moduli ai rispettivi proprietari.
-- [ ] Eseguire `npm run check`, `npm test`, `npm run build` e `npm run test:e2e` e verificare che la scansione post-build si esegua anche partendo senza `dist/`.
-- [ ] Eseguire il test bloccante su ogni file e percorso di `dist/`, inclusi HTML, JSON-LD, meta, XML, sitemap, robots, JS minificato, CSS, alias e binari, richiedendo zero email o telefoni in chiaro e zero occorrenze di `mailto:`, `tel:` e `wa.me`.
-- [ ] Provare con contaminazioni isolate che il controllo intercetti anche numero nazionale, con prefisso, senza più, formattato e compatto, indirizzo modificato dal CMS e schemi scritti con maiuscole diverse.
+- [x] Eseguire `npm run check`, `npm test`, `npm run build` e `npm run test:e2e` e verificare che la scansione post-build si esegua anche partendo senza `dist/`.
+- [x] Eseguire il test bloccante su ogni file e percorso di `dist/`, inclusi HTML, JSON-LD, meta, XML, sitemap, robots, JS minificato, CSS, alias e binari, richiedendo zero email o telefoni in chiaro e zero occorrenze di `mailto:`, `tel:` e `wa.me`.
+- [x] Provare con contaminazioni isolate che il controllo intercetti anche numero nazionale, con prefisso, senza più, formattato e compatto, indirizzo modificato dal CMS e schemi scritti con maiuscole diverse.
 - [ ] Confrontare in ogni documento il sorgente statico e il DOM dopo lo script, verificando link effettivi, copia, annunci di esito, fallback, chat facoltativa, rottura dopo la chiocciola e assenza di recapiti nei dati strutturati.
 - [ ] Percorrere tutte le destinazioni, i quattro vecchi percorsi con e senza slash, i segnalibri v1, la cronologia avanti e indietro, i frammenti locali anche dal menu mobile e i collegamenti di riserva senza JS.
 - [ ] Controllare sitemap, robots, canonical, immagini social, favicon, grafo, larghezze reali di ogni candidato, upload esclusi e assenza di richieste esterne o URL di lavoro.

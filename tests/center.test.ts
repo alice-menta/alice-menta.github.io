@@ -76,7 +76,8 @@ test('uses one hero priority and bounds both responsive crops by the source', as
       expect(frame).toContain(`--photo-ratio-${breakpoint}:${ratios[i]};`);
       expect(frame).toContain(`--photo-position-${breakpoint}:${positions[i]}`);
       const width = Number(frame.match(new RegExp(`--photo-width-${breakpoint}:([\\d.]+)px`))?.[1]);
-      expect(width).toBeCloseTo(Math.min(source.width, source.height * ratios[i]));
+      const cap = slot === 'reception' && breakpoint === 'desktop' ? 420 : Infinity;
+      expect(width).toBeCloseTo(Math.min(source.width, source.height * ratios[i], cap));
     }
     const width = Number(images[index].match(/\bwidth="(\d+)"/)?.[1]);
     expect(width).toBeGreaterThan(0);
