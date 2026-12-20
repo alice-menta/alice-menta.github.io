@@ -1,12 +1,9 @@
 ---
-import { getGuideContent } from '../lib/content';
-import {
-  generateOptimizedPortrait,
-  generateSocialCover,
-  getFaviconHref,
-} from '../lib/media';
+import SiteIcons from './SiteIcons.astro';
+import { getGuideContent, getSiteContent } from '../lib/content';
+import { generateOptimizedPortrait, getSocialCover } from '../lib/media';
 import { buildPageMetadata } from '../lib/metadata';
-import { SITE_ORIGIN, type PageKey } from '../lib/routes';
+import type { PageKey } from '../lib/routes';
 
 export interface Props {
   page: PageKey;
@@ -14,18 +11,12 @@ export interface Props {
 
 const { page } = Astro.props;
 const guide = getGuideContent();
-const origin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : SITE_ORIGIN;
 
-const [socialCover, portrait] = await Promise.all([
-  generateSocialCover(guide.profile.image, {
-    document: 'src/content/guide.yml',
-    field: 'profile.image',
-  }),
-  generateOptimizedPortrait(guide.profile.image, {
-    document: 'src/content/guide.yml',
-    field: 'profile.image',
-  }),
-]);
+const socialCover = getSocialCover(getSiteContent().logo);
+const portrait = await generateOptimizedPortrait(guide.profile.image, {
+  document: 'src/content/guide.yml',
+  field: 'profile.image',
+});
 
 const meta = buildPageMetadata(
   page,
@@ -35,9 +26,8 @@ const meta = buildPageMetadata(
     ogImageHeight: socialCover.height,
     ogImageAlt: socialCover.alt,
     portraitPath: portrait.src,
-    faviconPath: getFaviconHref(),
   },
-  { origin }
+  { origin: import.meta.env.SITE }
 );
 ---
 
@@ -50,7 +40,7 @@ const meta = buildPageMetadata(
   <meta name="site-kind" content="other" />
   <meta name="theme-color" content={meta.themeColor} />
   <link rel="canonical" href={meta.canonical} />
-  <link rel="icon" type="image/png" sizes="64x64" href={meta.faviconHref} />
+  <SiteIcons />
 
   <meta property="og:type" content={meta.openGraph.type} />
   <meta property="og:locale" content={meta.openGraph.locale} />

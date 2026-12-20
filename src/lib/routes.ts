@@ -1,4 +1,3 @@
-export const SITE_ORIGIN = 'https://www.alicementabeautyconsultant.com';
 export const AUDIENCE_KEYS = ['center', 'clinic', 'training'] as const;
 export const PAGE_KEYS = ['guide', ...AUDIENCE_KEYS] as const;
 export const FORMAT_KEYS = ['consulting', 'classroom', 'onsite', 'medical'] as const;
@@ -48,10 +47,10 @@ export function getPagePath(page: PageKey) {
   return page === 'guide' ? '/' : `/${AUDIENCE_SLUGS[page]}/`;
 }
 
-export function getAbsoluteUrl(path: string, origin = SITE_ORIGIN) {
+export function getAbsoluteUrl(path: string, origin: string) {
   return new URL(path, origin).href;
 }
 
-export function getCanonicalUrl(page: PageKey, origin = SITE_ORIGIN) {
+export function getCanonicalUrl(page: PageKey, origin: string) {
   return getAbsoluteUrl(getPagePath(page), origin);
 }

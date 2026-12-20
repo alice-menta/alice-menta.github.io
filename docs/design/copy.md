@@ -90,7 +90,7 @@ education:
 prompt: Raccontami cosa succede durante una giornata di lavoro e quale passaggio vorresti rendere più semplice.
 ```
 
-`guide.timing` è la risposta comune alle quattro pagine. La fonte non dà durate standard. Se Alice conferma tempi diversi per attività, usare il campo facoltativo `duration` del relativo percorso. Il ritratto di `profile` alimenta anche l’anteprima social.
+`guide.timing` è la risposta comune alle quattro pagine. La fonte non dà durate standard. Se Alice conferma tempi diversi per attività, usare il campo facoltativo `duration` del relativo percorso. Il logo alimenta l’anteprima social.
 
 ## Centri estetici · center.yml
 

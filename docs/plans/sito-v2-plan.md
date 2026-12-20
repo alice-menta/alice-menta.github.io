@@ -212,6 +212,7 @@
 - [ ] Verificare i valori DNS sulla [documentazione ufficiale](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) al momento dell’intervento.
 - [ ] Impostare e salvare `www.alicementabeautyconsultant.com` in Settings → Pages → Custom domain immediatamente prima del cambio DNS.
 - [ ] Adeguare il test pre-lancio di `tests/contracts.test.ts` insieme all’aggiunta del file, verificando l’unico contenuto consentito di `public/CNAME` al posto della sua assenza.
+- [ ] Rimuovere `SITE_URL` da `.github/workflows/deploy.yml` nello stesso cambio, così canonical, anteprime e sitemap tornano sul dominio definitivo.
 - [ ] Aggiungere su `main` il file `public/CNAME` con l’unica riga `www.alicementabeautyconsultant.com` senza protocollo o percorso e controllare che la nuova build lo copi in `dist/CNAME`.
 - [ ] Sostituire nel pannello DNS della titolare il CNAME `www` diretto a `ghs.googlehosted.com` con un unico CNAME `www` diretto a `alice-menta.github.io.` senza percorso o protocollo.
 - [ ] Controllare che sullo stesso nome `www` non restino destinazioni concorrenti, record A o AAAA incompatibili.

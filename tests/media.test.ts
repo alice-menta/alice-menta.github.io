@@ -5,7 +5,7 @@ import { pruneUnusedDistMedia } from '../src/lib/dist-media';
 import { expect, test } from 'vitest';
 import { contentFile, getAudienceContent, getGuideContent, getSiteContent } from '../src/lib/content';
 import {
-  assertSocialCoverDimensions, computeCandidateWidths, computeSlotSizes, resolveMediaAsset,
+  computeCandidateWidths, generateSocialCoverBuffer, getSocialCover, SOCIAL_COVER_PATH, computeSlotSizes, resolveMediaAsset,
   SLOT_CONFIGS, type MediaModuleMap, type PhotoSlot,
 } from '../src/lib/media';
 
@@ -28,7 +28,6 @@ test('resolves every current CMS image without assuming the upload inventory', a
     const meta = await resolveMediaAsset(photo.src, context);
     const widths = computeCandidateWidths(meta, slot);
     expect(widths[widths.length - 1]).toBeLessThanOrEqual(Math.min(meta.width, 1440));
-    if (slot === 'portrait') assertSocialCoverDimensions(meta, photo.src, context);
   }
 });
 
@@ -46,7 +45,6 @@ test('accepts nested mixed-case uploads without touching the tracked source gett
   await expect(resolveMediaAsset(photo.toLowerCase(), context, modules)).rejects.toThrow('exact case-sensitive match');
   await expect(resolveMediaAsset('/media/missing.jpg', context, modules)).rejects.toThrow('hero.image');
   await expect(resolveMediaAsset('/media/team/../Session.WebP', context, modules)).rejects.toThrow('relative path');
-  expect(() => assertSocialCoverDimensions(meta, photo)).toThrow('profile.image');
 });
 
 test('uses fluid mid-breakpoint spans, narrow phone margins and crop-corrected caps', () => {
@@ -79,4 +77,18 @@ test('keeps referenced conversions and removes unreferenced originals and upload
       removed: ['image.original.jpg', 'unused-upload.jpeg'], kept: ['image.optimized.webp'],
     });
   } finally { await rm(dist, { recursive: true, force: true }); }
+});
+
+test('builds the social cover from the logo, centred and uncropped on the logo background', async () => {
+  const { default: sharp } = await import('sharp');
+  const logo = getSiteContent().logo;
+  expect(getSocialCover(logo)).toEqual({ src: SOCIAL_COVER_PATH, width: 1200, height: 630, alt: logo.alt });
+  const { data, info } = await sharp(await generateSocialCoverBuffer(logo))
+    .raw().toBuffer({ resolveWithObject: true });
+  expect(info).toMatchObject({ width: 1200, height: 630, channels: 3 });
+  const pixel = (x: number, y: number) => [...data.subarray((y * 1200 + x) * 3, (y * 1200 + x) * 3 + 3)];
+  for (const [x, y] of [[0, 0], [1199, 0], [0, 629], [1199, 629], [20, 315], [1180, 315]]) {
+    pixel(x, y).forEach((value) => expect(Math.abs(value - 0xf4)).toBeLessThanOrEqual(2));
+  }
+  expect((await sharp(await generateSocialCoverBuffer(logo)).metadata()).format).toBe('jpeg');
 });

@@ -1,5 +1,5 @@
 import { getFormats, getPageSeo, getSiteContent, type GuideContent, type SiteContent } from './content';
-import { FRAGMENTS, SITE_ORIGIN, getAbsoluteUrl, getCanonicalUrl, guideFragment, type PageKey } from './routes';
+import { FRAGMENTS, getAbsoluteUrl, getCanonicalUrl, guideFragment, type PageKey } from './routes';
 
 export const THEME_COLOR = '#F5FBF9' as const;
 const PERSON_FRAGMENT = guideFragment(FRAGMENTS.profile);
@@ -10,7 +10,6 @@ export interface ResolvedMetadataAssets {
   ogImageHeight: number;
   ogImageAlt: string;
   portraitPath: string;
-  faviconPath: string;
 }
 
 export interface JsonLdPerson {
@@ -44,7 +43,6 @@ export interface PageMetadataModel {
   description: string;
   canonical: string;
   themeColor: string;
-  faviconHref: string;
   openGraph: {
     type: 'website';
     locale: 'it_IT';
@@ -71,7 +69,7 @@ export interface PageMetadataModel {
 export interface MetadataBuildDeps {
   site?: SiteContent;
   guide?: GuideContent;
-  origin?: string;
+  origin: string;
 }
 
 function toAbsoluteAssetUrl(assetPath: string, origin: string): string {
@@ -94,13 +92,9 @@ export function serializeJsonLd(data: unknown): string {
 export function buildJsonLdGraph(
   page: PageKey,
   portraitUrl: string,
-  deps: {
-    site?: SiteContent;
-    guide?: GuideContent;
-    origin?: string;
-  } = {}
+  deps: MetadataBuildDeps
 ): JsonLdGraph {
-  const origin = deps.origin ?? SITE_ORIGIN;
+  const { origin } = deps;
   const site = deps.site ?? getSiteContent();
 
   const personId = getAbsoluteUrl(PERSON_FRAGMENT, origin);
@@ -142,9 +136,9 @@ export function buildJsonLdGraph(
 export function buildPageMetadata(
   page: PageKey,
   assets: ResolvedMetadataAssets,
-  deps: MetadataBuildDeps = {}
+  deps: MetadataBuildDeps
 ): PageMetadataModel {
-  const origin = deps.origin ?? SITE_ORIGIN;
+  const { origin } = deps;
   const site = deps.site ?? getSiteContent();
   const seo = getPageSeo(page);
   const canonical = getCanonicalUrl(page, origin);
@@ -163,7 +157,6 @@ export function buildPageMetadata(
     description: seo.description,
     canonical,
     themeColor: THEME_COLOR,
-    faviconHref: assets.faviconPath,
     openGraph: {
       type: 'website',
       locale: 'it_IT',
@@ -188,7 +181,7 @@ export function buildPageMetadata(
   };
 }
 
-export function buildRobotsTxt(origin: string = SITE_ORIGIN): string {
+export function buildRobotsTxt(origin: string): string {
   const sitemapUrl = getAbsoluteUrl('/sitemap-index.xml', origin);
   return `User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`;
 }
