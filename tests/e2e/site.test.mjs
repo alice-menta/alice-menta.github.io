@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { preview } from 'astro';
 import { parse } from 'yaml';
+import config from '../../astro.config.mjs';
 import { encodeContactPayload } from '../../src/lib/contact-payload.ts';
 import { AUDIENCE_KEYS, FRAGMENTS, LEGACY_ALIASES, PAGE_KEYS, getCanonicalUrl, getPagePath } from '../../src/lib/routes.ts';
 import { launchChrome, until } from './chrome.mjs';
@@ -124,7 +125,7 @@ async function withPreload(source, run) {
 test('serves exactly the canonical documents with working contacts and separate text underlines', async () => {
   const xml = await fetch(origin + '/sitemap-0.xml').then((response) => response.text());
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
-  assert.deepEqual(urls.sort(), PAGE_KEYS.map((key) => getCanonicalUrl(key)).sort());
+  assert.deepEqual(urls.sort(), PAGE_KEYS.map((key) => getCanonicalUrl(key, config.site)).sort());
 
   for (const key of PAGE_KEYS) {
     const path = getPagePath(key);

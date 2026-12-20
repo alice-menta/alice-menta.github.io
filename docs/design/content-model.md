@@ -50,13 +50,13 @@ Mantenere la libreria unica e il resolver esistente. `/media/team/session.jpg` �
 
 | Documento | Campo → slot |
 | --- | --- |
-| `site` | `logo → logo`, anche favicon |
-| `guide` | `hero.image → conversation`, `profile.image → portrait`, quest’ultima anche immagine Person e copertina |
+| `site` | `logo → logo`, anche favicon e copertina social |
+| `guide` | `hero.image → conversation`, `profile.image → portrait`, quest’ultima anche immagine Person |
 | `center` | `hero.image → arch`, `example.image → reception` |
 | `clinic` | `hero.image → office`, `example.image → consultation` |
 | `training` | `hero.image → lecture`, `example.image → workshop` |
 
-Le copie esistenti sono già pulite. Per i fuochi e le dimensioni seguire la [tavola fotografica](design-spec.md#fotografie). Lasciare `speaker.jpg` e `entrance.jpg` nella libreria, fuori dalla build finché inutilizzate. Non vincolare i test a questo inventario. Non applicare i tagli iniziali a nuove foto. Caricare il nuovo file autorizzato, già orientato, senza metadati personali, scritte con recapiti o barre, entro 6 MiB e idealmente a 2× lo slot. Selezionarlo, cambiare l’alt, salvare, riaprire, verificare anteprima e sito compilato prima di ritirare il precedente. File mancante, illeggibile o ritratto con meno di 1200×630 pixel utili bloccano la build. Nessun ripiego fisso.
+Le copie esistenti sono già pulite. Per i fuochi e le dimensioni seguire la [tavola fotografica](design-spec.md#fotografie). Lasciare `speaker.jpg` e `entrance.jpg` nella libreria, fuori dalla build finché inutilizzate. Non vincolare i test a questo inventario. Non applicare i tagli iniziali a nuove foto. Caricare il nuovo file autorizzato, già orientato, senza metadati personali, scritte con recapiti o barre, entro 6 MiB e idealmente a 2× lo slot. Selezionarlo, cambiare l’alt, salvare, riaprire, verificare anteprima e sito compilato prima di ritirare il precedente. File mancante o illeggibile blocca la build. Nessun ripiego fisso.
 
 Configurazione basata sui riferimenti Pages CMS per [componenti](https://pagescms.org/docs/configuration/components/), [campi e liste](https://pagescms.org/docs/configuration/fields/) e [media](https://pagescms.org/docs/configuration/media/). Verificare salvataggio e riapertura reali sul ramo di prova.
 
@@ -124,7 +124,7 @@ content:
       - {name: name, label: Nome e cognome, type: string, required: true}
       - {name: brand, label: Nome del sito, type: string, required: true}
       - {name: role, label: Ruolo, type: string, required: true}
-      - {name: logo, label: Marchio e icona, component: photo, required: true}
+      - {name: logo, label: Marchio, icona e copertina social, component: photo, required: true}
       - name: nav
         type: object
         label: Navigazione
@@ -190,7 +190,7 @@ content:
           - {name: text, label: Esperienza, type: text, required: true}
           - {name: principle, label: Principio, type: string, required: true}
           - {name: trainingLink, label: Link agli studi, type: string, required: true}
-          - {name: image, label: Ritratto e copertina social, component: photo, required: true}
+          - {name: image, label: Ritratto, component: photo, required: true}
       - name: education
         label: Formazione di Alice
         type: object

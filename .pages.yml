@@ -57,7 +57,7 @@ content:
       - {name: name, label: Nome e cognome, type: string, required: true}
       - {name: brand, label: Nome del sito, type: string, required: true}
       - {name: role, label: Ruolo, type: string, required: true}
-      - {name: logo, label: Marchio e icona, component: photo, required: true}
+      - {name: logo, label: Marchio, icona e copertina social, component: photo, required: true}
       - name: nav
         type: object
         label: Navigazione
@@ -123,7 +123,7 @@ content:
           - {name: text, label: Esperienza, type: text, required: true}
           - {name: principle, label: Principio, type: string, required: true}
           - {name: trainingLink, label: Link agli studi, type: string, required: true}
-          - {name: image, label: Ritratto e copertina social, component: photo, required: true}
+          - {name: image, label: Ritratto, component: photo, required: true}
       - name: education
         label: Formazione di Alice
         type: object

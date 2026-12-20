@@ -69,7 +69,7 @@ test.each(LEGACY_ALIASES)('keeps a minimal noindex fallback for $slug', async (e
   expect(html).toContain('icon--arrow-right');
   expect(html).toContain(`content="0;url=${entry.target}"`);
   expect(html).toContain('noindex,follow');
-  expect(html).toContain(getCanonicalUrl('guide'));
+  expect(html).toContain(getCanonicalUrl('guide', import.meta.env.SITE));
   expect(html).not.toMatch(/ld\+json|data-contact/);
 });
 

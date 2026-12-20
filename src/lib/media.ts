@@ -10,6 +10,12 @@ export const SOCIAL_COVER_HEIGHT = 630;
 export const FAVICON_SIZE = 64;
 export const FAVICON_BACKGROUND = '#F4F4F4';
 export const FAVICON_PATH = '/favicon.png';
+export const APPLE_TOUCH_ICON_PATH = '/apple-touch-icon.png';
+export const MASKABLE_ICON_SIZES = [192, 512] as const;
+
+export function getMaskableIconPath(size: (typeof MASKABLE_ICON_SIZES)[number]) {
+  return `/icon-${size}.png`;
+}
 
 export type PhotoSlot = 'logo' | 'portrait' | 'reception' | 'lecture' | 'arch' |
   'consultation' | 'workshop' | 'office' | 'conversation';
@@ -327,22 +333,10 @@ export function computeCandidateWidths(image: Dimensions, slot: PhotoSlot): numb
   return [...new Set([...widths.filter((width) => width <= limit), limit])].sort((a, b) => a - b);
 }
 
-export function assertSocialCoverDimensions(
-  meta: Pick<ImageMetadata, 'width' | 'height'>,
-  src: string,
-  context: MediaContext = { document: 'src/content/guide.yml', field: 'profile.image' }
-): void {
-  if (meta.width < SOCIAL_COVER_WIDTH || meta.height < SOCIAL_COVER_HEIGHT) {
-    throw new MediaResolutionError(
-      `Social cover image is too small (${meta.width}x${meta.height})`,
-      {
-        mediaPath: src,
-        requiredDimensions: `${SOCIAL_COVER_WIDTH}x${SOCIAL_COVER_HEIGHT}`,
-        ...context,
-      }
-    );
-  }
-}
+export const SOCIAL_COVER_PATH = '/social-cover.jpg';
+// The logo never fills the card: it stays within this share of the cover height so the
+// small source is upscaled only a little and keeps clear margins in every crop.
+const SOCIAL_COVER_LOGO_SHARE = 0.7;
 
 export interface GeneratedSocialCover {
   src: string;
@@ -351,29 +345,38 @@ export interface GeneratedSocialCover {
   alt: string;
 }
 
-export async function generateSocialCover(
+export function getSocialCover(logo: PhotoData): GeneratedSocialCover {
+  return { src: SOCIAL_COVER_PATH, width: SOCIAL_COVER_WIDTH, height: SOCIAL_COVER_HEIGHT, alt: logo.alt };
+}
+
+/** Opaque 1200x630 JPEG: the whole logo, centred on the logo background, never cropped. */
+export async function generateSocialCoverBuffer(
   photo: PhotoData,
-  context: MediaContext = { document: 'src/content/guide.yml', field: 'profile.image' }
-): Promise<GeneratedSocialCover> {
-  const metadata = await resolveMediaAsset(photo.src, context);
-  assertSocialCoverDimensions(metadata, photo.src, context);
-
-  const image = await getImage({
-    src: metadata,
-    width: SOCIAL_COVER_WIDTH,
-    height: SOCIAL_COVER_HEIGHT,
-    format: 'jpeg',
-    fit: 'cover',
-    position: 'top',
-    quality: 82,
-  });
-
-  return {
-    src: image.src,
-    width: SOCIAL_COVER_WIDTH,
-    height: SOCIAL_COVER_HEIGHT,
-    alt: photo.alt,
-  };
+  context: MediaContext = { document: 'src/content/site.yml', field: 'logo' },
+  rootDir: string = process.cwd()
+): Promise<Buffer> {
+  const absoluteFile = await resolveLogoFile(photo, context, rootDir);
+  const { default: sharp } = await import('sharp');
+  const logo = await sharp(absoluteFile)
+    .rotate()
+    .resize(
+      Math.round(SOCIAL_COVER_WIDTH * SOCIAL_COVER_LOGO_SHARE),
+      Math.round(SOCIAL_COVER_HEIGHT * SOCIAL_COVER_LOGO_SHARE),
+      { fit: 'inside', background: FAVICON_BACKGROUND }
+    )
+    .flatten({ background: FAVICON_BACKGROUND })
+    .toBuffer();
+  return sharp({
+    create: {
+      width: SOCIAL_COVER_WIDTH,
+      height: SOCIAL_COVER_HEIGHT,
+      channels: 3,
+      background: FAVICON_BACKGROUND,
+    },
+  })
+    .composite([{ input: logo, gravity: 'centre' }])
+    .jpeg({ quality: 90 })
+    .toBuffer();
 }
 
 export async function generateOptimizedPortrait(
@@ -396,11 +399,7 @@ export async function generateOptimizedPortrait(
   };
 }
 
-export async function generateFaviconBuffer(
-  photo: PhotoData,
-  context: MediaContext = { document: 'src/content/site.yml', field: 'logo' },
-  rootDir: string = process.cwd()
-): Promise<Buffer> {
+async function resolveLogoFile(photo: PhotoData, context: MediaContext, rootDir: string): Promise<string> {
   const assetKey = validateLogicalMediaPath(photo.src, context);
   await resolveMediaAsset(photo.src, context);
 
@@ -409,23 +408,36 @@ export async function generateFaviconBuffer(
   const absoluteFile = path.resolve(rootDir, relativeFromRoot);
 
   if (!absoluteFile.startsWith(`${mediaRoot}${path.sep}`)) {
-    throw new MediaResolutionError('Resolved favicon source escapes media directory', {
+    throw new MediaResolutionError('Resolved logo source escapes media directory', {
       mediaPath: photo.src,
       ...context,
     });
   }
+  return absoluteFile;
+}
 
+export async function generateFaviconBuffer(
+  photo: PhotoData,
+  { size = FAVICON_SIZE, artworkSize = size }: { size?: number; artworkSize?: number } = {},
+  context: MediaContext = { document: 'src/content/site.yml', field: 'logo' },
+  rootDir: string = process.cwd()
+): Promise<Buffer> {
+  const absoluteFile = await resolveLogoFile(photo, context, rootDir);
+
+  const paddingStart = Math.floor((size - artworkSize) / 2);
+  const paddingEnd = size - artworkSize - paddingStart;
   const { default: sharp } = await import('sharp');
   return sharp(absoluteFile)
     .rotate()
-    .resize(FAVICON_SIZE, FAVICON_SIZE, {
+    .resize(artworkSize, artworkSize, {
       fit: 'contain',
+      background: FAVICON_BACKGROUND,
+    })
+    .flatten({ background: FAVICON_BACKGROUND })
+    .extend({
+      top: paddingStart, bottom: paddingEnd, left: paddingStart, right: paddingEnd,
       background: FAVICON_BACKGROUND,
     })
     .png()
     .toBuffer();
-}
-
-export function getFaviconHref(): string {
-  return FAVICON_PATH;
 }

@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Remove at the DNS cutover (docs/plans/sito-v2-plan.md phase 4) so the build falls back to the final domain.
+      SITE_URL: https://alice-menta.github.io
     steps:
       - uses: actions/checkout@v7
 
