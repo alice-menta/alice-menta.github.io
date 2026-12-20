@@ -7,7 +7,6 @@
   --color-accent: #006855;
   --color-accent-deep: #004b3e;
   --surface-bg: var(--color-paper);
-  --target-bg: var(--color-stone);
   --font-serif: 'Newsreader Variable', Georgia, serif;
   --font-sans: 'DM Sans Variable', Arial, sans-serif;
   --text-h1: clamp(2.5rem, 1.784351rem + 3.053435vw, 3.25rem);

@@ -73,26 +73,7 @@ p { max-inline-size: 62ch; }
 :where([id][tabindex="-1"]) { scroll-margin-block-start: 1.5rem; }
 :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
 :where(body, main, section)[tabindex="-1"]:focus-visible { outline-offset: -5px; }
-.target-heading {
-  position: relative;
-  align-self: start;
-  margin-inline-start: -1rem;
-  padding-inline: var(--space-4);
-  padding-block: var(--space-1);
-}
-:is([tabindex="-1"]:target > .target-heading, [tabindex="-1"]:target > .container > .target-heading, [tabindex="-1"]:target > .container > .stack > .target-heading) {
-  background: var(--target-bg);
-}
-:is([tabindex="-1"]:target > .target-heading, [tabindex="-1"]:target > .container > .target-heading, [tabindex="-1"]:target > .container > .stack > .target-heading)::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: var(--space-1);
-  inset-block-start: .55em;
-  inline-size: .35rem;
-  block-size: .35rem;
-  background: currentColor;
-  transform: rotate(45deg);
-}
+.target-heading { align-self: start; }
 
 .text-link, .action, .command {
   display: inline-flex;
