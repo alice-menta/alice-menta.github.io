@@ -1,11 +1,11 @@
 :root {
-  --color-paper: #f8f5f0;
-  --color-stone: #eee6dc;
+  --color-paper: #f5fbf9;
+  --color-stone: #dceee8;
   --color-brand-surface: #f4f4f4;
-  --color-ink: #25211f;
-  --color-muted: #5e554f;
-  --color-rust: #a03919;
-  --color-rust-deep: #7e2b13;
+  --color-ink: #172d29;
+  --color-muted: #495f59;
+  --color-accent: #006855;
+  --color-accent-deep: #004b3e;
   --surface-bg: var(--color-paper);
   --target-bg: var(--color-stone);
   --font-serif: 'Newsreader Variable', Georgia, serif;

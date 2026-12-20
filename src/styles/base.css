@@ -50,7 +50,7 @@ p { max-inline-size: 62ch; }
 .t-note { color: var(--color-muted); font: 500 var(--text-note)/1.5 var(--font-sans); letter-spacing: .015em; }
 .t-passage { font: 450 var(--text-passage)/1.08 var(--font-serif); letter-spacing: -.025em; }
 .t-principle { font: italic 400 var(--text-principle)/1.2 var(--font-serif); letter-spacing: -.012em; }
-[data-moment-item] { color: var(--color-rust); }
+[data-moment-item] { color: var(--color-accent); }
 .plain-list { list-style: none; margin: 0; padding: 0; }
 
 .sr-only, .skip-link:not(:focus) {
@@ -71,7 +71,7 @@ p { max-inline-size: 62ch; }
   padding-inline: var(--space-3);
 }
 :where([id][tabindex="-1"]) { scroll-margin-block-start: 1.5rem; }
-:focus-visible { outline: 3px solid var(--color-rust); outline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
 :where(body, main, section)[tabindex="-1"]:focus-visible { outline-offset: -5px; }
 .target-heading {
   position: relative;
@@ -104,7 +104,7 @@ p { max-inline-size: 62ch; }
   font: 600 var(--text-ui)/1.35 var(--font-sans);
   text-decoration: none;
 }
-.text-link, .text-link:visited { color: var(--color-rust); }
+.text-link, .text-link:visited { color: var(--color-accent); }
 .text-link__label {
   min-inline-size: 0;
   overflow-wrap: anywhere;
@@ -113,7 +113,7 @@ p { max-inline-size: 62ch; }
   text-underline-offset: .18em;
   text-decoration-skip-ink: auto;
 }
-.text-link:is(:hover, :focus-visible) { color: var(--color-rust-deep); }
+.text-link:is(:hover, :focus-visible) { color: var(--color-accent-deep); }
 .text-link:is(:hover, :focus-visible) .text-link__label { text-decoration-thickness: 3px; }
 .text-link[aria-current="page"] {
   background: var(--color-stone);
@@ -129,13 +129,13 @@ p { max-inline-size: 62ch; }
 }
 .action {
   color: var(--color-paper);
-  background: var(--color-rust);
+  background: var(--color-accent);
   min-block-size: 3.25rem;
   padding: var(--space-4) var(--space-6);
 }
-.action:is(:hover, :focus-visible, :active) { background: var(--color-rust-deep); }
+.action:is(:hover, :focus-visible, :active) { background: var(--color-accent-deep); }
 .action:active { outline: 2px solid currentColor; outline-offset: -5px; }
-.action:active:focus-visible { outline: 3px solid var(--color-rust); outline-offset: 4px; }
+.action:active:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
 .action--compact { min-block-size: 2.75rem; padding: var(--space-2) var(--space-3); }
 .command {
   color: var(--color-ink);
@@ -144,7 +144,7 @@ p { max-inline-size: 62ch; }
   padding: var(--space-2) var(--space-3);
   cursor: pointer;
 }
-.command:is(:hover, :active) { color: var(--color-rust-deep); }
+.command:is(:hover, :active) { color: var(--color-accent-deep); }
 @media (width < 48rem) {
   .action:not(.action--compact) { inline-size: 100%; }
 }

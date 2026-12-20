@@ -4,7 +4,7 @@
 
 Un’estetista saluta una cliente ancora incerta. Al banco, chi la accoglie le chiede se ha già deciso o le propone di controllare insieme gli orari? In studio una domanda torna al medico. In aula una frase imparata la mattina deve servire al lavoro il giorno dopo. Sono questi i passaggi in cui si vede il mestiere di Alice. Il sito ne mette uno nelle mani del lettore, gli fa provare una scelta e gli lascia una domanda con cui valutarla.
 
-**Scelta rispetto alla v1.** Abbandono *A due voci* come impianto. L’intervista dava ritmo alla lettura, ma per arrivare al proprio caso bisognava riconoscersi in un nome di servizio e cercare altrove esperienza e recapiti. Qui il primo gesto è scegliere il proprio ambiente. La singola pagina contiene esempio, modo di lavorare, tempi, ragione per fidarsi e un invito pertinente. Tengo la carta e il calcare degli interni, la ruggine della giacca in aula e la coppia Newsreader e DM Sans. Sono riconoscibili nelle foto, leggibili e già ottimizzati. Cambio la gerarchia. Il corsivo spetta alla domanda che il lettore porta con sé, il colore pieno all’azione, lo spazio bianco ai passaggi tra persone. Sparisce il filetto che in v1 si confondeva con i link.
+**Scelta rispetto alla v1.** Abbandono *A due voci* come impianto. L’intervista dava ritmo alla lettura, ma per arrivare al proprio caso bisognava riconoscersi in un nome di servizio e cercare altrove esperienza e recapiti. Qui il primo gesto è scegliere il proprio ambiente. La singola pagina contiene esempio, modo di lavorare, tempi, ragione per fidarsi e un invito pertinente. Uso una palette verde acqua e giada (Sea Glass), distinta dal crema e mattone di Aura Libris e in richiamo al nome Menta, e tengo la coppia Newsreader e DM Sans. Sono riconoscibili nelle foto, leggibili e già ottimizzati. Cambio la gerarchia. Il corsivo spetta alla domanda che il lettore porta con sé, il colore pieno all’azione, lo spazio bianco ai passaggi tra persone. Sparisce il filetto che in v1 si confondeva con i link.
 
 Servizio professionale, `data-type="service"`, meta `page-type=service` e `site-kind=other`. Fotografie originali, composizioni piane, margini uguali e una decisione per scena. Nessun materiale di repertorio, cornice da dispositivo, carosello, filtro, diagramma, gradiente, ombra, testo sulle foto o didascalia. La densità segue la lettura. Su schermi bassi e con testi CMS estesi la pagina cresce. I fatti vengono da `_source/content.md` e dalle scelte già documentate in v1. Gli esempi sono ipotetici. Nessuna cifra di rendimento, prestazione sanitaria, durata, tariffa, referenza o presenza geografica dedotta.
 
@@ -55,17 +55,17 @@ Astro statico, TypeScript strict, `site` invariato a `https://www.alicementabeau
 
 ### Token
 
-Tutti i colori sono opachi. Su carta, calcare e fondo marchio il contrasto minimo dei testi sotto indicati è rispettivamente 6,24, 5,49 e 6,17 a 1. Soglia di progetto 4,5 a 1 per testo e 3 a 1 per segni funzionali e focus.
+Tutti i colori sono opachi. Su carta, calcare e fondo marchio il contrasto minimo dei testi sotto indicati è rispettivamente 6,44, 5,60 e 6,14 a 1. Soglia di progetto 4,5 a 1 per testo e 3 a 1 per segni funzionali e focus.
 
 | Token | Valore | Uso |
 | --- | --- | --- |
-| `paper` | `#F8F5F0` | Corpo pagina, testo sull’azione |
-| `stone` | `#EEE6DC` | Scena, confronto e zona recapiti quando adiacenti alla carta |
+| `paper` | `#F5FBF9` | Corpo pagina, testo sull’azione |
+| `stone` | `#DCEEE8` | Scena, confronto e zona recapiti quando adiacenti alla carta |
 | `brand-surface` | `#F4F4F4` | Testata in continuità con il JPEG del marchio e fondo icona |
-| `ink` | `#25211F` | Titoli e corpo |
-| `muted` | `#5E554F` | Ruoli e note |
-| `rust` | `#A03919` | Azione, testo dei link, accento tipografico e focus |
-| `rust-deep` | `#7E2B13` | Hover, pressione e testo in evidenza su calcare |
+| `ink` | `#172D29` | Titoli e corpo |
+| `muted` | `#495F59` | Ruoli e note |
+| `accent` | `#006855` | Azione, testo dei link, accento tipografico e focus |
+| `accent-deep` | `#004B3E` | Hover, pressione e testo in evidenza su calcare |
 
 Ritirare `rule`. Una sola famiglia di controlli, raggio 4 px. Foto a spigolo vivo. Spazi in rem equivalenti a 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96 e 120 px. Tra paragrafi 12 / 16 / 16, dal titolo al corpo 16 / 24 / 24, all’azione 24 / 32 / 32. Tutte le terne da qui in avanti seguono **375 / 768 / 1440**.
 
@@ -96,13 +96,13 @@ Comporre il primo schermo con sola apertura e testata. A 1440×900 centrare il c
 
 ## Componenti e stati
 
-**Regola globale link e separatori.** La sola linea orizzontale sotto una parola è la sottolineatura di un collegamento. Tutti i link testuali, compresi quelli di navigazione, alias, privacy, recapiti, footer e salto, sono ruggine con `text-decoration-line: underline` sul solo span del testo, spessore 2 px, offset 0,18 em, `skip-ink: auto`. Segue ciascuna riga, anche dopo un ritorno a capo. Una freccia SVG decorativa da 20 px, separata di 8 px e non comprimibile, indica avanti, giù, su o uscita secondo destinazione. Mai bordo sotto un link, pseudo-elemento lineare, tratto sull’intera larghezza, sottolineatura di un titolo o filetto di destinazione. Logo immagine e azione piena sono le sole eccezioni alla sottolineatura. Visitato uguale al normale. Hover e focus portano a ruggine scuro e 3 px senza reflow. Il focus aggiunge sempre il contorno.
+**Regola globale link e separatori.** La sola linea orizzontale sotto una parola è la sottolineatura di un collegamento. Tutti i link testuali, compresi quelli di navigazione, alias, privacy, recapiti, footer e salto, sono giada con `text-decoration-line: underline` sul solo span del testo, spessore 2 px, offset 0,18 em, `skip-ink: auto`. Segue ciascuna riga, anche dopo un ritorno a capo. Una freccia SVG decorativa da 20 px, separata di 8 px e non comprimibile, indica avanti, giù, su o uscita secondo destinazione. Mai bordo sotto un link, pseudo-elemento lineare, tratto sull’intera larghezza, sottolineatura di un titolo o filetto di destinazione. Logo immagine e azione piena sono le sole eccezioni alla sottolineatura. Visitato uguale al normale. Hover e focus portano a giada scuro e 3 px senza reflow. Il focus aggiunge sempre il contorno.
 
 **Dividere con spazio e superficie.** Zero filetti orizzontali in tutto il sito, inclusi testata, menu, liste, alias e footer. Rimuovere `hr` decorativi, `.split-rule`, `.rule`, accenti animati e residui negli stili scoped. Gruppi indipendenti distano almeno 32 px. Se cambia argomento, usare carta contro calcare o 48 px di respiro. Il focus rettangolare e il bordo chiuso dei comandi non sono divisori. Verificare in scala di grigi, con puntatore fermo, senza CSS personalizzato del browser, con colori forzati e con link su due righe. In colori forzati usare LinkText, ButtonText, Canvas e Highlight, conservando forme e sottolineature.
 
 **Testata.** Marchio intero verso `/` con alt e `ui.returnHome` nascosto visivamente. Poi `nav.contexts`, `nav.method` e `nav.profile` con href alla radice e relativi frammenti, infine l’azione locale. A 1440 distanze 32, a 768 minimo 12 con ritorno naturale se serve. Sotto 768 logo, azione compatta e comando menu con `ui.open` e icona. A 320 o con testi lunghi la riga cresce o va a capo. Nessuna barra fissa. Il dialogo mobile contiene le tre voci e ripete l’azione perché il resto della pagina è inerte. Titolo accessibile `ui.primary`, chiusura `ui.close`, focus iniziale sulla chiusura, Tab confinato, Esc ripristina comando e scroll. Chiudere anche al passaggio desktop. Su scelta di un frammento locale evitare che il ripristino del focus al toggle scavalchi l’ancora, verificare anche la seconda scelta dello stesso hash. Senza JS, dialogo o `matchMedia` lasciare le voci in flusso e il comando nascosto. Esporlo solo dopo aver installato i listener. Nessun `aria-current=page` su tre hash della stessa pagina.
 
-**Azione e comandi.** `Action` come link pieno con fondo ruggine, testo carta e freccia giù, minimo 52 px, padding 16×24, piena larghezza mobile fuori testata. Versione compatta minimo 44 px e padding laterale 12. Hover scuro, pressione e focus distinguibili. Per menu e copia, `button type=button` con perimetro chiuso da 2 px, fondo della superficie, testo ink, hover con bordo e testo ruggine scuro. Tutti i controlli autonomi almeno 44×44, distanza libera minima 8 px. Nessun controllo annidato, nessun link su foto di contenuto. Solo SVG funzionali `aria-hidden` con `currentColor` e attributi di scope inoltrati.
+**Azione e comandi.** `Action` come link pieno con fondo giada, testo carta e freccia giù, minimo 52 px, padding 16×24, piena larghezza mobile fuori testata. Versione compatta minimo 44 px e padding laterale 12. Hover scuro, pressione e focus distinguibili. Per menu e copia, `button type=button` con perimetro chiuso da 2 px, fondo della superficie, testo ink, hover con bordo e testo giada scuro. Tutti i controlli autonomi almeno 44×44, distanza libera minima 8 px. Nessun controllo annidato, nessun link su foto di contenuto. Solo SVG funzionali `aria-hidden` con `currentColor` e attributi di scope inoltrati.
 
 **Footer.** Carta, padding 40 / 48 / 64. Nome, ruolo e `legalLine` se presente, nav `ui.secondary` con le tre attività, poi privacy e `ui.back` verso `#top`. A 375 una colonna, a 768 identità e attività 4+4 con utilità sotto, a 1440 colonne 1–4, 5–8 e 9–12. La pagina corrente nell’elenco ha `aria-current=page`, grassetto e fondo calcare oltre alla sottolineatura. Nessuna replica di email o telefono.
 
@@ -177,7 +177,7 @@ Lasciare fuori `chi-sono-01.jpg`, quasi duplicato della reception, e `chi-sono-0
 ## Movimento
 
 - Conservare `html[data-motion=enhanced]` solo con JS inizializzato, API disponibili e `prefers-reduced-motion: no-preference`. Ingresso una volta, H1 e intro da +8 px e opacità 0,8 in 420 ms, foto da scala 1,025 a 1 in 620 ms nel suo quadro, curva `cubic-bezier(.22,1,.36,1)` e fill `backwards`. Nessuna attesa per leggere o agire. Con ingresso diretto a frammento evitare il movimento iniziale.
-- Un solo osservatore, `isIntersecting` e rapporto almeno 0,25 sul gruppo breve, poi `unobserve`. In guida i quattro titoli delle modalità e successivamente il principio del profilo passano da ink a rust. Nei percorsi sono i due titoli dei gesti a cambiare in ordine. Durata 320 ms, intervallo 100 ms. Nessuna riga che appare scorrendo. Ancore `:target` segnalate da un riquadro di fondo a contrasto carta o calcare sul titolo con piccolo rombo decorativo a lato, senza linea, salto o dipendenza dal colore.
+- Un solo osservatore, `isIntersecting` e rapporto almeno 0,25 sul gruppo breve, poi `unobserve`. In guida i quattro titoli delle modalità e successivamente il principio del profilo passano da ink ad accent. Nei percorsi sono i due titoli dei gesti a cambiare in ordine. Durata 320 ms, intervallo 100 ms. Nessuna riga che appare scorrendo. Ancore `:target` segnalate da un riquadro di fondo a contrasto carta o calcare sul titolo con piccolo rombo decorativo a lato, senza linea, salto o dipendenza dal colore.
 - Sul solo puntatore fine con hover le frecce avanzano di 3 px lungo l’asse, il marchio cresce a 1,02, l’azione sale 2 px. Durata 160 ms, curva `cubic-bezier(.2,0,.2,1)`. Pressione +1 px in 90 ms. Dialogo da 6 px in 180 ms, chiusura immediata. Foto statiche ferme dopo l’ingresso.
 - Senza JS, con API mancanti o movimento ridotto applicare lo stato finale, azzerare animazioni, transizioni e trasformazioni anche a hover e pressione. Focus, feedback di copia e hash istantanei. Scroll nativo immediato per tutte le ancore. Il recupero dei recapiti è indipendente da menu e movimento.
 
