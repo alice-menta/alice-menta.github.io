@@ -1,0 +1,31 @@
+title: Come contattarmi
+caution: Per tutelare la riservatezza di tutti, lascia fuori nomi, dati sanitari e dettagli che possano identificare clienti o pazienti.
+channels:
+  email: alicementa81@gmail.com
+  phone: "+39 347 30 96 150"
+  emailLabel: Scrivimi via email
+  phoneLabel: Chiamami
+  chatLabel: Scrivimi su WhatsApp
+  reply: Per consulenze, formazione e collaborazioni ti rispondo via email entro 24 ore.
+copy:
+  email: Copia email
+  phone: Copia numero
+  emailSuccess: Email copiata.
+  phoneSuccess: Numero copiato.
+  failure: Non ho potuto copiare il recapito. Selezionalo e copialo manualmente.
+fallback: Per vedere i miei recapiti, attiva JavaScript per questo sito e ricarica la pagina.
+error: Non riesco a mostrare i recapiti. Ricarica la pagina con JavaScript attivo o prova con un altro browser.
+privacy:
+  title: Privacy e contatti
+  items:
+    - title: Quando visiti il sito
+      text: Questo sito non usa strumenti di tracciamento. GitHub Pages ospita il sito e registra l’indirizzo IP di chi lo visita per motivi di sicurezza.
+    - title: Quando mi scrivi o mi chiami
+      text: Uso le informazioni che mi comunichi per rispondere alla tua richiesta. Per ricontattarti mi serve un tuo recapito.
+    - title: Le applicazioni che usi
+      text: Quando scegli un recapito, si apre l’applicazione che usi per scrivere o chiamare. A questi servizi si applicano le rispettive informative sulla privacy.
+    - title: Le richieste sui tuoi dati
+      text: Per informazioni sull’uso dei tuoi dati o per chiederne la rettifica o la cancellazione puoi scrivermi ai recapiti indicati in questa pagina.
+  providerLabel: Leggi l’informativa di GitHub
+  providerUrl: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  contactLink: Vai ai recapiti di Alice

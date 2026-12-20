@@ -1,0 +1,39 @@
+---
+import Photo from '../Photo.astro';
+import { contentFile, type AudienceContent, type SiteContent } from '../../lib/content';
+import { FRAGMENTS } from '../../lib/routes';
+
+interface Props {
+  example: AudienceContent['example'];
+  ui: SiteContent['ui'];
+}
+
+const { example, ui } = Astro.props;
+---
+<section class="section surface-stone" id={FRAGMENTS.example} tabindex="-1" aria-labelledby="clinic-example">
+  <div class="container grid clinic-example-grid">
+    <div class="clinic-example-opening stack prose">
+      <p class="t-note">{ui.exampleLabel}</p>
+      <h2 class="target-heading" id="clinic-example">{example.title}</h2>
+      <p>{example.intro}</p>
+    </div>
+    <ol class="plain-list clinic-roles" role="list" data-moment>
+      {[example.first, example.next].map(({ title, text }, index) => (
+        <li class="prose">
+          <h3 class="t-passage" data-moment-item style={{ '--moment-index': index }}>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="clinic-check prose col-t-1-4">
+      <p class="t-note">{ui.checkLabel}</p>
+      <p class="t-principle">{example.check}</p>
+    </div>
+    <Photo
+      photo={example.image}
+      slot="consultation"
+      context={{ document: contentFile('clinic'), field: 'example.image' }}
+      class="col-t-5-8 col-d-9-12"
+    />
+  </div>
+</section>

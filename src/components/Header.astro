@@ -1,0 +1,97 @@
+---
+import Action from './Action.astro';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import TextLink from './TextLink.astro';
+import { contentFile, getSiteContent } from '../lib/content';
+import { getPagePath, PRIMARY_LINKS, type PageKey } from '../lib/routes';
+
+interface Props { page: PageKey }
+const { page } = Astro.props;
+const site = getSiteContent();
+const navIcon = page === 'guide' ? 'arrow-down' : 'arrow-right';
+---
+<header class="surface-brand site-header" data-site-header>
+  <div class="container header-content">
+    <a class="brand-link" href={getPagePath('guide')}>
+      <Photo photo={site.logo} slot="logo" context={{ document: contentFile('site'), field: 'logo' }} />
+      <span class="sr-only">{site.ui.returnHome}</span>
+    </a>
+    <nav class="header-nav" aria-label={site.ui.primary}>
+      <ul class="plain-list header-links">
+        {PRIMARY_LINKS.map(({ key, href }) => <li><TextLink {href} label={site.nav[key]} icon={navIcon} /></li>)}
+      </ul>
+    </nav>
+    <Action compact class="header-action" />
+    <button class="command menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" data-menu-open hidden>
+      <span class="menu-toggle__label">{site.ui.open}</span><Icon name="menu" />
+    </button>
+  </div>
+  <dialog class="surface-brand site-menu" id="site-menu" aria-label={site.ui.primary} data-menu-dialog>
+    <div class="container menu-content">
+      <button class="command" type="button" data-menu-close autofocus>
+        <span>{site.ui.close}</span><Icon name="close" />
+      </button>
+      <nav aria-label={site.ui.primary}>
+        <ul class="plain-list">
+          {PRIMARY_LINKS.map(({ key, href }) => <li><TextLink {href} label={site.nav[key]} icon={navIcon} /></li>)}
+        </ul>
+      </nav>
+      <Action />
+    </div>
+  </dialog>
+</header>
+<style>
+  .header-content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    min-block-size: var(--header-height);
+    padding-block: var(--space-1);
+    gap: var(--space-2);
+  }
+  .brand-link { display: block; flex: 0 0 auto; margin-inline-end: auto; }
+  .header-nav { flex: 1 0 100%; }
+  .header-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+  .site-header:not([data-menu-enhanced]) .menu-toggle { display: none; }
+  .site-menu:not([open]) { display: none; }
+  .site-menu {
+    margin: 0;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    border: 0;
+    padding: var(--space-6) 0;
+  }
+  .menu-content { display: grid; justify-items: start; gap: var(--space-8); }
+  .menu-content ul { display: grid; gap: var(--space-2); }
+  @media (width < 48rem) {
+    .site-header[data-menu-enhanced] .header-nav { display: none; }
+  }
+  .menu-toggle { padding-inline: .625rem; }
+  .menu-toggle__label { min-inline-size: 0; }
+  /* Keep the toggle label accessible on narrow phones. */
+  @media (width < 27rem) {
+    .menu-toggle__label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  @media (width < 22.5rem) {
+    .brand-link { inline-size: 3rem; min-block-size: 2.75rem; align-content: center; }
+  }
+  @media (min-width: 48rem) {
+    .header-content { gap: var(--space-3); }
+    .header-nav { flex: 0 1 auto; }
+    .menu-toggle { display: none; }
+  }
+  @media (min-width: 64rem) {
+    .header-content, .header-links { column-gap: var(--space-8); }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import Photo from '../Photo.astro';
+import { contentFile, getSiteContent, type AudienceContent } from '../../lib/content';
+import { FRAGMENTS } from '../../lib/routes';
+
+interface Props {
+  example: AudienceContent['example'];
+}
+
+const { example } = Astro.props;
+const { ui } = getSiteContent();
+---
+<section class="section surface-stone" id={FRAGMENTS.example} tabindex="-1" aria-labelledby="center-example">
+  <div class="container grid center-example">
+    <div class="stack prose center-example__intro col-d-1-5">
+      <p class="t-note">{ui.exampleLabel}</p>
+      <h2 class="target-heading" id="center-example">{example.title}</h2>
+      <p>{example.intro}</p>
+    </div>
+    <Photo
+      photo={example.image}
+      slot="reception"
+      context={{ document: contentFile('center'), field: 'example.image' }}
+      class="center-example__photo col-t-1-3 col-d-1-5"
+    />
+    <ol class="plain-list center-example__steps col-t-4-8 col-d-7-12" role="list" data-moment>
+      {[example.first, example.next].map(({ title, text }, index) => (
+        <li class="prose">
+          <h3 class="t-passage" data-moment-item style={`--moment-index: ${index}`}>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="prose center-example__check col-d-7-12">
+      <p class="t-note">{ui.checkLabel}</p>
+      <p class="t-principle">{example.check}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+---
+import { Picture } from 'astro:assets';
+import type { PhotoData } from '../lib/content';
+import {
+  SLOT_CONFIGS, computeCandidateWidths, computeSlotSizes, resolveMediaAsset,
+  type MediaContext, type PhotoPriority, type PhotoSlot,
+} from '../lib/media';
+
+interface Props {
+  photo: PhotoData;
+  slot: PhotoSlot;
+  context: MediaContext;
+  priority?: PhotoPriority;
+  class?: string;
+  decorative?: boolean;
+  entrance?: boolean;
+}
+
+const { photo, slot, context, priority, class: className, decorative = false, entrance = false } = Astro.props;
+const config = SLOT_CONFIGS[slot];
+const effective = priority ?? config.priority;
+const metadata = await resolveMediaAsset(photo.src, context);
+const widths = computeCandidateWidths(metadata, slot);
+const sizes = computeSlotSizes(slot, metadata);
+const variables = Object.entries(config.sizes).flatMap(([breakpoint, rules]) => {
+  const ratio = rules.aspect ?? metadata.width / metadata.height;
+  const intrinsicWidth = Math.min(metadata.width, metadata.height * ratio);
+  return [
+    `--photo-width-${breakpoint}:${Math.min(rules.cap ?? Infinity, intrinsicWidth)}px`,
+    `--photo-ratio-${breakpoint}:${ratio}`,
+    `--photo-position-${breakpoint}:${rules.position ?? 'center'}`,
+  ];
+});
+---
+<div
+  class:list={['photo-frame', { 'photo-frame--cover': config.crop }, className]}
+  style={variables.join(';')}
+  data-photo-slot={slot}
+  data-entrance-media={entrance ? '' : undefined}
+>
+  <Picture
+    src={metadata}
+    alt={decorative ? '' : photo.alt}
+    widths={widths}
+    width={widths[widths.length - 1]}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    fallbackFormat="jpeg"
+    quality={82}
+    loading={effective === 'lazy' ? 'lazy' : 'eager'}
+    decoding={effective === 'lazy' ? 'async' : 'sync'}
+    fetchpriority={effective === 'hero' ? 'high' : undefined}
+    aria-hidden={decorative ? 'true' : undefined}
+  />
+</div>

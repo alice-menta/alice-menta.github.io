@@ -1,0 +1,25 @@
+name: Alice Menta
+brand: Alice Menta Beauty Consultant
+role: Clinic Manager, formatrice e consulente
+logo:
+  src: /media/logo.jpg
+  alt: Alice Menta Beauty Consultant
+nav:
+  contexts: Per chi lavoro
+  method: Come lavoro
+  profile: Il mio percorso
+  privacy: Privacy
+action: Contatta Alice
+ui:
+  skip: Vai al contenuto
+  primary: Navigazione principale
+  secondary: Navigazione a piè di pagina
+  open: Apri menu
+  close: Chiudi menu
+  back: Torna in alto
+  returnHome: Torna alla pagina iniziale
+  profileLink: Leggi il mio percorso
+  methodLink: Confronta le modalità di lavoro
+  exampleLabel: Un esempio
+  checkLabel: Cosa osservare
+legalLine: ""

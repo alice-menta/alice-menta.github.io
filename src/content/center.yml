@@ -1,0 +1,35 @@
+label: Centri estetici
+seo:
+  title: Vendita e gestione del centro estetico | Alice Menta
+  description: Consulenza per titolari e manager, formazione e affiancamento per estetiste e reception. Lavoriamo su vendita, organizzazione e continuità con la cliente.
+hero:
+  title: La vendita nel centro estetico, dalla cabina alla reception
+  intro: Una cliente chiede tempo per pensarci. Quando torna al banco, chi la accoglie sa già che cosa le hai proposto e quali dubbi le sono rimasti?
+  aim: Ti aiuto a dare continuità alla proposta, rispettando la scelta della cliente.
+  image:
+    src: /media/arch.jpg
+    alt: Una postazione con sedia e specchio accanto al passaggio ad arco del centro.
+example:
+  title: Una proposta lasciata in sospeso
+  intro: Immagina che la cliente sia interessata, ma tema di non riuscire a seguire il percorso con regolarità.
+  first:
+    title: In cabina
+    text: L’estetista può chiederle quali impegni rendono difficile tornare. Prima di salutarla, chiarisce con lei che cosa vorrebbe verificare al banco.
+  next:
+    title: Alla reception
+    text: Chi la accoglie può ripartire dalla disponibilità degli orari. La cliente può decidere se fissare un appuntamento o prendersi ancora del tempo.
+  check: Per capire dove si interrompe la vendita, confronta con il team il valore delle proposte fatte e quello dei percorsi acquistati. Per le proposte rimaste aperte, sapete dire che cosa ha frenato la cliente?
+  image:
+    src: /media/reception.jpg
+    alt: Il banco di accoglienza e la parete con nicchie ad arco all’ingresso del centro.
+work:
+  title: Il lavoro con te e con il team
+  items:
+    - title: Con chi gestisce il centro
+      text: In un colloquio individuale online o in presenza scegliamo una priorità, dalla distribuzione dei compiti alla gestione delle vendite. Prepariamo un piano e ne seguiamo l’andamento.
+    - title: Con estetiste e receptionist
+      text: In aula, nel tuo centro o insieme ad altre professioniste, lavoriamo su ascolto, obiezioni e vendita consulenziale. Possiamo dedicare spazio anche alla gestione del tempo e alla fidelizzazione.
+    - title: Durante la giornata di lavoro
+      text: Con l’affiancamento in struttura osservo come vi passate le informazioni. Vi do indicazioni sul momento e riproviamo il passaggio insieme.
+trust: Come Clinic Manager so quanto sia delicato tenere insieme gli obiettivi di vendita e i tempi di ogni cliente.
+prompt: Dimmi chi segue la cliente in cabina, chi la accoglie al banco e dove senti che il discorso si interrompe.

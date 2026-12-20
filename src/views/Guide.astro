@@ -1,0 +1,27 @@
+---
+import GuideHero from '../components/guide/GuideHero.astro';
+import GuideMethod from '../components/guide/GuideMethod.astro';
+import GuideProfile from '../components/guide/GuideProfile.astro';
+import { getGuideContent } from '../lib/content';
+import { FRAGMENTS } from '../lib/routes';
+import '../styles/guide.css';
+
+const guide = getGuideContent();
+const { hero, profile, education } = guide;
+---
+<GuideHero {hero} />
+<GuideMethod {guide} />
+<GuideProfile {profile} />
+<section class="section surface-paper guide-education" id={FRAGMENTS.education} tabindex="-1" aria-labelledby="guide-education">
+  <div class="container grid">
+    <h2 class="target-heading col-t-1-3 col-d-1-4" id="guide-education">{education.title}</h2>
+    <ol class="plain-list guide-pairs col-t-4-8 col-d-5-12" role="list">
+      {education.items.map(({ title, text }) => (
+        <li class="prose">
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

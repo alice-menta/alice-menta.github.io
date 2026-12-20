@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+import { getSiteContent } from '../lib/content';
+import { FRAGMENTS, localFragment } from '../lib/routes';
+
+interface Props { compact?: boolean; class?: string }
+const { compact = false, class: className } = Astro.props;
+---
+<a class:list={['action', { 'action--compact': compact }, className]} href={localFragment(FRAGMENTS.contact)}>
+  <span>{getSiteContent().action}</span>
+  <Icon name="arrow-down" />
+</a>

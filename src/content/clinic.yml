@@ -1,0 +1,33 @@
+label: Studi medici e cliniche
+seo:
+  title: Formazione per studi e cliniche medico-estetiche | Alice Menta
+  description: Affianco medici, assistenti e reception nella comunicazione con il paziente. In studio lavoriamo sull’accoglienza, online anche sull’organizzazione.
+hero:
+  title: Formazione per chi accoglie il paziente in studio
+  intro: Il medico ha spiegato il percorso. Prima di uscire, il paziente fa un’altra domanda alla reception. Chi può rispondergli?
+  aim: Lavoro con medici e team medico-estetici perché il paziente sappia a chi rivolgersi in ogni momento.
+  image:
+    src: /media/office.jpg
+    alt: La scrivania, le sedie e il lettino in uno studio medico-estetico.
+example:
+  title: Un dubbio alla fine della visita
+  intro: Immagina che il paziente voglia capire sia come organizzare il prossimo incontro sia perché il medico gli abbia indicato un trattamento.
+  first:
+    title: La parte organizzativa
+    text: Alla reception si può riprendere il calendario degli incontri e chiarire come fissare il prossimo appuntamento.
+  next:
+    title: La domanda per il medico
+    text: Per il dubbio sul trattamento, chi è al banco può spiegare al paziente come tornare a parlarne con il medico.
+  check: Provate a fare la stessa domanda a chi accoglie e a chi assiste il medico. Il paziente riceverebbe la stessa indicazione su chi contattare?
+  image:
+    src: /media/consultation.jpg
+    alt: Alice ascolta la persona di fronte a lei con la penna sul foglio.
+work:
+  title: I ruoli e i tempi dello studio
+  items:
+    - title: In studio con il team
+      text: Con medici, receptionist, assistenti e coordinatori ripercorriamo l’accoglienza e i passaggi tra un incontro e il successivo. Ci esercitiamo a spiegare il percorso indicato dal medico e ad ascoltare le perplessità del paziente.
+    - title: Anche online con chi organizza il lavoro
+      text: Possiamo dedicare gli incontri a distanza alla strategia e all’organizzazione. Stabiliamo chi segue ogni passaggio e come mantenere il contatto con il paziente.
+trust: Mi occupo della formazione del personale e dell’organizzazione dello studio. Le indicazioni cliniche restano di competenza del medico.
+prompt: Indicami i ruoli coinvolti e il momento in cui nascono più domande, dall’accoglienza al ritorno in studio.

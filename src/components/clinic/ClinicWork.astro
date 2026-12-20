@@ -1,0 +1,40 @@
+---
+import Action from '../Action.astro';
+import TextLink from '../TextLink.astro';
+import Timing from '../Timing.astro';
+import type { AudienceContent, SiteContent } from '../../lib/content';
+import { FRAGMENTS, guideFragment } from '../../lib/routes';
+
+interface Props {
+  work: AudienceContent['work'];
+  trust: AudienceContent['trust'];
+  site: SiteContent;
+}
+
+const { work, trust, site } = Astro.props;
+---
+<section class="section surface-paper" id={FRAGMENTS.work} tabindex="-1" aria-labelledby="clinic-work">
+  <div class="container grid clinic-work-grid">
+    <h2 class="target-heading col-d-1-6" id="clinic-work">{work.title}</h2>
+    <ul class="plain-list clinic-activities col-t-1-5 col-d-1-6" role="list">
+      {work.items.map(({ title, text }) => (
+        <li class="prose">
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="stack clinic-timing col-t-6-8 col-d-8-12">
+      <Timing page="clinic" />
+      <TextLink href={guideFragment(FRAGMENTS.method)} label={site.ui.methodLink} />
+    </div>
+    <div class="stack clinic-closing">
+      <div class="prose">
+        <p>{trust}</p>
+        <p><strong>{site.name}</strong><br /><span class="t-note">{site.role}</span></p>
+      </div>
+      <TextLink href={guideFragment(FRAGMENTS.profile)} label={site.ui.profileLink} />
+      <Action class="clinic-action" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import type { ContactContent } from '../lib/content';
+
+type Channels = Pick<ContactContent['channels'], 'emailLabel' | 'phoneLabel' | 'chatLabel' | 'reply'>;
+interface Props { channels: Channels; copy: ContactContent['copy'] }
+const { channels, copy } = Astro.props;
+const rows = [
+  { key: 'email', label: channels.emailLabel, copy: copy.email, success: copy.emailSuccess },
+  { key: 'phone', label: channels.phoneLabel, copy: copy.phone, success: copy.phoneSuccess },
+] as const;
+---
+<address>
+  <ul class="plain-list contact-channels">
+    {rows.map((row) => (
+      <li data-channel={row.key} class="contact-channel">
+        <p id={`contact-${row.key}-label`} class="t-note">{row.label}</p>
+        <span
+          class="text-link contact-value"
+          data-contact-link
+          data-labelledby={`contact-${row.key}-label contact-${row.key}-value`}
+          data-describedby={row.key === 'email' && channels.reply ? 'contact-reply' : undefined}
+        >
+          <span id={`contact-${row.key}-value`} class="text-link__label"></span>
+          <Icon name="arrow-up-right" />
+        </span>
+        {row.key === 'email' && channels.reply && <p id="contact-reply" class="t-note">{channels.reply}</p>}
+        <button type="button" class="command" data-copy data-success={row.success} data-failure={copy.failure}>{row.copy}</button>
+      </li>
+    ))}
+    {channels.chatLabel && (
+      <li data-channel="chat" class="contact-channel">
+        <span class="text-link" data-contact-link data-rel="noopener noreferrer" data-labelledby="contact-chat-label">
+          <span id="contact-chat-label" class="text-link__label">{channels.chatLabel}</span>
+          <Icon name="arrow-up-right" />
+        </span>
+      </li>
+    )}
+  </ul>
+</address>

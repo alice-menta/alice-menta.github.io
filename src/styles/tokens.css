@@ -1,0 +1,87 @@
+:root {
+  --color-paper: #f8f5f0;
+  --color-stone: #eee6dc;
+  --color-brand-surface: #f4f4f4;
+  --color-ink: #25211f;
+  --color-muted: #5e554f;
+  --color-rust: #a03919;
+  --color-rust-deep: #7e2b13;
+  --surface-bg: var(--color-paper);
+  --target-bg: var(--color-stone);
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'DM Sans Variable', Arial, sans-serif;
+  --text-h1: clamp(2.5rem, 1.784351rem + 3.053435vw, 3.25rem);
+  --text-h2: clamp(2.125rem, 1.647901rem + 2.035623vw, 2.625rem);
+  --text-passage: clamp(2rem, 1.522901rem + 2.035623vw, 2.5rem);
+  --text-principle: clamp(1.5625rem, 1.264313rem + 1.272265vw, 1.875rem);
+  --text-contact: clamp(1.875rem, 1.755725rem + 0.508906vw, 2rem);
+  --text-h3: clamp(1.1875rem, 1.068225rem + 0.508906vw, 1.3125rem);
+  --text-lead: clamp(1.125rem, 1.065363rem + 0.254453vw, 1.1875rem);
+  --text-body: clamp(1rem, 0.940363rem + 0.254453vw, 1.0625rem);
+  --text-note: 0.875rem;
+  --text-ui: 1rem;
+
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-30: 7.5rem;
+
+  --rhythm-paragraph: var(--space-3);
+  --rhythm-heading: var(--space-4);
+  --rhythm-action: var(--space-6);
+  --header-height: 4.5rem;
+  --gutter: var(--space-3);
+  --page-margin: var(--space-5);
+  --section-pad-y: 3.5rem;
+  --footer-pad: var(--space-10);
+  --container-max: 78rem;
+  --radius-control: .25rem;
+  --ease-entrance: cubic-bezier(.22, 1, .36, 1);
+  --ease-interaction: cubic-bezier(.2, 0, .2, 1);
+}
+
+@media (width < 23.4375rem) {
+  :root { --text-h1: clamp(2.25rem, 0.795455rem + 7.272727vw, 2.5rem); }
+}
+@media (width < 22.5rem) {
+  :root { --page-margin: var(--space-4); }
+}
+@media (min-width: 48rem) {
+  :root {
+    --text-h1: clamp(3.25rem, 2.107143rem + 2.380952vw, 4.25rem);
+    --text-h2: clamp(2.625rem, 1.910714rem + 1.488095vw, 3.25rem);
+    --text-passage: clamp(2.5rem, 1.357143rem + 2.380952vw, 3.5rem);
+    --text-principle: clamp(1.875rem, 1.446429rem + 0.892857vw, 2.25rem);
+    --text-contact: clamp(2rem, 1.714286rem + 0.595238vw, 2.25rem);
+    --text-h3: clamp(1.3125rem, 1.169643rem + 0.297619vw, 1.4375rem);
+    --text-lead: clamp(1.1875rem, 1.044643rem + 0.297619vw, 1.3125rem);
+    --text-body: clamp(1.0625rem, 0.991071rem + 0.14881vw, 1.125rem);
+    --text-note: clamp(0.875rem, 0.803571rem + 0.14881vw, 0.9375rem);
+    --rhythm-paragraph: var(--space-4);
+    --rhythm-heading: var(--space-6);
+    --rhythm-action: var(--space-8);
+    --header-height: 5rem;
+    --gutter: var(--space-5);
+    --page-margin: var(--space-10);
+    --section-pad-y: 4.5rem;
+    --footer-pad: var(--space-12);
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --header-height: 6rem;
+    --gutter: var(--space-6);
+    --page-margin: var(--space-16);
+    --section-pad-y: var(--space-24);
+    --footer-pad: var(--space-16);
+  }
+}
