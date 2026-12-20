@@ -20,7 +20,7 @@ const contactHash = '#' + FRAGMENTS.contact;
 const privacyHash = '#' + FRAGMENTS.privacy;
 const emailLink = '[data-channel=email] a';
 const privacyLink = `footer a[href$="${privacyHash}"]`;
-const privacyProvider = '#privacy a[href^="https:"]';
+const privacyContact = `#privacy a[href="${contactHash}"]`;
 const educationLink = `#alice a[href="#${FRAGMENTS.education}"]`;
 const headerToggle = '[data-menu-open]';
 const menuClose = '[data-menu-close]';
@@ -246,7 +246,7 @@ for (const scripting of [false, true]) {
             await tabTo(educationLink);
             const education = '#' + FRAGMENTS.education;
             await follow('/' + education, education);
-            await tabTo(scripting ? emailLink : privacyProvider);
+            await tabTo(scripting ? emailLink : privacyContact);
             await tabTo(educationLink, true);
           }
           if (audience !== 'training') {
@@ -266,13 +266,9 @@ for (const scripting of [false, true]) {
           await tabTo(footerEntrance('training'), true);
           await tabTo(privacyLink);
           await follow('/' + privacyHash, privacyHash);
-          await tabTo(privacyProvider);
-          const privacyContact = `#privacy a[href="${contactHash}"]`;
-          await tabTo(privacyContact);
-          await tabTo(privacyProvider, true);
           await tabTo(privacyContact);
           await follow('/' + contactHash, contactHash);
-          await tabPastContacts(scripting, privacyProvider);
+          await tabPastContacts(scripting, privacyContact);
         }
         if (!scripting) {
           for (const alias of LEGACY_ALIASES) await navigate('/' + alias.slug + '/', alias.target);

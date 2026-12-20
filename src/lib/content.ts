@@ -65,15 +65,7 @@ const contactSchema = object({
   copy: object({ email: line, phone: line, emailSuccess: line, phoneSuccess: line, failure: text }),
   fallback: text, error: text,
   privacy: object({
-    title: line, items: pairs(10), providerLabel: line,
-    providerUrl: line.refine((value) => {
-      try {
-        const url = new URL(value);
-        return /^https:\/\/[^/?#@\\]+(?:[/?#]|$)/i.test(value) && url.protocol === 'https:' && !!url.hostname && !url.username && !url.password;
-      } catch {
-        return false;
-      }
-    }, 'Expected an absolute HTTPS URL without credentials'),
+    title: line, items: pairs(10),
     contactLink: line,
   }),
 });

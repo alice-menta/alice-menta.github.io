@@ -33,14 +33,14 @@ Migrare nella stessa modifica dati, schema e chiamanti. `site.yml` conserva iden
 | `contact` | `title S`, `caution T`, `channels`, `copy`, `fallback T`, `error T`, `privacy` |
 | `contact.channels` | `email S`, `phone S`, `emailLabel S`, `phoneLabel S`, `chatLabel S?`, `reply T?` |
 | `contact.copy` | `email S`, `phone S`, `emailSuccess S`, `phoneSuccess S`, `failure T` |
-| `contact.privacy` | `title S`, `items pair[1..10]`, `providerLabel S`, `providerUrl S`, `contactLink S` |
+| `contact.privacy` | `title S`, `items pair[1..10]`, `contactLink S` |
 
 ## Dati derivati
 
 - `getSiteContent()`, `getGuideContent()`, `getAudienceContent(key)` e `getContactContent()` restano lato build. `getPageSeo(page)` seleziona il documento corretto. `getAudiences()` restituisce chiave, href e `label` nell’ordine `center`, `clinic`, `training`. `getFormats()` restituisce le quattro coppie di `guide.method` con i frammenti fissi. Le mappe di [design-spec.md](design-spec.md) sono l’unica autorità sugli URL. Il CMS cambia le etichette, mai le relazioni.
 - `guide.hero.question` denomina la scelta delle attività, `site.nav.contexts` vi rimanda. `site.nav.profile` e `site.ui.profileLink` portano ad Alice, `site.nav.method` e `site.ui.methodLink` al confronto, `site.action` ai recapiti locali. `guide.profile.trainingLink` porta a `/#formazione`. Usare `site.name` e `site.role` per firma e persona, `site.brand` per Open Graph. Nessun suffisso SEO automatico. `site.ui.exampleLabel` e `site.ui.checkLabel` guidano la lettura delle tre scene. Il titolo del blocco finale è `contact.title`, la richiesta iniziale è `page.prompt`.
 - Normalizzare assente, null, vuoto e soli spazi nei campi facoltativi in `undefined`. Omettere il relativo testo, contenitore, spazio e qualsiasi elemento accessibile associato. Senza `duration` usare `guide.timing.text`, altrimenti sostituire solo la risposta, mantenendo `guide.timing.title`. La pagina iniziale mostra sempre la coppia comune. `reply` vale solo per la posta. Senza `chatLabel` niente collegamento, prefisso codificato o invito WhatsApp. Senza `legalLine` nessuna riga professionale residua. Un errore in un campo obbligatorio blocca la pubblicazione.
-- Le due stringhe sensibili sono soltanto `contact.channels.email` e `contact.channels.phone`. Salvare la seconda tra virgolette con prefisso italiano, più e spazi di lettura. Rifiutare controlli prima del trim, URI, parametri, frammenti e ritorni a capo. Per l’email accettare parte locale ASCII alfanumerica con `.`, `_`, `+` e `-`, senza punti iniziali, finali o doppi, una sola chiocciola e dominio con almeno due etichette valide. Per il telefono richiedere `+39` seguito da 6–13 cifre nazionali intervallate solo da spazi semplici, conservando eventuali zeri. Convalidare `providerUrl` tramite URL assoluto HTTPS con host, senza credenziali. Il controllo nel CMS facilita l’inserimento, la validazione di build è vincolante.
+- Le due stringhe sensibili sono soltanto `contact.channels.email` e `contact.channels.phone`. Salvare la seconda tra virgolette con prefisso italiano, più e spazi di lettura. Rifiutare controlli prima del trim, URI, parametri, frammenti e ritorni a capo. Per l’email accettare parte locale ASCII alfanumerica con `.`, `_`, `+` e `-`, senza punti iniziali, finali o doppi, una sola chiocciola e dominio con almeno due etichette valide. Per il telefono richiedere `+39` seguito da 6–13 cifre nazionali intervallate solo da spazi semplici, conservando eventuali zeri. Il controllo nel CMS facilita l’inserimento, la validazione di build è vincolante.
 - Rifiutare recapiti e URI di contatto nelle altre stringhe, inclusi alt, titoli SEO, percorso media, nota legale, URL del fornitore e stati di errore. Verificare anche la resa finale di ogni file. Passare al renderer pubblico solo i campi consentiti e i valori codificati secondo la [specifica dei recapiti](design-spec.md#recapiti). Nessuna serializzazione indiscriminata di `channels`, neppure in test pubblici o dati strutturati.
 - Tutto il testo del sito, inclusi nomi accessibili, testo dei comandi, fallback, stati di copia, metadati e link di riserva, viene dai sei moduli. Frecce e simboli sono decorativi. Non costruire frasi per concatenazione. Suggerimenti editoriali indicativi di 65 caratteri per H1, 25 per azione, 60 per titolo SEO, 155 per descrizione. Verificare anche valori più lunghi.
 
@@ -287,7 +287,5 @@ content:
         fields:
           - {name: title, label: Titolo, type: string, required: true}
           - {name: items, label: Paragrafi, component: pair, required: true, list: {min: 1, max: 10}}
-          - {name: providerLabel, label: Link al fornitore, type: string, required: true}
-          - {name: providerUrl, label: URL informativa del fornitore, type: string, required: true, pattern: '^https://.+'}
           - {name: contactLink, label: Link ai recapiti per richieste sui dati, type: string, required: true}
 ```

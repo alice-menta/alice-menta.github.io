@@ -208,7 +208,7 @@ Testo reale selezionabile, nessun canvas, immagine del testo, CSS invertito, spa
 
 Grafo JSON-LD a campi espliciti, serializzazione sicura già presente. `Person` con `@id` e `url` assoluti a `/#alice`, `name`, `jobTitle` e ritratto ottimizzato. Solo in guida quattro `Service` dai contenuti visibili del confronto, `@id` e `url` assoluti con relativo hash, `name` e `serviceType` dal titolo, `description` dal testo, `provider` riferito alla persona. Eliminare dai tipi, dalla generazione e dai test positivi `email`, `telephone` e ogni `contactPoint`. Nessun recapito nemmeno codificato nel grafo. Niente voti, prezzi, indirizzi, dati clinici o qualifiche dedotte.
 
-Nessun cookie applicativo o analytics. La nota sul [trattamento degli IP di GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) descrive l’hosting. Far completare l’informativa sulla gestione effettiva delle richieste prima di pubblicare.
+Nessun cookie applicativo o analytics. La nota privacy non menziona l’hosting: il sito non raccoglie dati personali attraverso le pagine. Far completare l’informativa sulla gestione effettiva delle richieste prima di pubblicare.
 
 ## Accessibilità e prestazioni
 

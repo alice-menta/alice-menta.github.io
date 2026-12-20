@@ -19,13 +19,11 @@ privacy:
   title: Privacy e contatti
   items:
     - title: Quando visiti il sito
-      text: Questo sito non usa strumenti di tracciamento. GitHub Pages ospita il sito e registra l’indirizzo IP di chi lo visita per motivi di sicurezza.
+      text: Questo sito non usa cookie né strumenti di tracciamento e non raccoglie dati personali attraverso le sue pagine.
     - title: Quando mi scrivi o mi chiami
       text: Uso le informazioni che mi comunichi per rispondere alla tua richiesta. Per ricontattarti mi serve un tuo recapito.
     - title: Le applicazioni che usi
       text: Quando scegli un recapito, si apre l’applicazione che usi per scrivere o chiamare. A questi servizi si applicano le rispettive informative sulla privacy.
     - title: Le richieste sui tuoi dati
       text: Per informazioni sull’uso dei tuoi dati o per chiederne la rettifica o la cancellazione puoi scrivermi ai recapiti indicati in questa pagina.
-  providerLabel: Leggi l’informativa di GitHub
-  providerUrl: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
   contactLink: Vai ai recapiti di Alice

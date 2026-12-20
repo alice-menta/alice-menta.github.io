@@ -220,6 +220,4 @@ content:
         fields:
           - {name: title, label: Titolo, type: string, required: true}
           - {name: items, label: Paragrafi, component: pair, required: true, list: {min: 1, max: 10}}
-          - {name: providerLabel, label: Link al fornitore, type: string, required: true}
-          - {name: providerUrl, label: URL informativa del fornitore, type: string, required: true, pattern: '^https://.+'}
           - {name: contactLink, label: Link ai recapiti per richieste sui dati, type: string, required: true}
