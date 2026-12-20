@@ -70,9 +70,9 @@
   inline-size: min(100% - var(--page-margin) * 2, var(--container-max));
   margin-inline: auto;
 }
-.surface-paper { --surface-bg: var(--color-paper); --target-bg: var(--color-stone); }
-.surface-stone { --surface-bg: var(--color-stone); --target-bg: var(--color-paper); }
-.surface-brand { --surface-bg: var(--color-brand-surface); --target-bg: var(--color-stone); }
+.surface-paper { --surface-bg: var(--color-paper); }
+.surface-stone { --surface-bg: var(--color-stone); }
+.surface-brand { --surface-bg: var(--color-brand-surface); }
 .surface-paper, .surface-stone, .surface-brand { background: var(--surface-bg); }
 .section { padding-block: var(--section-pad-y); }
 .section--hero { padding-block: var(--space-6) var(--section-pad-y); }

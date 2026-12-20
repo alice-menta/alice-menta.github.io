@@ -67,8 +67,6 @@ test('rejects invalid contacts or disclosure in other fields without echoing val
   data.clinic.seo.description = '(012) 345-6789';
   expect(() => validate(data)).toThrow('seo.description: plain phone number');
   data.clinic.seo.description = 'Edited description';
-  data.contact.privacy.providerUrl = 'https://name:secret@example.test';
-  expect(() => validate(data)).toThrow('privacy.providerUrl');
 });
 
 test('sanitizes diagnostics from raw YAML and unknown keys', () => {

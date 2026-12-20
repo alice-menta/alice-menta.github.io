@@ -1,7 +1,7 @@
 import { getFormats, getPageSeo, getSiteContent, type GuideContent, type SiteContent } from './content';
 import { FRAGMENTS, SITE_ORIGIN, getAbsoluteUrl, getCanonicalUrl, guideFragment, type PageKey } from './routes';
 
-export const THEME_COLOR = '#F8F5F0' as const;
+export const THEME_COLOR = '#F5FBF9' as const;
 const PERSON_FRAGMENT = guideFragment(FRAGMENTS.profile);
 
 export interface ResolvedMetadataAssets {
