@@ -43,7 +43,7 @@ const siteSchema = object({
   action: line,
   ui: object({
     skip: line, primary: line, secondary: line, open: line, close: line, back: line, returnHome: line,
-    readMore: line, exampleLabel: line, checkLabel: line, phaseMore: line, allProjects: line,
+    readMore: line, exampleLabel: line, checkLabel: line, allProjects: line,
     kinds: object({ corso: line, laboratorio: line, progetto: line, collaborazione: line, approfondimento: line }),
   }),
   legalLine: optional(line),
@@ -84,7 +84,7 @@ const guidaSchema = object({
   ream: object({ title: line, intro: text, items: z.array(letterItem).min(1).max(6) }),
   phases: object({
     title: line, intro: text,
-    items: z.array(object({ letter: line, title: line, summary: text, details: paragraphs })).length(5),
+    items: z.array(letterItem).length(5),
   }),
   levels: steps,
   convictions: topics,

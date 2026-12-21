@@ -63,14 +63,15 @@ test.each(AREA_KEYS)('area %s: intro, topics and aim in order', async (page) => 
   expect(html.includes('data-theme="guida"')).toBe(page === 'training');
 });
 
-test('guida: own theme, logo or written mark, four-letter tiles, five phase disclosures and the method sections', async () => {
+test('guida: own theme, logo or written mark, four-letter tiles, five static phases and the method sections', async () => {
   const guida = content.getGuidaContent();
   const html = await render(Guida);
   expectStructure(html, [FRAGMENTS.ream, FRAGMENTS.phases]);
-  expect(html.match(/<details\b/g)).toHaveLength(5);
-  expect(html.match(/<summary\b/g)).toHaveLength(5);
+  // Phases are static text: no disclosure to open.
+  expect(html).not.toMatch(/<(details|summary)\b/);
+  expect(html.match(/class="phase"/g)).toHaveLength(5);
+  for (const phase of guida.phases.items) expect(html).toContain(phase.text);
   expect(html.match(/class="ream-tile"/g)?.length ?? 0).toBe(guida.ream.items.length);
-  expect(html).toContain(content.getSiteContent().ui.phaseMore);
   expect(html).toContain(guida.mark.logo ? 'data-photo-slot="mark"' : 'guida-mark__word');
   for (const id of ['origin-title', 'levels-title', 'convictions-title']) expect(html).toContain(`id="${id}"`);
   expect(html.match(/class="steps-item"/g)?.length ?? 0).toBe(guida.levels.items.length);

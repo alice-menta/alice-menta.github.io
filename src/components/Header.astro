@@ -32,8 +32,8 @@ const isCurrent = (key: string) => key === page;
   </div>
   <dialog class="surface-brand site-menu" id="site-menu" aria-label={site.ui.primary} data-menu-dialog>
     <div class="container menu-content">
-      <button class="command" type="button" data-menu-close autofocus>
-        <span>{site.ui.close}</span><Icon name="close" />
+      <button class="command menu-close" type="button" data-menu-close autofocus>
+        <span class="menu-toggle__label">{site.ui.close}</span><Icon name="close" />
       </button>
       <nav aria-label={site.ui.primary}>
         <ul class="plain-list">
@@ -74,18 +74,15 @@ const isCurrent = (key: string) => key === page;
   @media (width < 80rem) {
     .site-header[data-menu-enhanced] .header-nav { display: none; }
   }
-  .menu-toggle { padding-inline: .625rem; }
-  .menu-toggle__label { min-inline-size: 0; }
-  /* Keep the toggle label accessible on narrow phones. */
-  @media (width < 27rem) {
-    .menu-toggle__label {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
+  /* Open and close show only their icon; the label stays as their accessible name. */
+  .menu-toggle, .menu-close { inline-size: 2.75rem; padding: 0; }
+  .menu-toggle__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   @media (width < 22.5rem) {
     .brand-link { inline-size: 3rem; min-block-size: 2.75rem; align-content: center; }

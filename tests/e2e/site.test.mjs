@@ -251,7 +251,7 @@ test('puts the hero and its action alone on the first screen at 1440x900', async
   }
 });
 
-test('keeps the enhanced header on one row at all reviewed mobile widths', async () => {
+test('keeps the enhanced header on one row, with an icon-only menu toggle, at all reviewed mobile widths', async () => {
   await viewport(375, 812);
   await navigate('/');
   await page.evaluate('document.fonts.ready.then(() => true)');
@@ -269,15 +269,11 @@ test('keeps the enhanced header on one row at all reviewed mobile widths', async
         iconOnly: label.width === 1,
       };
     })()`);
-    assert.deepEqual(layout, { oneRow: true, fits: true, iconOnly: width < 432 }, `Header at ${width}px`);
+    assert.deepEqual(layout, { oneRow: true, fits: true, iconOnly: true }, `Header at ${width}px`);
   }
-  const canWrap = await page.evaluate(`(() => {
-    const label = document.querySelector('.menu-toggle__label');
-    const height = label.getBoundingClientRect().height;
-    label.textContent = 'Apri il menu di navigazione per scegliere un percorso '.repeat(3);
-    return label.getBoundingClientRect().height > height && document.documentElement.scrollWidth <= innerWidth;
-  })()`);
-  assert.equal(canWrap, true);
+  // The toggle shows only its icon at every width but keeps its label as the accessible name.
+  const named = await page.evaluate(`document.querySelector('.menu-toggle__label').textContent.trim().length > 0`);
+  assert.equal(named, true);
 });
 
 test('keeps only the two legacy redirects and rewrites nothing else', async () => {
@@ -447,7 +443,8 @@ test('wraps long link labels without clipping, including in forced colors', asyn
         overflow: document.documentElement.scrollWidth > innerWidth,
       };
     })()`);
-    assert.deepEqual(linkStyle, { multi: true, lines: 'underline', focus: '3px', overflow: false });
+    // Links outside the current menu item, email and phone carry no underline, in forced colors too.
+    assert.deepEqual(linkStyle, { multi: true, lines: 'none', focus: '3px', overflow: false });
   } finally {
     await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   }

@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import type { ContactContent } from '../lib/content';
 
 type Channels = Pick<ContactContent['channels'], 'emailLabel' | 'phoneLabel' | 'chatLabel' | 'reply'>;
@@ -23,7 +24,9 @@ const rows = [
           <span id={`contact-${row.key}-value`} class="text-link__label"></span>
         </span>
         {row.key === 'email' && channels.reply && <p id="contact-reply" class="t-note">{channels.reply}</p>}
-        <button type="button" class="command" data-copy data-success={row.success} data-failure={copy.failure}>{row.copy}</button>
+        <button type="button" class="command copy-button" aria-label={row.copy} data-tooltip={row.copy} data-copy data-success={row.success} data-failure={copy.failure}>
+          <Icon name="copy" />
+        </button>
       </li>
     ))}
     {channels.chatLabel && (
