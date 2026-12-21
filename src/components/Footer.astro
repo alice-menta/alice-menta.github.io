@@ -1,28 +1,45 @@
 ---
 import TextLink from './TextLink.astro';
-import { getAudiences, getSiteContent } from '../lib/content';
-import { FRAGMENTS, guideFragment, localFragment, type PageKey } from '../lib/routes';
+import {
+  getAreas, getAudiences, getPageLabel, getProjectsPageContent, getSiteContent, hasProjects,
+} from '../lib/content';
+import { FRAGMENTS, getPageFragmentPath, getPagePath, type PageKey } from '../lib/routes';
 
 interface Props { page: PageKey }
 const { page } = Astro.props;
 const site = getSiteContent();
-const privacyHref = page === 'guide' ? localFragment(FRAGMENTS.privacy) : guideFragment(FRAGMENTS.privacy);
+const link = (key: PageKey) => ({ key, href: getPagePath(key), label: getPageLabel(key) });
+const groups = [
+  { title: site.nav.areas, links: getAreas().map(({ key, href, label }) => ({ key, href, label })) },
+  { title: site.nav.audiences, links: getAudiences().map(({ key, href, label }) => ({ key, href, label })) },
+  {
+    title: getPageLabel('guida'),
+    links: [link('guida'), ...(hasProjects() ? [{ ...link('projects'), label: getProjectsPageContent().label }] : [])],
+  },
+  { title: site.name, links: [link('home'), link('profile'), link('contact')] },
+];
+const privacyHref = getPageFragmentPath('contact', FRAGMENTS.privacy);
 ---
 <footer class="surface-paper">
   <div class="container grid footer-grid">
-    <div class="col-t-1-4 col-d-1-4">
+    <div class="footer-identity col-t-1-8 col-d-1-4">
       <p class="footer-name">{site.name}</p>
       <p class="t-note">{site.role}</p>
       {site.legalLine && <p class="t-note">{site.legalLine}</p>}
     </div>
-    <nav class="col-t-5-8 col-d-5-8" aria-label={site.ui.secondary}>
-      <ul class="plain-list footer-links">
-        {getAudiences().map(({ key, href, label }) => <li><TextLink {href} {label} current={key === page} /></li>)}
-      </ul>
+    <nav class="footer-groups col-t-1-8 col-d-5-12" aria-label={site.ui.secondary}>
+      {groups.map(({ title, links }) => (
+        <div class="footer-group">
+          <h3 class="footer-heading">{title}</h3>
+          <ul class="plain-list footer-links">
+            {links.map(({ key, href, label }) => <li><TextLink {href} {label} current={key === page} /></li>)}
+          </ul>
+        </div>
+      ))}
     </nav>
-    <ul class="plain-list footer-links col-d-9-12">
-      <li><TextLink href={privacyHref} label={site.nav.privacy} icon={page === 'guide' ? 'arrow-up' : 'arrow-right'} /></li>
-      <li><TextLink href={localFragment(FRAGMENTS.top)} label={site.ui.back} icon="arrow-up" /></li>
+    <ul class="plain-list footer-links footer-utility col-t-1-8 col-d-1-12">
+      <li><TextLink href={privacyHref} label={site.nav.privacy} current={false} /></li>
+      <li><TextLink href={`#${FRAGMENTS.top}`} label={site.ui.back} icon="none" /></li>
     </ul>
   </div>
 </footer>
@@ -30,5 +47,8 @@ const privacyHref = page === 'guide' ? localFragment(FRAGMENTS.privacy) : guideF
   footer { padding-block: var(--footer-pad); }
   .footer-grid { row-gap: var(--space-8); }
   .footer-name { font-weight: 600; }
-  .footer-links { display: grid; justify-items: start; gap: var(--space-2); }
+  .footer-groups { display: grid; gap: var(--space-8) var(--gutter); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); align-items: start; }
+  .footer-heading { font: 600 var(--text-note)/1.5 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--color-muted); margin-block-end: var(--space-2); }
+  .footer-links { display: grid; justify-items: start; gap: var(--space-1); }
+  .footer-utility { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); }
 </style>

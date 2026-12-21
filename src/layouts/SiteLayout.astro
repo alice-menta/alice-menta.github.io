@@ -4,27 +4,33 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TextLink from '../components/TextLink.astro';
 import ContactSection from '../components/ContactSection.astro';
-import PrivacyNote from '../components/PrivacyNote.astro';
 import { getPagePrompt, getSiteContent } from '../lib/content';
 import { FRAGMENTS, localFragment, type PageKey } from '../lib/routes';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/layout.css';
+import '../styles/sections.css';
+import '../styles/guida.css';
 import '../styles/motion.css';
 
-interface Props { page: PageKey }
-const { page } = Astro.props;
+interface Props {
+  page: PageKey;
+  /** Pages outside the page keys (project entries) bring their own SEO, path and closing prompt. */
+  seo?: { title: string; description: string };
+  path?: string;
+  prompt?: string;
+}
+const { page, seo, path, prompt = getPagePrompt(page) } = Astro.props;
 ---
 <!doctype html>
 <html lang="it">
-  <Head {page} />
+  <Head {page} {seo} {path} />
   <body id={FRAGMENTS.top} tabindex="-1" data-type="service">
-    <TextLink class="skip-link" href={localFragment(FRAGMENTS.main)} label={getSiteContent().ui.skip} icon="arrow-down" />
+    <TextLink class="skip-link" href={localFragment(FRAGMENTS.main)} label={getSiteContent().ui.skip} icon="none" />
     <Header {page} />
     <main id={FRAGMENTS.main} tabindex="-1">
       <slot />
-      <ContactSection prompt={getPagePrompt(page)} />
-      {page === 'guide' && <PrivacyNote />}
+      {prompt && <ContactSection {prompt} />}
     </main>
     <Footer {page} />
     <script>

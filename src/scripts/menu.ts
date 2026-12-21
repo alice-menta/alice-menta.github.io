@@ -7,7 +7,7 @@ export function initMobileMenu(): void {
   if (!header || !openButton || !dialog || !closeButton ||
       typeof dialog.showModal !== 'function' || typeof dialog.close !== 'function') return;
 
-  const desktop = window.matchMedia('(min-width: 48rem)');
+  const desktop = window.matchMedia('(min-width: 80rem)');
   if (typeof desktop?.addEventListener !== 'function') return;
   let previousOverflow = '';
 

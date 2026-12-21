@@ -17,8 +17,7 @@ export function getMaskableIconPath(size: (typeof MASKABLE_ICON_SIZES)[number]) 
   return `/icon-${size}.png`;
 }
 
-export type PhotoSlot = 'logo' | 'portrait' | 'reception' | 'lecture' | 'arch' |
-  'consultation' | 'workshop' | 'office' | 'conversation';
+export type PhotoSlot = 'logo' | 'mark' | 'hero' | 'feature' | 'portrait' | 'card' | 'tile' | 'wide';
 export type PhotoPriority = 'hero' | 'logo' | 'lazy';
 
 export interface MediaContext {
@@ -54,54 +53,61 @@ const GRID = {
 
 const fixed = (cap: number): SlotSize => ({ cap });
 
+/**
+ * Generic layout slots. `hero` fills the first screen beside the text, `feature` is the photo next to a text
+ * section, `portrait` the taller person photo, `card` and `tile` the photo of a three- or four-up link card,
+ * `wide` a full-width band.
+ */
 export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
   logo: {
     priority: 'logo', widths: [64, 76, 88, 128, 152, 176],
     sizes: { mobile: fixed(64), tablet: fixed(76), desktop: fixed(88) },
   },
-  conversation: {
-    priority: 'hero',
-    sizes: { mobile: { span: 4, cap: 612 }, tablet: { span: 8, cap: 612 }, desktop: { span: 6, cap: 612 } },
+  mark: {
+    priority: 'lazy', widths: [160, 240, 320, 480],
+    sizes: { mobile: fixed(200), tablet: fixed(240), desktop: fixed(240) },
+  },
+  hero: {
+    priority: 'hero', crop: true,
+    sizes: {
+      mobile: { span: 4, aspect: 4 / 3, position: '50% 35%' },
+      tablet: { span: 8, aspect: 3 / 2, position: '50% 35%' },
+      desktop: { span: 6, aspect: 7 / 8, position: '50% 35%' },
+    },
+  },
+  feature: {
+    priority: 'lazy', crop: true,
+    sizes: {
+      mobile: { span: 4, aspect: 4 / 3, position: '50% 40%' },
+      tablet: { span: 8, aspect: 3 / 2, position: '50% 40%' },
+      desktop: { span: 5, aspect: 4 / 5, position: '50% 40%' },
+    },
   },
   portrait: {
     priority: 'lazy', crop: true,
     sizes: {
       mobile: { span: 4, aspect: 5 / 4, position: '51% 42%' },
       tablet: { span: 8, aspect: 3 / 2, position: '51% 42%' },
-      desktop: { span: 6, aspect: 7 / 8, position: '51% 42%' },
+      desktop: { span: 5, aspect: 4 / 5, position: '51% 42%' },
     },
   },
-  arch: {
-    priority: 'hero', crop: true,
+  card: {
+    priority: 'lazy', crop: true, widths: [320, 480, 640, 768],
     sizes: {
-      mobile: { span: 4, aspect: 4 / 3, position: '64% 0%' },
-      tablet: { span: 8, aspect: 2, position: '60% 0%' },
-      desktop: { span: 5, aspect: 4 / 5, position: '72% 45%' },
+      mobile: { span: 4, aspect: 4 / 3 }, tablet: { span: 4, aspect: 4 / 3 }, desktop: { span: 4, aspect: 4 / 3 },
     },
   },
-  reception: {
+  tile: {
+    priority: 'lazy', crop: true, widths: [320, 480, 640, 768],
+    sizes: {
+      mobile: { span: 4, aspect: 4 / 3 }, tablet: { span: 4, aspect: 4 / 3 }, desktop: { span: 3, aspect: 4 / 3 },
+    },
+  },
+  wide: {
     priority: 'lazy', crop: true,
     sizes: {
-      mobile: { span: 4, aspect: 3 / 2, position: '60% 70%' },
-      tablet: { span: 3, aspect: 4 / 5, position: '60% 100%' },
-      desktop: { span: 5, cap: 420, aspect: 4 / 5, position: '60% 100%' },
+      mobile: { span: 4, aspect: 3 / 2 }, tablet: { span: 8, aspect: 16 / 9 }, desktop: { span: 12, aspect: 21 / 9 },
     },
-  },
-  office: {
-    priority: 'hero',
-    sizes: { mobile: { span: 4, cap: 416 }, tablet: { span: 8, cap: 416 }, desktop: { span: 4, cap: 416 } },
-  },
-  consultation: {
-    priority: 'lazy',
-    sizes: { mobile: { span: 4, cap: 400 }, tablet: { span: 4, cap: 400 }, desktop: { span: 4, cap: 400 } },
-  },
-  lecture: {
-    priority: 'hero',
-    sizes: { mobile: { span: 4, cap: 520 }, tablet: { span: 8, cap: 520 }, desktop: { span: 6, cap: 612 } },
-  },
-  workshop: {
-    priority: 'lazy', widths: [168, 180, 224, 336, 360, 448],
-    sizes: { mobile: { span: 4, cap: 168 }, tablet: { span: 3, cap: 180 }, desktop: { span: 4, cap: 224 } },
   },
 };
 
@@ -381,7 +387,7 @@ export async function generateSocialCoverBuffer(
 
 export async function generateOptimizedPortrait(
   photo: PhotoData,
-  context: MediaContext = { document: 'src/content/guide.yml', field: 'profile.image' }
+  context: MediaContext = { document: 'src/content/profile.yml', field: 'story.image' }
 ): Promise<{ src: string; width: number; height: number }> {
   const metadata = await resolveMediaAsset(photo.src, context);
   const targetWidth = Math.min(metadata.width, 960);

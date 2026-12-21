@@ -1,0 +1,24 @@
+---
+import PageHero from '../components/sections/PageHero.astro';
+import Section from '../components/sections/Section.astro';
+import TextLink from '../components/TextLink.astro';
+import { contentFile, getProject, getSiteContent } from '../lib/content';
+import { FRAGMENTS, getPagePath, localFragment } from '../lib/routes';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const project = getProject(slug)!;
+const { ui } = getSiteContent();
+---
+<PageHero
+  eyebrow={[ui.kinds[project.kind], project.status].filter(Boolean).join(' · ')}
+  title={project.title} intro={project.summary}
+  action={{ href: localFragment(FRAGMENTS.contact), label: getSiteContent().action }}
+  image={project.image} context={{ document: contentFile(`progetti/${slug}`), field: 'image' }}
+/>
+<Section class="project-body">
+  <div class="stack prose col-d-1-8">
+    {project.body.map((paragraph) => <p>{paragraph}</p>)}
+    <TextLink href={getPagePath('projects')} label={ui.allProjects} />
+  </div>
+</Section>

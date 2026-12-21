@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { PAGE_KEYS, getPagePath } from './src/lib/routes.ts';
+import { PAGE_KEYS, PAGE_SLUGS, getPagePath } from './src/lib/routes.ts';
 import { pruneUnusedDistMedia } from './src/lib/dist-media.ts';
 
 export function getSiteUrl(value = process.env.SITE_URL ?? 'https://www.alicementabeautyconsultant.com') {
@@ -14,6 +14,7 @@ export function getSiteUrl(value = process.env.SITE_URL ?? 'https://www.alicemen
 }
 
 const canonicalPaths = new Set(PAGE_KEYS.map(getPagePath));
+const isCanonicalPath = (pathname) => canonicalPaths.has(pathname) || pathname.startsWith('/' + PAGE_SLUGS.projects + '/');
 
 const pruneUnusedMediaIntegration = {
   name: 'prune-unused-dist-media',
@@ -35,7 +36,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => canonicalPaths.has(new URL(page).pathname),
+      filter: (page) => isCanonicalPath(new URL(page).pathname),
     }),
     pruneUnusedMediaIntegration,
   ],

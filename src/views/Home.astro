@@ -1,0 +1,55 @@
+---
+import GuidaBand from '../components/guida/GuidaBand.astro';
+import CardsSection from '../components/sections/CardsSection.astro';
+import Facts from '../components/sections/Facts.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import PairGrid from '../components/sections/PairGrid.astro';
+import Statement from '../components/sections/Statement.astro';
+import TextBlock from '../components/sections/TextBlock.astro';
+import TextLink from '../components/TextLink.astro';
+import { areaCards, audienceCards, projectCards } from '../lib/cards';
+import { contentFile, getHomeContent, getLatestProjects, getSiteContent, hasProjects } from '../lib/content';
+import { FRAGMENTS, getPagePath, localFragment } from '../lib/routes';
+
+const home = getHomeContent();
+const { ui, nav, action } = getSiteContent();
+const document = contentFile('home');
+const projects = hasProjects() && home.projects ? getLatestProjects(3) : [];
+---
+<PageHero
+  eyebrow={home.hero.eyebrow}
+  title={home.hero.title}
+  intro={home.hero.intro}
+  image={home.hero.image}
+  context={{ document, field: 'hero.image' }}
+  action={{ href: localFragment(FRAGMENTS.contact), label: action }}
+  secondary={{ href: localFragment(FRAGMENTS.areas), label: nav.areas }}
+/>
+<Statement text={home.principle.text} note={home.principle.note} />
+<CardsSection
+  name="areas-title" id={FRAGMENTS.areas} title={home.areas.title} intro={home.areas.intro}
+  imageSlot="tile" columns={4} more={ui.readMore} items={areaCards()}
+/>
+<PairGrid name="thread-title" title={home.thread.title} items={home.thread.items} />
+<GuidaBand />
+<CardsSection
+  name="audiences-title" id={FRAGMENTS.audiences} title={home.audiences.title} intro={home.audiences.intro}
+  more={ui.readMore} items={audienceCards()}
+/>
+<TextBlock
+  name="experience-title"
+  title={home.experience.title}
+  paragraphs={home.experience.paragraphs}
+  image={home.experience.image}
+  context={{ document, field: 'experience.image' }}
+  imageSlot="portrait"
+>
+  <TextLink href={getPagePath('profile')} label={home.experience.action} />
+  <Fragment slot="after"><Facts items={home.experience.facts} /></Fragment>
+</TextBlock>
+{projects.length > 0 && home.projects && (
+  <CardsSection
+    name="projects-title" id={FRAGMENTS.projects} title={home.projects.title} intro={home.projects.intro}
+    more={ui.readMore} items={projectCards(projects)} action={{ href: getPagePath('projects'), label: ui.allProjects }}
+  />
+)}

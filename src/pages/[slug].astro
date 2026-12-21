@@ -1,22 +1,38 @@
 ---
 import LegacyAliasPage from '../components/LegacyAlias.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import Center from '../views/Center.astro';
-import Clinic from '../views/Clinic.astro';
-import Training from '../views/Training.astro';
-import { AUDIENCE_KEYS, AUDIENCE_SLUGS, LEGACY_ALIASES, type AudienceKey, type LegacyAlias } from '../lib/routes';
+import Area from '../views/Area.astro';
+import Audience from '../views/Audience.astro';
+import Contact from '../views/Contact.astro';
+import Guida from '../views/Guida.astro';
+import Profile from '../views/Profile.astro';
+import {
+  AREA_KEYS, AUDIENCE_KEYS, LEGACY_ALIASES, PAGE_SLUGS,
+  type AreaKey, type AudienceKey, type LegacyAlias,
+} from '../lib/routes';
 
 export function getStaticPaths() {
+  const pages = [...AREA_KEYS, ...AUDIENCE_KEYS, 'profile', 'guida', 'contact'] as const;
   return [
-    ...AUDIENCE_KEYS.map((page) => ({ params: { slug: AUDIENCE_SLUGS[page] }, props: { page } })),
+    ...pages.map((page) => ({ params: { slug: PAGE_SLUGS[page] }, props: { page } })),
     ...LEGACY_ALIASES.map((alias) => ({ params: { slug: alias.slug }, props: { alias } })),
   ];
 }
 
-type Props = { page: AudienceKey } | { alias: LegacyAlias };
+type Props = { page: AreaKey | AudienceKey | 'profile' | 'guida' | 'contact' } | { alias: LegacyAlias };
 const props = Astro.props;
-const View = 'page' in props ? { center: Center, clinic: Clinic, training: Training }[props.page] : null;
+const page = 'page' in props ? props.page : undefined;
+const isArea = (AREA_KEYS as readonly string[]).includes(page ?? '');
+const isAudience = (AUDIENCE_KEYS as readonly string[]).includes(page ?? '');
 ---
 {'alias' in props
   ? <LegacyAliasPage alias={props.alias} />
-  : View && <SiteLayout page={props.page}><View /></SiteLayout>}
+  : (
+    <SiteLayout page={props.page}>
+      {isArea && <Area page={props.page as AreaKey} />}
+      {isAudience && <Audience page={props.page as AudienceKey} />}
+      {props.page === 'profile' && <Profile />}
+      {props.page === 'guida' && <Guida />}
+      {props.page === 'contact' && <Contact />}
+    </SiteLayout>
+  )}

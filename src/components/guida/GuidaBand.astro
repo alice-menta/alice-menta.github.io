@@ -1,0 +1,19 @@
+---
+import GuidaMark from './GuidaMark.astro';
+import TextLink from '../TextLink.astro';
+import { getGuidaContent, getHomeContent } from '../../lib/content';
+import { getPagePath } from '../../lib/routes';
+
+const { guida } = getHomeContent();
+const { mark } = getGuidaContent();
+---
+<section class="section guida-band" data-theme="guida" aria-labelledby="guida-band-title">
+  <div class="container grid">
+    <div class="col-d-1-5"><GuidaMark {mark} size="large" decorative /></div>
+    <div class="stack prose col-d-7-12">
+      <h2 class="target-heading" id="guida-band-title">{guida.title}</h2>
+      <p class="t-lead">{guida.text}</p>
+      <TextLink href={getPagePath('guida')} label={guida.action} />
+    </div>
+  </div>
+</section>

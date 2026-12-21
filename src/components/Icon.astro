@@ -1,9 +1,6 @@
 ---
 export type IconName =
   | 'arrow-right'
-  | 'arrow-up-right'
-  | 'arrow-down'
-  | 'arrow-up'
   | 'menu'
   | 'close';
 
@@ -34,24 +31,6 @@ const { name, class: className = '', ...rest } = Astro.props;
     <>
       <path d="M3.5 10H16.5" />
       <path d="M11.5 5L16.5 10L11.5 15" />
-    </>
-  )}
-  {name === 'arrow-up-right' && (
-    <>
-      <path d="M5.5 14.5L14.5 5.5" />
-      <path d="M7.5 5.5H14.5V12.5" />
-    </>
-  )}
-  {name === 'arrow-down' && (
-    <>
-      <path d="M10 3.5V16.5" />
-      <path d="M5 11.5L10 16.5L15 11.5" />
-    </>
-  )}
-  {name === 'arrow-up' && (
-    <>
-      <path d="M10 16.5V3.5" />
-      <path d="M5 8.5L10 3.5L15 8.5" />
     </>
   )}
   {name === 'menu' && (

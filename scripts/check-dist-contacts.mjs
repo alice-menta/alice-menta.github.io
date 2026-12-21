@@ -6,13 +6,14 @@ import { PAGE_KEYS, LEGACY_ALIASES, getPagePath } from '../src/lib/routes.ts';
 import { contactRules, findContactLeak } from '../src/lib/contact-leaks.mjs';
 
 const requiredFiles = [
-  ...PAGE_KEYS.map((key) => getPagePath(key).slice(1) + 'index.html'),
+  // The projects index is only built while the collection has entries.
+  ...PAGE_KEYS.filter((key) => key !== 'projects').map((key) => (getPagePath(key) === '/' ? '' : getPagePath(key).slice(1)) + 'index.html'),
   ...LEGACY_ALIASES.map(({ slug }) => slug + '/index.html'),
   'robots.txt', 'sitemap-index.xml', 'favicon.png',
 ];
 const sourceName = /(?:\.(?:map|astro|tsx?|jsx|svelte|vue|ya?ml)(?:\.(?:br|gz|zst))?$|^\.(?:git|env)(?:\.|$)|^package(?:-lock)?\.json$)/i;
 const decoders = { '.gz': gunzipSync, '.br': brotliDecompressSync, '.zst': zstdDecompressSync };
-const copiedSource = /(?:^|\/)(?:_source|src|content)(?:\/|$)|(?:^|\/)(?:site|guide|center|clinic|training|contact)\.json$/i;
+const copiedSource = /(?:^|\/)(?:_source|src|content)(?:\/|$)|(?:^|\/)(?:site|guide|home|profile|consulting|people|training|guida|onsite|contact|center|clinic|academy|projects)\.json$/i;
 const archives = /\.(?:zip|tar|7z|rar|bz2|xz|zlib|deflate|tgz)$/i;
 
 class ScanError extends Error {}

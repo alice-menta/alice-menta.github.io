@@ -1,0 +1,42 @@
+label: Affiancamento
+summary: Vengo nella tua struttura per osservare il lavoro, applicare gli strumenti e verificare i progressi. Dalla teoria alla pratica.
+seo:
+  title: Affiancamento in struttura | Alice Menta
+  description: Osservo il lavoro quotidiano del tuo team, applico gli strumenti, verifico procedure e indicatori. Per trasformare le conoscenze in pratica.
+prompt: Dimmi che cosa è stato condiviso in aula o in consulenza e dove fate fatica a metterlo in pratica.
+hero:
+  eyebrow: Affiancamento e applicazione pratica
+  title: Dalla teoria alla pratica, nella tua struttura
+  intro: Non voglio che il mio lavoro venga percepito come una formazione che termina quando finisce il corso. Accompagno la struttura nell’applicazione concreta di ciò che viene condiviso.
+  image:
+    src: /media/reception.jpg
+    alt: Il banco di accoglienza e la parete con nicchie ad arco all’ingresso del centro.
+intro:
+  title: Quando le conoscenze diventano comportamenti
+  paragraphs:
+    - Spesso in aula tutto è chiaro, poi nel lavoro di ogni giorno qualcosa si perde. L’affiancamento serve a colmare questo passaggio.
+    - Sono nella struttura con te e con il team. Osservo come si lavora, applichiamo gli strumenti e verifichiamo che cosa cambia.
+topics:
+  title: Che cosa può comprendere
+  groups:
+    - items:
+        - Osservazione del lavoro quotidiano.
+        - Analisi delle modalità operative.
+        - Applicazione degli strumenti.
+        - Verifica delle procedure.
+        - Supporto alla titolare e al team.
+        - Monitoraggio degli indicatori.
+        - Verifica dei progressi e individuazione di nuove aree di miglioramento.
+approach:
+  title: Come procede
+  items:
+    - title: Osservo
+      text: Guardo il lavoro quotidiano e le modalità operative del team.
+    - title: Applichiamo
+      text: Mettiamo in pratica gli strumenti condivisi e verifichiamo le procedure.
+    - title: Verifichiamo
+      text: Monitoriamo gli indicatori, controlliamo i progressi e individuiamo nuove aree di miglioramento.
+aim:
+  title: L’obiettivo
+  text: Far sì che ciò che è stato condiviso diventi comportamento concreto, sostenuto dalla titolare e dal team.
+statement: Dalla teoria alla pratica.

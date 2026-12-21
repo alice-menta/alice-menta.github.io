@@ -1,35 +1,66 @@
-label: Società di formazione
+label: Formazione
+summary: Trasferisco esperienza, competenze e strumenti operativi su consulenza, vendita, organizzazione e leadership, a tutte le persone della struttura.
 seo:
-  title: Corsi per professionisti del settore beauty | Alice Menta
-  description: Collaboro con le società di formazione alla progettazione di corsi per estetiste, receptionist e responsabili. Dalla scelta del tema alla pratica in aula.
+  title: Formazione professionale per beauty e medicina estetica
+  description: Corsi su consulenza, vendita, organizzazione e leadership per titolari, responsabili, receptionist e professionisti sanitari. Con esperienza diretta.
+prompt: Dimmi chi vorresti coinvolgere e quale tema sentite più urgente. Partiamo da lì.
 hero:
-  title: Un corso per chi lavora nell’estetica
-  intro: Se organizzi un corso sulla vendita, la prima cosa che ti chiedo è chi avrò davanti. Un’estetista e una receptionist incontrano la stessa cliente in momenti diversi.
-  aim: Progettiamo la lezione a partire da quello che vorresti veder fare ai partecipanti al rientro al lavoro.
+  eyebrow: Formazione professionale
+  title: Formazione per far funzionare tutta la struttura
+  intro: Non mi occupo esclusivamente di vendita, ma di tutto ciò che contribuisce al corretto funzionamento e allo sviluppo di una struttura beauty o medico-estetica.
   image:
     src: /media/lecture.jpg
     alt: Alice in giacca arancione indica una diapositiva sulle competenze nel settore estetico.
-example:
-  title: Dall’aula al primo colloquio con una cliente
-  intro: Prendiamo un tema ampio come la gestione delle obiezioni. Per fare pratica possiamo partire da una cliente che trova la proposta troppo costosa.
-  first:
-    title: In aula
-    text: Chiedo alle partecipanti come risponderebbero. Confrontiamo le domande che aiutano a capire il dubbio e le risposte che anticipano troppo la decisione.
-  next:
-    title: Al rientro al lavoro
-    text: Una domanda da provare potrebbe essere «Quale parte della proposta vorresti capire meglio?». Poi, anche se abbiamo molto da spiegare, lasciamo alla cliente il tempo di rispondere.
-  check: Alla fine dell’esercizio, ogni partecipante sa formulare una domanda adatta al proprio ruolo e spiegare che cosa vuole capire?
-  image:
-    src: /media/workshop.jpg
-    alt: Alice parla alle partecipanti sedute in prima fila durante un corso.
-work:
-  title: Come costruiamo il programma
+intro:
+  title: Esperienza trasferita in strumenti operativi
+  paragraphs:
+    - La formazione è una delle principali modalità attraverso cui trasferisco esperienza, competenze e strumenti operativi.
+    - Parto da ciò che ho vissuto e applicato in struttura, non da un programma standard. Per questo ogni corso si adatta ai ruoli e alle situazioni delle persone in aula.
+topics:
+  title: Le aree formative
+  intro: Quattro gruppi di temi, da combinare in base alle esigenze della struttura.
+  groups:
+    - title: Consulenza e relazione
+      items:
+        - Accoglienza e comunicazione.
+        - Ascolto attivo e indagine delle esigenze.
+        - Analisi dei bisogni e delle aspettative.
+        - Costruzione della proposta.
+        - Gestione delle obiezioni.
+        - Accompagnamento alla scelta.
+        - Fidelizzazione e follow-up.
+    - title: Vendita e performance commerciali
+      items:
+        - Consulenza sui percorsi e sui servizi.
+        - Valorizzazione dei trattamenti e dei prodotti.
+        - Sviluppo delle capacità commerciali.
+        - Indicatori di performance.
+        - Conversione e valore medio.
+        - Continuità dei percorsi e fidelizzazione.
+    - title: Gestione e organizzazione
+      items:
+        - Gestione dell’agenda.
+        - Programmazione e produttività.
+        - Organizzazione dei processi.
+        - Procedure e strumenti operativi.
+        - Ruoli e responsabilità.
+    - title: Leadership e gestione del team
+      items:
+        - Comunicazione efficace.
+        - Delega.
+        - Gestione e sviluppo delle persone.
+        - Responsabilizzazione.
+        - Autonomia e collaborazione.
+aim:
+  title: Una formazione che non finisce con il corso
+  text: La formazione da sola non cambia i comportamenti. Per questo può essere affiancata da un lavoro di consulenza e di applicazione in struttura.
+statement: Sapere, saper fare, saper essere.
+recipients:
+  title: A chi si rivolge
   items:
-    - title: I destinatari e il tema
-      text: Partiamo dai ruoli e dall’esperienza dei partecipanti. Possiamo lavorare sulla vendita etica, sulla comunicazione con la clientela, sulla leadership o sull’organizzazione del tempo.
-    - title: La scelta dell’aula
-      text: Se lavoriamo all’interno di un centro, prendiamo in esame le esigenze del suo team. In un’aula condivisa possiamo mettere a confronto abitudini di strutture diverse.
-    - title: La pratica
-      text: Scelgo con te una situazione da portare in aula. Dalle risposte dei partecipanti ricaviamo modi diversi di affrontarla e discutiamo quando usarli.
-trust: Ho conseguito il Master in Formazione Formatori presso l’Università Mercatorum. In aula porto anche la mia esperienza di Clinic Manager.
-prompt: Scrivimi a chi è rivolto il corso, quale tema hai in mente e quanto tempo avete a disposizione.
+    - Titolari
+    - Responsabili
+    - Collaboratrici
+    - Receptionist
+    - Professionisti sanitari
+    - Personale delle strutture

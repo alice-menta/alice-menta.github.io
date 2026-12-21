@@ -4,7 +4,7 @@ import { getContactContent } from '../lib/content';
 import { encodeContactPayload } from '../lib/contact-payload';
 import { FRAGMENTS } from '../lib/routes';
 
-interface Props { prompt: string }
+interface Props { prompt?: string }
 const { prompt } = Astro.props;
 const { title, caution, channels, copy, fallback, error } = getContactContent();
 const { emailLabel, phoneLabel, chatLabel, reply } = channels;
@@ -13,7 +13,7 @@ const { emailLabel, phoneLabel, chatLabel, reply } = channels;
   <div class="container grid">
     <div class="stack col-d-1-5">
       <h2 id="contact-heading" class="target-heading">{title}</h2>
-      <p class="t-lead">{prompt}</p>
+      {prompt && <p class="t-lead">{prompt}</p>}
       <p>{caution}</p>
     </div>
     <div class="col-d-7-12 contact-mount" data-contact={encodeContactPayload(channels)} data-contact-error={error} data-contact-chat={chatLabel ? '' : undefined}>

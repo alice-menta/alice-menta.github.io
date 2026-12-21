@@ -1,0 +1,49 @@
+seo:
+  title: Alice Menta | Consulenza e formazione per centri estetici
+  description: Consulente strategica, formatrice e business coach. Affianco centri estetici, centri medico-estetici e medici su persone, metodo e organizzazione.
+prompt: Raccontami come lavora oggi la tua struttura e quale parte vorresti far funzionare meglio.
+hero:
+  eyebrow: Alice Menta
+  title: Consulente strategica, formatrice e business coach
+  intro: "Per centri estetici, centri medico-estetici e medici. Non lavoro soltanto sulle competenze delle persone, ma sul modo in cui un’intera organizzazione funziona, cresce e sviluppa le proprie performance."
+  image:
+    src: /media/conversation.jpg
+    alt: Alice conversa con la persona seduta di fronte a lei e accompagna le parole con un gesto della mano.
+principle:
+  text: Le persone fanno la differenza, il metodo dà direzione e l’organizzazione permette di ottenere risultati.
+  note: È il principio da cui parte ogni mio lavoro, dalla consulenza alla formazione.
+areas:
+  title: Quattro aree di lavoro
+  intro: Affianco titolari, responsabili e team nello sviluppo di organizzazione, persone, processi e performance. Scegli da dove partire o parlamene.
+thread:
+  title: Tre modi di lavorare, un solo obiettivo
+  items:
+    - title: Formazione
+      text: La formazione è uno strumento. Trasferisce esperienza, competenze e strumenti operativi.
+    - title: Consulenza
+      text: La consulenza è un percorso. Si parte dall’analisi della struttura e si arriva ad azioni concrete.
+    - title: Affiancamento
+      text: L’affiancamento permette di trasformare le conoscenze in comportamenti concreti.
+guida:
+  title: Metodo GUIDA™
+  text: È il mio modello professionale di consulenza e relazione, nato in oltre vent’anni nel settore beauty e medico-estetico. Non insegna frasi da recitare. Sviluppa la capacità di comprendere le persone e di costruire proposte coerenti.
+  action: Scopri il Metodo GUIDA™
+audiences:
+  title: Per chi lavoro
+  intro: Lavoro con realtà diverse, ognuna con i propri ruoli e i propri tempi. Trova quella più vicina alla tua.
+experience:
+  title: Non porto solo contenuti teorici
+  paragraphs:
+    - Per dieci anni sono stata Clinic Manager in un centro beauty e medico-estetico. Ho lavorato con le clienti, con le persone del team, con l’agenda e con i numeri della struttura.
+    - Quello che insegno l’ho applicato prima di tutto io. È la differenza tra chi racconta come funziona un centro e chi lo ha gestito.
+  facts:
+    - Oltre vent’anni nel settore beauty
+    - Dieci anni da Clinic Manager in un centro beauty e medico-estetico
+    - Sapere, saper fare, saper essere
+  image:
+    src: /media/portrait.jpg
+    alt: Alice Menta sorride davanti agli scaffali di prodotti di un centro estetico.
+  action: Leggi il mio percorso
+projects:
+  title: Progetti e approfondimenti
+  intro: Nuovi corsi, laboratori, collaborazioni e approfondimenti sul Metodo GUIDA™ li trovi qui.

@@ -1,0 +1,27 @@
+---
+import LinkCards, { type LinkCard } from './LinkCards.astro';
+import Section from './Section.astro';
+import TextLink from '../TextLink.astro';
+
+interface Props {
+  name: string;
+  title: string;
+  intro?: string;
+  items: LinkCard[];
+  more: string;
+  imageSlot?: 'card' | 'tile';
+  columns?: 3 | 4;
+  id?: string;
+  theme?: 'guida';
+  action?: { href: string; label: string };
+}
+const { name, title, intro, items, more, imageSlot, columns, id, theme, action } = Astro.props;
+---
+<Section labelledby={name} {id} {theme} class="cards">
+  <div class="stack prose col-d-1-8">
+    <h2 class="target-heading" id={name}>{title}</h2>
+    {intro && <p class="t-lead">{intro}</p>}
+  </div>
+  <LinkCards {items} {imageSlot} {columns} {more} />
+  {action && <div class="col-d-1-12"><TextLink href={action.href} label={action.label} /></div>}
+</Section>

@@ -1,0 +1,10 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getProjects } from '../../lib/content';
+import Projects from '../../views/Projects.astro';
+
+export function getStaticPaths() {
+  return getProjects().length ? [{}] : [];
+}
+---
+<SiteLayout page="projects"><Projects /></SiteLayout>

@@ -1,0 +1,40 @@
+---
+import GuidaMark from '../components/guida/GuidaMark.astro';
+import GuidaPhases from '../components/guida/GuidaPhases.astro';
+import GuidaReam from '../components/guida/GuidaReam.astro';
+import CardsSection from '../components/sections/CardsSection.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import PairGrid from '../components/sections/PairGrid.astro';
+import Statement from '../components/sections/Statement.astro';
+import TextBlock from '../components/sections/TextBlock.astro';
+import Topics from '../components/sections/Topics.astro';
+import { projectCards } from '../lib/cards';
+import { contentFile, getGuidaContent, getGuidaProjects, getSiteContent } from '../lib/content';
+import { FRAGMENTS, localFragment } from '../lib/routes';
+
+const guida = getGuidaContent();
+const { ui, action } = getSiteContent();
+const document = contentFile('guida');
+const projects = getGuidaProjects();
+---
+<PageHero
+  eyebrow={guida.hero.eyebrow} title={guida.hero.title} intro={guida.hero.intro}
+  image={guida.hero.image} context={{ document, field: 'hero.image' }} theme="guida"
+  action={{ href: localFragment(FRAGMENTS.contact), label: action }}
+>
+  <GuidaMark slot="mark" mark={guida.mark} size="large" decorative />
+</PageHero>
+<TextBlock name="intro-title" title={guida.intro.title} paragraphs={guida.intro.paragraphs} lead />
+<Statement text={guida.quote} size="quote" quote />
+<GuidaReam ream={guida.ream} />
+<GuidaPhases phases={guida.phases} />
+<Topics name="outcomes-title" topics={guida.outcomes} />
+<PairGrid name="contexts-title" title={guida.contexts.title} intro={guida.contexts.intro} items={guida.contexts.items} />
+<PairGrid name="delivery-title" title={guida.delivery.title} intro={guida.delivery.intro} items={guida.delivery.items} variant="rows" />
+<TextBlock name="book-title" title={guida.book.title} paragraphs={[guida.book.text]} lead />
+{projects.length > 0 && (
+  <CardsSection
+    name="projects-title" id={FRAGMENTS.projects} title={guida.projects.title} intro={guida.projects.intro}
+    more={ui.readMore} items={projectCards(projects)}
+  />
+)}

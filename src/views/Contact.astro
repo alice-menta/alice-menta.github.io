@@ -1,0 +1,14 @@
+---
+import ContactSection from '../components/ContactSection.astro';
+import PrivacyNote from '../components/PrivacyNote.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { contentFile, getContactContent } from '../lib/content';
+
+const { hero } = getContactContent();
+---
+<PageHero
+  eyebrow={hero.eyebrow} title={hero.title} intro={hero.intro}
+  image={hero.image} context={{ document: contentFile('contact'), field: 'hero.image' }}
+/>
+<ContactSection />
+<PrivacyNote />

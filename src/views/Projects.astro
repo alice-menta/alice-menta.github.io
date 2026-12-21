@@ -1,0 +1,14 @@
+---
+import PageHero from '../components/sections/PageHero.astro';
+import LinkCards from '../components/sections/LinkCards.astro';
+import Section from '../components/sections/Section.astro';
+import { projectCards } from '../lib/cards';
+import { FRAGMENTS, localFragment } from '../lib/routes';
+import { getProjects, getProjectsPageContent, getSiteContent } from '../lib/content';
+
+const { hero } = getProjectsPageContent();
+---
+<PageHero title={hero.title} intro={hero.intro} action={{ href: localFragment(FRAGMENTS.contact), label: getSiteContent().action }} />
+<Section class="cards">
+  <LinkCards level={2} items={projectCards(getProjects())} more={getSiteContent().ui.readMore} />
+</Section>

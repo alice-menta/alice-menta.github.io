@@ -1,21 +1,22 @@
 ---
 import SiteIcons from './SiteIcons.astro';
-import { getGuideContent, getSiteContent } from '../lib/content';
+import { getProfileContent, getSiteContent } from '../lib/content';
 import { generateOptimizedPortrait, getSocialCover } from '../lib/media';
 import { buildPageMetadata } from '../lib/metadata';
 import type { PageKey } from '../lib/routes';
 
 export interface Props {
   page: PageKey;
+  seo?: { title: string; description: string };
+  path?: string;
 }
 
-const { page } = Astro.props;
-const guide = getGuideContent();
+const { page, seo, path } = Astro.props;
 
 const socialCover = getSocialCover(getSiteContent().logo);
-const portrait = await generateOptimizedPortrait(guide.profile.image, {
-  document: 'src/content/guide.yml',
-  field: 'profile.image',
+const portrait = await generateOptimizedPortrait(getProfileContent().story.image, {
+  document: 'src/content/profile.yml',
+  field: 'story.image',
 });
 
 const meta = buildPageMetadata(
@@ -27,7 +28,7 @@ const meta = buildPageMetadata(
     ogImageAlt: socialCover.alt,
     portraitPath: portrait.src,
   },
-  { origin: import.meta.env.SITE }
+  { origin: import.meta.env.SITE, seo, path }
 );
 ---
 

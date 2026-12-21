@@ -1,8 +1,8 @@
 ---
 import SiteIcons from './SiteIcons.astro';
 import TextLink from './TextLink.astro';
-import { getGuideContent, getSiteContent } from '../lib/content';
-import { getCanonicalUrl, guideFragment, localFragment, type LegacyAlias } from '../lib/routes';
+import { getPageSeo, getSiteContent } from '../lib/content';
+import { getCanonicalUrl, localFragment, type LegacyAlias } from '../lib/routes';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/layout.css';
@@ -11,18 +11,18 @@ import '../styles/motion.css';
 interface Props { alias: LegacyAlias }
 const { alias } = Astro.props;
 const site = getSiteContent();
-const label = { returnHome: site.ui.returnHome, profile: site.nav.profile, method: site.nav.method, action: site.action }[alias.label];
+const label = { returnHome: site.ui.returnHome, areas: site.nav.areas }[alias.label];
 const slashPath = `/${alias.slug}/`;
-const bookmarks = alias.fragments.map((fragment) => [localFragment(fragment), guideFragment(fragment)]);
+const bookmarks = alias.fragments.map((fragment) => [localFragment(fragment), `/${localFragment(fragment)}`]);
 ---
 <!doctype html>
 <html lang="it">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{getGuideContent().seo.title}</title>
+    <title>{getPageSeo('home').title}</title>
     <meta name="robots" content="noindex,follow" />
-    <link rel="canonical" href={getCanonicalUrl('guide', import.meta.env.SITE)} />
+    <link rel="canonical" href={getCanonicalUrl('home', import.meta.env.SITE)} />
     <SiteIcons />
     {bookmarks.length > 0 && (
       <script is:inline define:vars={{ slashPath, bookmarks }}>

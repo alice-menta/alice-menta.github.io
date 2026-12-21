@@ -1,3 +1,14 @@
+label: Contatti
+seo:
+  title: Contatti | Alice Menta
+  description: Scrivimi o chiamami per una consulenza, un percorso di formazione o una collaborazione. Ti rispondo via email entro 24 ore.
+hero:
+  eyebrow: Contatti
+  title: Parliamo della tua struttura
+  intro: Raccontami che cosa funziona e che cosa vorresti migliorare. Ti rispondo e valutiamo insieme come procedere.
+  image:
+    src: /media/entrance.jpg
+    alt: Un corridoio curvo e luminoso con il banco della reception, una parete a nicchie ad arco e una panca imbottita.
 title: Come contattarmi
 caution: Per tutelare la riservatezza di tutti, lascia fuori nomi, dati sanitari e dettagli che possano identificare clienti o pazienti.
 channels:

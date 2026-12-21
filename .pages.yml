@@ -23,6 +23,41 @@ components:
     fields:
       - {name: title, label: Titolo, type: string, required: true}
       - {name: text, label: Testo, type: text, required: true}
+  hero:
+    type: object
+    label: Apertura della pagina
+    fields:
+      - {name: eyebrow, label: Sopratitolo, type: string, required: true}
+      - {name: title, label: Titolo, type: string, required: true}
+      - {name: intro, label: Introduzione, type: text, required: true}
+      - {name: image, component: photo, required: true}
+  topics:
+    type: object
+    label: Elenchi di temi
+    fields:
+      - {name: title, label: Titolo, type: string, required: true}
+      - {name: intro, label: Introduzione, type: text}
+      - name: groups
+        label: Gruppi
+        type: object
+        required: true
+        list: {min: 1, max: 6}
+        fields:
+          - {name: title, label: Titolo del gruppo, type: string}
+          - {name: items, label: Voci, type: string, required: true, list: {min: 1, max: 14}}
+  steps:
+    type: object
+    label: Passaggi numerati
+    fields:
+      - {name: title, label: Titolo, type: string, required: true}
+      - {name: intro, label: Introduzione, type: text}
+      - {name: items, label: Passaggi, component: pair, required: true, list: {min: 1, max: 8}}
+  textsection:
+    type: object
+    label: Titolo e paragrafi
+    fields:
+      - {name: title, label: Titolo, type: string, required: true}
+      - {name: paragraphs, label: Paragrafi, type: text, required: true, list: {min: 1, max: 6}}
   opening:
     type: object
     label: Apertura
@@ -47,6 +82,17 @@ components:
     fields:
       - {name: title, label: Titolo, type: string, required: true}
       - {name: items, label: Attività, component: pair, required: true, list: {min: 1, max: 6}}
+  titletext:
+    type: object
+    fields:
+      - {name: title, label: Titolo, type: string, required: true}
+      - {name: text, label: Testo, type: text, required: true}
+  letteritem:
+    type: object
+    fields:
+      - {name: letter, label: Lettera, type: string, required: true}
+      - {name: title, label: Titolo, type: string, required: true}
+      - {name: text, label: Testo, type: text, required: true}
 
 content:
   - name: site
@@ -56,18 +102,19 @@ content:
     fields:
       - {name: name, label: Nome e cognome, type: string, required: true}
       - {name: brand, label: Nome del sito, type: string, required: true}
-      - {name: role, label: Ruolo, type: string, required: true}
+      - {name: role, label: Posizionamento (ruolo), type: string, required: true}
       - {name: logo, label: Marchio, icona e copertina social, component: photo, required: true}
       - name: nav
         type: object
         label: Navigazione
         required: true
         fields:
-          - {name: contexts, label: Scelta del settore, type: string, required: true}
-          - {name: method, label: Modalità, type: string, required: true}
-          - {name: profile, label: Profilo, type: string, required: true}
+          - {name: home, label: Nome della pagina iniziale, type: string, required: true}
           - {name: privacy, label: Informativa, type: string, required: true}
-      - {name: action, label: Azione principale, type: string, required: true}
+          - {name: areas, label: Titolo del gruppo Aree di lavoro, type: string, required: true}
+          - {name: audiences, label: Titolo del gruppo Per chi lavoro, type: string, required: true}
+          - {name: projects, label: Titolo del gruppo Progetti, type: string, required: true}
+      - {name: action, label: Azione principale (verso Contatti), type: string, required: true}
       - name: ui
         type: object
         label: Comandi ed etichette
@@ -80,50 +127,118 @@ content:
           - {name: close, label: Chiusura menu, type: string, required: true}
           - {name: back, label: Ritorno in alto, type: string, required: true}
           - {name: returnHome, label: Destinazione del marchio, type: string, required: true}
-          - {name: profileLink, label: Link al profilo, type: string, required: true}
-          - {name: methodLink, label: Link al confronto, type: string, required: true}
+          - {name: readMore, label: Invito nelle schede, type: string, required: true}
           - {name: exampleLabel, label: Introduzione alla scena, type: string, required: true}
           - {name: checkLabel, label: Introduzione alla verifica, type: string, required: true}
+          - {name: phaseMore, label: Apertura del dettaglio di una fase, type: string, required: true}
+          - {name: allProjects, label: Link a tutti i progetti, type: string, required: true}
+          - name: kinds
+            label: Tipi di progetto
+            type: object
+            required: true
+            fields:
+              - {name: corso, label: Corso, type: string, required: true}
+              - {name: laboratorio, label: Laboratorio, type: string, required: true}
+              - {name: progetto, label: Progetto, type: string, required: true}
+              - {name: collaborazione, label: Collaborazione, type: string, required: true}
+              - {name: approfondimento, label: Approfondimento, type: string, required: true}
       - {name: legalLine, label: Dati professionali facoltativi, type: string}
 
-  - name: guide
-    label: Orientamento e percorso di Alice
+  - name: home
+    label: Home
     type: file
-    path: src/content/guide.yml
+    path: src/content/home.yml
     fields:
       - {name: seo, component: metadata, required: true}
-      - name: hero
-        label: Apertura
+      - {name: prompt, label: Invito al contatto, type: text, required: true}
+      - {name: hero, component: hero, required: true}
+      - name: principle
+        label: Principio in grande
+        type: object
+        required: true
+        fields:
+          - {name: text, label: Frase, type: string, required: true}
+          - {name: note, label: Nota, type: text}
+      - name: areas
+        label: Introduzione alle quattro aree
         type: object
         required: true
         fields:
           - {name: title, label: Titolo, type: string, required: true}
           - {name: intro, label: Introduzione, type: text, required: true}
-          - {name: question, label: Domanda per la scelta, type: string, required: true}
+      - name: thread
+        label: Tre modi di lavorare
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: items, label: Tre voci, component: pair, required: true, list: {min: 3, max: 3}}
+      - name: guida
+        label: Fascia Metodo GUIDA
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: text, label: Testo, type: text, required: true}
+          - {name: action, label: Testo del link, type: string, required: true}
+      - name: audiences
+        label: Introduzione ai settori
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text, required: true}
+      - name: experience
+        label: Esperienza
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: paragraphs, label: Paragrafi, type: text, required: true, list: {min: 1, max: 6}}
+          - {name: facts, label: Dati in evidenza, type: string, required: true, list: {min: 2, max: 4}}
           - {name: image, component: photo, required: true}
-      - name: method
-        label: Confronto delle modalità
+          - {name: action, label: Testo del link a Chi sono, type: string, required: true}
+      - name: projects
+        label: Introduzione ai progetti (compaiono gli ultimi tre)
+        type: object
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text, required: true}
+
+  - name: profile
+    label: Chi sono
+    type: file
+    path: src/content/profile.yml
+    fields:
+      - {name: label, label: Nome nel menu, type: string, required: true}
+      - {name: summary, label: Sintesi, type: text, required: true}
+      - {name: seo, component: metadata, required: true}
+      - {name: prompt, label: Invito al contatto, type: text, required: true}
+      - {name: hero, component: hero, required: true}
+      - name: story
+        label: Storia
         type: object
         required: true
         fields:
           - {name: title, label: Titolo, type: string, required: true}
-          - {name: intro, label: Introduzione, type: text, required: true}
-          - {name: consulting, label: Consulenza, component: pair, required: true}
-          - {name: classroom, label: Aula, component: pair, required: true}
-          - {name: onsite, label: Affiancamento, component: pair, required: true}
-          - {name: medical, label: Studio medico, component: pair, required: true}
-      - {name: timing, label: Durata comune a tutti i percorsi, component: pair, required: true}
-      - name: profile
-        label: Profilo di Alice
-        type: object
-        required: true
-        fields:
-          - {name: title, label: Titolo, type: string, required: true}
-          - {name: intro, label: Introduzione, type: text, required: true}
-          - {name: text, label: Esperienza, type: text, required: true}
-          - {name: principle, label: Principio, type: string, required: true}
-          - {name: trainingLink, label: Link agli studi, type: string, required: true}
+          - {name: paragraphs, label: Paragrafi, type: text, required: true, list: {min: 1, max: 6}}
           - {name: image, label: Ritratto, component: photo, required: true}
+      - name: field
+        label: Che cosa ho imparato sul campo
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text}
+          - {name: items, label: Voci, component: pair, required: true, list: {min: 3, max: 6}}
+      - name: principle
+        label: Sapere, saper fare, saper essere
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text}
+          - {name: items, label: Tre voci, component: pair, required: true, list: {min: 3, max: 3}}
       - name: education
         label: Formazione di Alice
         type: object
@@ -131,14 +246,173 @@ content:
         fields:
           - {name: title, label: Titolo, type: string, required: true}
           - {name: items, label: Tappe, component: pair, required: true, list: {min: 1, max: 10}}
+
+  - name: consulting
+    label: Consulenza strategica
+    type: file
+    path: src/content/consulting.yml
+    fields:
+      - {name: label, label: Nome nel menu, type: string, required: true}
+      - {name: summary, label: Sintesi per le schede della home, type: text, required: true}
+      - {name: seo, component: metadata, required: true}
       - {name: prompt, label: Invito al contatto, type: text, required: true}
+      - {name: hero, component: hero, required: true}
+      - {name: intro, component: textsection, required: true}
+      - {name: topics, component: topics, required: true}
+      - {name: approach, label: Come procede il lavoro, component: steps}
+      - {name: aim, label: Obiettivo, component: titletext, required: true}
+      - {name: statement, label: Frase in grande, type: string}
+      - name: recipients
+        label: A chi è rivolto
+        type: object
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: items, label: Destinatari, type: string, required: true, list: {min: 1, max: 8}}
+
+  - name: people
+    label: Persone e leadership
+    type: file
+    path: src/content/people.yml
+    fields:
+      - {name: label, label: Nome nel menu, type: string, required: true}
+      - {name: summary, label: Sintesi per le schede della home, type: text, required: true}
+      - {name: seo, component: metadata, required: true}
+      - {name: prompt, label: Invito al contatto, type: text, required: true}
+      - {name: hero, component: hero, required: true}
+      - {name: intro, component: textsection, required: true}
+      - {name: topics, component: topics, required: true}
+      - {name: approach, label: Come procede il lavoro, component: steps}
+      - {name: aim, label: Obiettivo, component: titletext, required: true}
+      - {name: statement, label: Frase in grande, type: string}
+      - name: recipients
+        label: A chi è rivolto
+        type: object
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: items, label: Destinatari, type: string, required: true, list: {min: 1, max: 8}}
+
+  - name: training
+    label: Formazione
+    type: file
+    path: src/content/training.yml
+    fields:
+      - {name: label, label: Nome nel menu, type: string, required: true}
+      - {name: summary, label: Sintesi per le schede della home, type: text, required: true}
+      - {name: seo, component: metadata, required: true}
+      - {name: prompt, label: Invito al contatto, type: text, required: true}
+      - {name: hero, component: hero, required: true}
+      - {name: intro, component: textsection, required: true}
+      - {name: topics, component: topics, required: true}
+      - {name: approach, label: Come procede il lavoro, component: steps}
+      - {name: aim, label: Obiettivo, component: titletext, required: true}
+      - {name: statement, label: Frase in grande, type: string}
+      - name: recipients
+        label: A chi è rivolto
+        type: object
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: items, label: Destinatari, type: string, required: true, list: {min: 1, max: 8}}
+
+  - name: guida
+    label: Metodo GUIDA
+    type: file
+    path: src/content/guida.yml
+    fields:
+      - {name: label, label: Nome nel menu, type: string, required: true}
+      - {name: summary, label: Sintesi, type: text, required: true}
+      - {name: seo, component: metadata, required: true}
+      - {name: prompt, label: Invito al contatto, type: text, required: true}
+      - name: mark
+        label: Marchio del metodo
+        type: object
+        required: true
+        fields:
+          - {name: name, label: Nome (es. Metodo GUIDA), type: string, required: true}
+          - {name: symbol, label: Simbolo (es. ™), type: string, required: true}
+          - {name: logo, label: Logo da usare al posto del marchio scritto, component: photo}
+      - {name: hero, component: hero, required: true}
+      - {name: intro, component: textsection, required: true}
+      - {name: quote, label: Citazione in grande, type: text, required: true}
+      - name: ream
+        label: Filosofia REAM
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text, required: true}
+          - {name: items, label: Lettere, component: letteritem, required: true, list: {min: 1, max: 6}}
+      - name: phases
+        label: Le cinque fasi
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text, required: true}
+          - name: items
+            label: Fasi (cinque)
+            type: object
+            required: true
+            list: {min: 5, max: 5}
+            fields:
+              - {name: letter, label: Lettera, type: string, required: true}
+              - {name: title, label: Nome della fase, type: string, required: true}
+              - {name: summary, label: Sintesi, type: text, required: true}
+              - {name: details, label: Dettaglio (paragrafi), type: text, required: true, list: {min: 1, max: 6}}
+      - {name: outcomes, label: Obiettivi e competenze, component: topics, required: true}
+      - name: contexts
+        label: Dove si applica
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text}
+          - {name: items, label: Contesti, component: pair, required: true, list: {min: 2, max: 6}}
+      - name: delivery
+        label: Come si trasferisce il metodo
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text}
+          - {name: items, label: Modalità, component: pair, required: true, list: {min: 1, max: 6}}
+      - {name: book, label: Libro, component: titletext, required: true}
+      - name: projects
+        label: Progetti collegati (solo quelli segnati GUIDA)
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text, required: true}
+
+  - name: onsite
+    label: Affiancamento
+    type: file
+    path: src/content/onsite.yml
+    fields:
+      - {name: label, label: Nome nel menu, type: string, required: true}
+      - {name: summary, label: Sintesi per le schede della home, type: text, required: true}
+      - {name: seo, component: metadata, required: true}
+      - {name: prompt, label: Invito al contatto, type: text, required: true}
+      - {name: hero, component: hero, required: true}
+      - {name: intro, component: textsection, required: true}
+      - {name: topics, component: topics, required: true}
+      - {name: approach, label: Come procede il lavoro, component: steps}
+      - {name: aim, label: Obiettivo, component: titletext, required: true}
+      - {name: statement, label: Frase in grande, type: string}
+      - name: recipients
+        label: A chi è rivolto
+        type: object
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: items, label: Destinatari, type: string, required: true, list: {min: 1, max: 8}}
 
   - name: center
     label: Centri estetici
     type: file
     path: src/content/center.yml
     fields:
-      - {name: label, label: Nome breve per la navigazione, type: string, required: true}
+      - {name: label, label: Nome nel menu e nei collegamenti, type: string, required: true}
+      - {name: summary, label: Sintesi per le schede della home, type: text, required: true}
       - {name: seo, component: metadata, required: true}
       - {name: hero, component: opening, required: true}
       - {name: example, component: example, required: true}
@@ -152,7 +426,8 @@ content:
     type: file
     path: src/content/clinic.yml
     fields:
-      - {name: label, label: Nome breve per la navigazione, type: string, required: true}
+      - {name: label, label: Nome nel menu e nei collegamenti, type: string, required: true}
+      - {name: summary, label: Sintesi per le schede della home, type: text, required: true}
       - {name: seo, component: metadata, required: true}
       - {name: hero, component: opening, required: true}
       - {name: example, component: example, required: true}
@@ -161,12 +436,13 @@ content:
       - {name: trust, label: Esperienza e ruolo di Alice, type: text, required: true}
       - {name: prompt, label: Invito al contatto, type: text, required: true}
 
-  - name: training
+  - name: academy
     label: Società di formazione
     type: file
-    path: src/content/training.yml
+    path: src/content/academy.yml
     fields:
-      - {name: label, label: Nome breve per la navigazione, type: string, required: true}
+      - {name: label, label: Nome nel menu e nei collegamenti, type: string, required: true}
+      - {name: summary, label: Sintesi per le schede della home, type: text, required: true}
       - {name: seo, component: metadata, required: true}
       - {name: hero, component: opening, required: true}
       - {name: example, component: example, required: true}
@@ -176,11 +452,14 @@ content:
       - {name: prompt, label: Invito al contatto, type: text, required: true}
 
   - name: contact
-    label: Recapiti e privacy
+    label: Contatti e privacy
     type: file
     path: src/content/contact.yml
     fields:
-      - {name: title, label: Titolo, type: string, required: true}
+      - {name: label, label: Nome nel menu, type: string, required: true}
+      - {name: seo, component: metadata, required: true}
+      - {name: hero, component: hero, required: true}
+      - {name: title, label: Titolo della sezione recapiti, type: string, required: true}
       - {name: caution, label: Avvertenza sui dati personali, type: text, required: true}
       - name: channels
         label: Recapiti
@@ -221,3 +500,48 @@ content:
           - {name: title, label: Titolo, type: string, required: true}
           - {name: items, label: Paragrafi, component: pair, required: true, list: {min: 1, max: 10}}
           - {name: contactLink, label: Link ai recapiti per richieste sui dati, type: string, required: true}
+
+  - name: projects
+    label: Pagina Progetti
+    type: file
+    path: src/content/projects.yml
+    fields:
+      - {name: label, label: Nome nel menu e nel footer, type: string, required: true}
+      - {name: seo, component: metadata, required: true}
+      - {name: prompt, label: Invito al contatto, type: text, required: true}
+      - name: hero
+        label: Apertura
+        type: object
+        required: true
+        fields:
+          - {name: title, label: Titolo, type: string, required: true}
+          - {name: intro, label: Introduzione, type: text, required: true}
+
+  - name: progetti
+    label: Progetti e approfondimenti
+    type: collection
+    path: src/content/progetti
+    format: yaml
+    view:
+      fields: [title, kind, status, date]
+      primary: title
+      sort: [date]
+    fields:
+      - {name: title, label: Titolo, type: string, required: true}
+      - name: kind
+        label: Tipo
+        type: select
+        required: true
+        options:
+          values:
+            - {value: corso, label: Corso}
+            - {value: laboratorio, label: Laboratorio}
+            - {value: progetto, label: Progetto}
+            - {value: collaborazione, label: Collaborazione}
+            - {value: approfondimento, label: Approfondimento}
+      - {name: status, label: Stato (es. In arrivo), type: string}
+      - {name: date, label: Data (AAAA-MM-GG), type: string, pattern: '^\d{4}-\d{2}-\d{2}$'}
+      - {name: summary, label: Sintesi, type: text, required: true}
+      - {name: body, label: Testo (paragrafi), type: text, required: true, list: {min: 1, max: 6}}
+      - {name: image, label: Immagine, component: photo}
+      - {name: guida, label: Mostra anche nella pagina Metodo GUIDA, type: boolean}

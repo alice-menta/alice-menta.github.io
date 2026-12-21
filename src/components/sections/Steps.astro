@@ -1,0 +1,21 @@
+---
+import Section from './Section.astro';
+import type { StepsContent } from '../../lib/content';
+
+interface Props { name: string; steps: StepsContent; id?: string }
+const { name, steps, id } = Astro.props;
+---
+<Section labelledby={name} {id} class="steps">
+  <div class="stack prose col-d-1-5">
+    <h2 class="target-heading" id={name}>{steps.title}</h2>
+    {steps.intro && <p class="t-lead">{steps.intro}</p>}
+  </div>
+  <ol class="plain-list steps-list col-d-6-12">
+    {steps.items.map(({ title, text }) => (
+      <li class="steps-item">
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ol>
+</Section>

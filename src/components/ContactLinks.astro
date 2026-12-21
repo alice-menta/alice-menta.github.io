@@ -22,7 +22,7 @@ const rows = [
           data-describedby={row.key === 'email' && channels.reply ? 'contact-reply' : undefined}
         >
           <span id={`contact-${row.key}-value`} class="text-link__label"></span>
-          <Icon name="arrow-up-right" />
+          <Icon name="arrow-right" />
         </span>
         {row.key === 'email' && channels.reply && <p id="contact-reply" class="t-note">{channels.reply}</p>}
         <button type="button" class="command" data-copy data-success={row.success} data-failure={copy.failure}>{row.copy}</button>
@@ -32,7 +32,7 @@ const rows = [
       <li data-channel="chat" class="contact-channel">
         <span class="text-link" data-contact-link data-rel="noopener noreferrer" data-labelledby="contact-chat-label">
           <span id="contact-chat-label" class="text-link__label">{channels.chatLabel}</span>
-          <Icon name="arrow-up-right" />
+          <Icon name="arrow-right" />
         </span>
       </li>
     )}

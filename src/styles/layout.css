@@ -41,7 +41,9 @@
   .col-d-1-4 { grid-column: 1 / span 4; }
   .col-d-1-5 { grid-column: 1 / span 5; }
   .col-d-1-6 { grid-column: 1 / span 6; }
+  .col-d-1-7 { grid-column: 1 / span 7; }
   .col-d-1-8 { grid-column: 1 / span 8; }
+  .col-d-1-10 { grid-column: 1 / span 10; }
   .col-d-1-12 { grid-column: 1 / -1; }
   .col-d-5-12 { grid-column: 5 / span 8; }
   .col-d-6-12 { grid-column: 6 / span 7; }
@@ -70,8 +72,8 @@
   inline-size: min(100% - var(--page-margin) * 2, var(--container-max));
   margin-inline: auto;
 }
-.surface-paper { --surface-bg: var(--color-paper); }
-.surface-stone { --surface-bg: var(--color-stone); }
+.surface-paper { --surface-bg: var(--color-paper); --tile-bg: var(--color-stone); }
+.surface-stone { --surface-bg: var(--color-stone); --tile-bg: var(--color-paper); }
 .surface-brand { --surface-bg: var(--color-brand-surface); }
 .surface-paper, .surface-stone, .surface-brand { background: var(--surface-bg); }
 .section { padding-block: var(--section-pad-y); }
@@ -89,4 +91,7 @@
     padding-block: var(--space-12);
   }
   .hero-grid .photo-frame { justify-self: end; }
+}
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .section--hero { padding-block: var(--space-6); }
 }

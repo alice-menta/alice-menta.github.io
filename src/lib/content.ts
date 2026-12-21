@@ -1,23 +1,18 @@
 import { parseDocument } from 'yaml';
 import { z } from 'zod';
-import siteRaw from '../content/site.yml?raw';
-import guideRaw from '../content/guide.yml?raw';
-import centerRaw from '../content/center.yml?raw';
-import clinicRaw from '../content/clinic.yml?raw';
-import trainingRaw from '../content/training.yml?raw';
-import contactRaw from '../content/contact.yml?raw';
 import { hasContactControls, isContactEmail, isContactPhone } from './contact-values';
 import { contactRules, findContactLeak } from './contact-leaks.mjs';
 import {
-  AUDIENCE_KEYS, FORMAT_FRAGMENTS, FORMAT_KEYS, getPagePath, guideFragment, localFragment,
-  type AudienceKey, type PageKey,
+  AREA_KEYS, AUDIENCE_KEYS, PROJECT_SLUG_PATTERN, getPagePath, getProjectPath,
+  type AreaKey, type AudienceKey, type MenuKey, type PageKey,
 } from './routes';
 
 const object = z.strictObject;
 const line = z.string().refine((value) => !hasContactControls(value) && !/[\u2028\u2029]/.test(value), 'Expected a single line without controls')
   .trim().min(1, 'Required text');
 const text = z.string().trim().min(1, 'Required text');
-const optional = (schema: typeof line | typeof text) => z.preprocess(
+/** Absent, null and empty string all mean "not set". */
+const optional = <T extends z.ZodType>(schema: T) => z.preprocess(
   (value) => value === null || (typeof value === 'string' && !value.trim()) ? undefined : value,
   schema.optional(),
 );
@@ -28,34 +23,82 @@ const photo = object({
   alt: line,
 });
 const pair = object({ title: line, text });
+const pairs = (min: number, max: number) => z.array(pair).min(min).max(max);
+const paragraphs = z.array(text).min(1).max(6);
+const hero = object({ eyebrow: line, title: line, intro: text, image: photo });
+const topics = object({
+  title: line, intro: optional(text),
+  groups: z.array(object({ title: optional(line), items: z.array(line).min(1).max(14) })).min(1).max(6),
+});
+const steps = object({ title: line, intro: optional(text), items: pairs(1, 8) });
 const opening = object({ title: line, intro: text, aim: text, image: photo });
 const example = object({ title: line, intro: text, first: pair, next: pair, check: text, image: photo });
-const pairs = (max: number) => z.array(pair).min(1).max(max);
+const letterItem = object({ letter: line, title: line, text });
+const PROJECT_KINDS = ['corso', 'laboratorio', 'progetto', 'collaborazione', 'approfondimento'] as const;
+const page = { seo: metadata, prompt: text };
+
 const siteSchema = object({
   name: line, brand: line, role: line, logo: photo,
-  nav: object({ contexts: line, method: line, profile: line, privacy: line }),
+  nav: object({ home: line, privacy: line, areas: line, audiences: line, projects: line }),
   action: line,
   ui: object({
     skip: line, primary: line, secondary: line, open: line, close: line, back: line, returnHome: line,
-    profileLink: line, methodLink: line, exampleLabel: line, checkLabel: line,
+    readMore: line, exampleLabel: line, checkLabel: line, phaseMore: line, allProjects: line,
+    kinds: object({ corso: line, laboratorio: line, progetto: line, collaborazione: line, approfondimento: line }),
   }),
   legalLine: optional(line),
 });
-const guideSchema = object({
-  seo: metadata,
-  hero: object({ title: line, intro: text, question: line, image: photo }),
-  method: object({ title: line, intro: text, consulting: pair, classroom: pair, onsite: pair, medical: pair }),
-  timing: pair,
-  profile: object({ title: line, intro: text, text, principle: line, trainingLink: line, image: photo }),
-  education: object({ title: line, items: pairs(10) }),
-  prompt: text,
+const homeSchema = object({
+  ...page, hero,
+  principle: object({ text: line, note: optional(text) }),
+  areas: object({ title: line, intro: text }),
+  thread: object({ title: line, items: pairs(3, 3) }),
+  guida: object({ title: line, text, action: line }),
+  audiences: object({ title: line, intro: text }),
+  experience: object({ title: line, paragraphs, facts: z.array(line).min(2).max(4), image: photo, action: line }),
+  projects: optional(object({ title: line, intro: text })),
+});
+const profileSchema = object({
+  label: line, summary: text, ...page, hero,
+  story: object({ title: line, paragraphs, image: photo }),
+  field: object({ title: line, intro: optional(text), items: pairs(3, 6) }),
+  principle: object({ title: line, intro: optional(text), items: pairs(3, 3) }),
+  education: object({ title: line, items: pairs(1, 10) }),
+});
+const areaSchema = object({
+  label: line, summary: text, ...page, hero,
+  intro: object({ title: line, paragraphs }),
+  topics,
+  approach: optional(steps),
+  aim: object({ title: line, text }),
+  statement: optional(line),
+  recipients: optional(object({ title: line, items: z.array(line).min(1).max(8) })),
+});
+const guidaSchema = object({
+  label: line, summary: text, ...page,
+  mark: object({ name: line, symbol: line, logo: optional(photo) }),
+  hero,
+  intro: object({ title: line, paragraphs }),
+  quote: text,
+  ream: object({ title: line, intro: text, items: z.array(letterItem).min(1).max(6) }),
+  phases: object({
+    title: line, intro: text,
+    items: z.array(object({ letter: line, title: line, summary: text, details: paragraphs })).length(5),
+  }),
+  outcomes: topics,
+  contexts: object({ title: line, intro: optional(text), items: pairs(2, 6) }),
+  delivery: object({ title: line, intro: optional(text), items: pairs(1, 6) }),
+  book: object({ title: line, text }),
+  projects: object({ title: line, intro: text }),
 });
 const audienceSchema = object({
-  label: line, seo: metadata, hero: opening, example,
-  work: object({ title: line, items: pairs(6) }),
+  label: line, summary: text, seo: metadata, hero: opening, example,
+  work: object({ title: line, items: pairs(1, 6) }),
   duration: optional(text), trust: text, prompt: text,
 });
 const contactSchema = object({
+  label: line, seo: metadata,
+  hero: object({ eyebrow: line, title: line, intro: text, image: photo }),
   title: line, caution: text,
   channels: object({
     email: line.refine(isContactEmail, 'Expected a valid email address'),
@@ -64,24 +107,52 @@ const contactSchema = object({
   }),
   copy: object({ email: line, phone: line, emailSuccess: line, phoneSuccess: line, failure: text }),
   fallback: text, error: text,
-  privacy: object({
-    title: line, items: pairs(10),
-    contactLink: line,
-  }),
+  privacy: object({ title: line, items: pairs(1, 10), contactLink: line }),
+});
+const projectsSchema = object({
+  label: line, seo: metadata, prompt: text,
+  hero: object({ title: line, intro: text }),
+});
+const projectSchema = object({
+  title: line,
+  kind: z.enum(PROJECT_KINDS),
+  status: optional(line),
+  date: optional(z.preprocess(
+    (value) => value instanceof Date ? value.toISOString().slice(0, 10) : value,
+    z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected YYYY-MM-DD').refine((value) => !Number.isNaN(Date.parse(value)), 'Expected a real date'),
+  )),
+  summary: text, body: paragraphs, image: optional(photo), guida: z.boolean(),
 });
 
-const schemas = { site: siteSchema, guide: guideSchema, center: audienceSchema, clinic: audienceSchema, training: audienceSchema, contact: contactSchema };
-const sources = { site: siteRaw, guide: guideRaw, center: centerRaw, clinic: clinicRaw, training: trainingRaw, contact: contactRaw };
+const schemas = {
+  site: siteSchema, home: homeSchema, profile: profileSchema,
+  consulting: areaSchema, people: areaSchema, training: areaSchema, onsite: areaSchema,
+  guida: guidaSchema, contact: contactSchema,
+  center: audienceSchema, clinic: audienceSchema, academy: audienceSchema,
+  projects: projectsSchema,
+};
 type DocumentKey = keyof typeof schemas;
+const DOCUMENT_KEYS = Object.keys(schemas) as DocumentKey[];
 type Documents = { [K in DocumentKey]: z.infer<(typeof schemas)[K]> };
+export type RawContent = Record<DocumentKey, string>;
+export type RawProjects = Record<string, string>;
 export type PhotoData = z.infer<typeof photo>;
 export type PairContent = z.infer<typeof pair>;
+export type TopicsContent = z.infer<typeof topics>;
+export type StepsContent = z.infer<typeof steps>;
+export type HeroContent = z.infer<typeof hero>;
 export type SiteContent = Documents['site'];
-export type GuideContent = Documents['guide'];
+export type HomeContent = Documents['home'];
+export type ProfileContent = Documents['profile'];
+export type AreaContent = Documents[AreaKey];
+export type GuidaContent = Documents['guida'];
 export type AudienceContent = Documents[AudienceKey];
 export type ContactContent = Documents['contact'];
+export type ProjectsPageContent = Documents['projects'];
+export type ProjectKind = (typeof PROJECT_KINDS)[number];
+export type ProjectContent = z.infer<typeof projectSchema> & { slug: string };
 
-export function contentFile(key: DocumentKey) {
+export function contentFile(key: DocumentKey | `progetti/${string}`) {
   return `src/content/${key}.yml`;
 }
 
@@ -92,17 +163,19 @@ export class ContentValidationError extends Error {
   }
 }
 
-function parseContent<K extends DocumentKey>(key: K, raw: string): Documents[K] {
-  const file = contentFile(key);
-  let input: unknown;
+function parseYaml(file: string, raw: string | undefined): unknown {
+  if (raw === undefined) throw new ContentValidationError(file, ['$: Missing file']);
   try {
     const doc = parseDocument(raw, { prettyErrors: false });
     if (doc.errors.length || doc.warnings.length) throw new Error();
-    input = doc.toJS({ maxAliasCount: 0 });
+    return doc.toJS({ maxAliasCount: 0 });
   } catch {
     throw new ContentValidationError(file, ['$: Invalid YAML']);
   }
-  const result = schemas[key].safeParse(input);
+}
+
+function parseWith<S extends z.ZodType>(file: string, schema: S, raw: string | undefined): z.infer<S> {
+  const result = schema.safeParse(parseYaml(file, raw));
   if (!result.success) {
     throw new ContentValidationError(file, result.error.issues.map((issue) => {
       const field = issue.path.length ? issue.path.map(String).join('.') : '$';
@@ -111,53 +184,93 @@ function parseContent<K extends DocumentKey>(key: K, raw: string): Documents[K] 
       return `${field}: ${constraint}`;
     }));
   }
-  return result.data as Documents[K];
+  return result.data;
 }
 
-export function loadContent(raw: Record<DocumentKey, string> = sources): Documents {
-  const documents = {
-    site: parseContent('site', raw.site),
-    guide: parseContent('guide', raw.guide),
-    center: parseContent('center', raw.center),
-    clinic: parseContent('clinic', raw.clinic),
-    training: parseContent('training', raw.training),
-    contact: parseContent('contact', raw.contact),
-  };
+export function compareProjects(a: ProjectContent, b: ProjectContent) {
+  if (a.date && b.date && a.date !== b.date) return a.date < b.date ? 1 : -1;
+  if (!!a.date !== !!b.date) return a.date ? -1 : 1;
+  return a.title.localeCompare(b.title, 'it');
+}
+
+interface LoadedContent { documents: Documents; projects: ProjectContent[] }
+
+export function loadContent(raw: RawContent = rawDocuments, rawProjects: RawProjects = rawProjectEntries): LoadedContent {
+  const documents = Object.fromEntries(DOCUMENT_KEYS.map((key) => [
+    key, parseWith(contentFile(key), schemas[key], raw[key]),
+  ])) as Documents;
+  const projects = Object.entries(rawProjects).map(([slug, source]) => {
+    const file = contentFile(`progetti/${slug}`);
+    if (!PROJECT_SLUG_PATTERN.test(slug)) throw new ContentValidationError(file, ['$: File name must match [a-z0-9-]']);
+    return { ...parseWith(file, projectSchema, source), slug };
+  }).sort(compareProjects);
+
   const rules = contactRules(documents.contact.channels);
-  function inspect(key: DocumentKey, value: unknown, field = '') {
+  function inspect(file: string, value: unknown, field = '', skip = false) {
     if (typeof value === 'string') {
-      if (key === 'contact' && (field === 'channels.email' || field === 'channels.phone')) return;
+      if (skip) return;
       const leak = findContactLeak(value, rules);
-      if (leak) throw new ContentValidationError(contentFile(key), [`${field}: ${leak}`]);
+      if (leak) throw new ContentValidationError(file, [`${field}: ${leak}`]);
     } else if (value && typeof value === 'object') {
-      for (const [part, entry] of Object.entries(value)) inspect(key, entry, field ? `${field}.${part}` : part);
+      for (const [part, entry] of Object.entries(value)) {
+        const path = field ? `${field}.${part}` : part;
+        inspect(file, entry, path, file === contentFile('contact') && (path === 'channels.email' || path === 'channels.phone'));
+      }
     }
   }
-  for (const key of Object.keys(schemas) as DocumentKey[]) inspect(key, documents[key]);
-  return documents;
+  for (const key of DOCUMENT_KEYS) inspect(contentFile(key), documents[key]);
+  for (const project of projects) inspect(contentFile(`progetti/${project.slug}`), project);
+  return { documents, projects };
 }
 
-let cache: Documents | undefined;
+const rawFiles = import.meta.glob('../content/*.yml', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const rawProjectFiles = import.meta.glob('../content/progetti/*.yml', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const rawDocuments = Object.fromEntries(DOCUMENT_KEYS.map((key) => [key, rawFiles[`../content/${key}.yml`]])) as RawContent;
+const rawProjectEntries: RawProjects = Object.fromEntries(Object.entries(rawProjectFiles).map(([file, source]) => [
+  file.slice(file.lastIndexOf('/') + 1).replace(/\.yml$/, ''), source,
+]));
+
+let cache: LoadedContent | undefined;
 const getContent = () => cache ??= loadContent();
-export const getSiteContent = () => getContent().site;
-export const getGuideContent = () => getContent().guide;
-export const getAudienceContent = (key: AudienceKey) => getContent()[key];
-export const getContactContent = () => getContent().contact;
-export const getPageSeo = (page: PageKey) => getContent()[page].seo;
-export const getPagePrompt = (page: PageKey) => getContent()[page].prompt;
+export const getSiteContent = () => getContent().documents.site;
+export const getHomeContent = () => getContent().documents.home;
+export const getProfileContent = () => getContent().documents.profile;
+export const getAreaContent = (key: AreaKey) => getContent().documents[key];
+export const getGuidaContent = () => getContent().documents.guida;
+export const getAudienceContent = (key: AudienceKey) => getContent().documents[key];
+export const getContactContent = () => getContent().documents.contact;
+export const getProjectsPageContent = () => getContent().documents.projects;
+export const getPageSeo = (page: PageKey) => getContent().documents[page].seo;
+/** The contact page has no closing prompt: it is the contact section. */
+export const getPagePrompt = (page: PageKey): string | undefined => {
+  const document = getContent().documents[page];
+  return 'prompt' in document ? document.prompt : undefined;
+};
 
-export function getAudiences(documents = getContent()) {
-  return AUDIENCE_KEYS.map((key) => ({ key, href: getPagePath(key), label: documents[key].label }));
+export function getPageLabel(page: PageKey, documents = getContent().documents): string {
+  return page === 'home' ? documents.site.nav.home : documents[page].label;
 }
 
-export function getFormats(guide = getGuideContent()) {
-  return FORMAT_KEYS.map((key) => {
-    const fragment = FORMAT_FRAGMENTS[key];
-    return { key, fragment, href: guideFragment(fragment), localHref: localFragment(fragment), ...guide.method[key] };
-  });
+export const getProjects = () => getContent().projects;
+export const hasProjects = () => getProjects().length > 0;
+export const getProject = (slug: string) => getProjects().find((project) => project.slug === slug);
+export const getGuidaProjects = () => getProjects().filter((project) => project.guida);
+export const getLatestProjects = (count: number) => getProjects().slice(0, count);
+export const getProjectHref = (project: Pick<ProjectContent, 'slug'>) => getProjectPath(project.slug);
+
+export function getMenu(documents = getContent().documents): Array<{ key: MenuKey; href: string; label: string }> {
+  return (['home', 'profile', 'consulting', 'people', 'training', 'guida', 'onsite', 'contact'] as const)
+    .map((key) => ({ key, href: getPagePath(key), label: getPageLabel(key, documents) }));
 }
 
-export function getTiming(page: PageKey, documents = getContent()): PairContent {
-  const { timing } = documents.guide;
-  return page === 'guide' ? timing : { ...timing, text: documents[page].duration ?? timing.text };
+export function getAreas(documents = getContent().documents) {
+  return AREA_KEYS.map((key) => ({
+    key, href: getPagePath(key), label: documents[key].label, summary: documents[key].summary, image: documents[key].hero.image,
+  }));
+}
+
+export function getAudiences(documents = getContent().documents) {
+  return AUDIENCE_KEYS.map((key) => ({
+    key, href: getPagePath(key), label: documents[key].label, summary: documents[key].summary, image: documents[key].hero.image,
+  }));
 }

@@ -1,0 +1,29 @@
+---
+import Photo from '../Photo.astro';
+import Section from './Section.astro';
+import type { PhotoData } from '../../lib/content';
+import type { MediaContext } from '../../lib/media';
+
+interface Props {
+  name: string;
+  title: string;
+  paragraphs: string[];
+  /** Fragment id that makes the section an anchor target. */
+  id?: string;
+  image?: PhotoData;
+  context?: MediaContext;
+  imageSlot?: 'feature' | 'portrait';
+  lead?: boolean;
+  theme?: 'guida';
+}
+const { name, title, paragraphs, id, image, context, imageSlot = 'feature', lead = false, theme } = Astro.props;
+---
+<Section labelledby={name} {id} {theme} class="text-block">
+  <div class:list={['stack prose text-block__copy', image ? 'col-d-1-6' : 'col-d-1-8']}>
+    <h2 class="target-heading" id={name}>{title}</h2>
+    {paragraphs.map((paragraph, index) => <p class={lead && index === 0 ? 't-lead' : undefined}>{paragraph}</p>)}
+    <slot />
+  </div>
+  {image && context && <Photo photo={image} kind={imageSlot} {context} class="text-block__photo col-d-8-12" />}
+  <slot name="after" />
+</Section>
