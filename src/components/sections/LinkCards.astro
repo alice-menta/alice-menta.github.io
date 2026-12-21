@@ -1,5 +1,4 @@
 ---
-import Icon from '../Icon.astro';
 import Photo from '../Photo.astro';
 import type { PhotoData } from '../../lib/content';
 import type { MediaContext } from '../../lib/media';
@@ -26,7 +25,7 @@ const Heading = `h${level}` as 'h2' | 'h3';
           <a class="link-card__link" {href}><span class="link-card__title">{title}</span></a>
         </Heading>
         <p>{text}</p>
-        <p class="link-card__more" aria-hidden="true"><span>{more}</span><Icon name="arrow-right" /></p>
+        <p class="link-card__more" aria-hidden="true"><span>{more}</span></p>
       </div>
     </li>
   ))}

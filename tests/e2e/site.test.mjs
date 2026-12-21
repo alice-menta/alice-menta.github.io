@@ -331,7 +331,7 @@ test('mobile menu contains focus and closes across the 1280px breakpoint', async
   });
 });
 
-test('keeps the contact arrow with the final line and preserves selection through emergency wraps', async () => {
+test('wraps long email addresses after the @ and preserves selection', async () => {
   for (const [width, query, email] of [[375, '', channels.email], [320, '?long-contact', longEmail]]) {
     await viewport(width, 812);
     const path = '/' + query + contactHash;
@@ -340,28 +340,25 @@ test('keeps the contact arrow with the final line and preserves selection throug
     await page.evaluate('document.fonts.ready.then(() => true)');
     const layout = await page.evaluate(`(() => {
       const label = document.querySelector('[data-channel=email] .text-link__label');
-      const end = label.querySelector('.contact-value__end');
       const range = document.createRange();
       const textRect = (node) => {
         range.selectNodeContents(node);
         return range.getBoundingClientRect();
       };
       const first = textRect(label.firstChild);
-      const last = textRect(end.firstChild);
-      const arrow = end.querySelector('svg').getBoundingClientRect();
+      const last = textRect(label.lastChild);
       range.selectNodeContents(label);
       getSelection().removeAllRanges();
       getSelection().addRange(range);
       return {
         wrapped: last.top > first.top,
-        attached: arrow.top < last.bottom && arrow.bottom > last.top && Math.abs(arrow.left - last.right - 8) < 1,
         overflow: document.documentElement.scrollWidth > innerWidth,
         breakAfter: label.querySelector('wbr').previousSibling.textContent,
         selection: getSelection().toString(),
       };
     })()`);
     assert.deepEqual(layout, {
-      wrapped: true, attached: true, overflow: false, breakAfter: email.split('@')[0] + '@', selection: email,
+      wrapped: true, overflow: false, breakAfter: email.split('@')[0] + '@', selection: email,
     }, `Email at ${width}px`);
     await tabTo(emailLink);
   }
@@ -441,18 +438,16 @@ test('wraps long link labels without clipping, including in forced colors', asyn
       const link = document.querySelector('.hero-actions .text-link');
       const label = link.firstElementChild;
       label.textContent = label.textContent.repeat(12);
-      const icon = link.querySelector('svg');
       link.focus();
       const bounds = label.getBoundingClientRect();
       return {
         multi: bounds.height > 44,
         lines: getComputedStyle(label).textDecorationLine,
-        size: icon.getBoundingClientRect().width,
         focus: getComputedStyle(link).outlineWidth,
         overflow: document.documentElement.scrollWidth > innerWidth,
       };
     })()`);
-    assert.deepEqual(linkStyle, { multi: true, lines: 'underline', size: 20, focus: '3px', overflow: false });
+    assert.deepEqual(linkStyle, { multi: true, lines: 'underline', focus: '3px', overflow: false });
   } finally {
     await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   }

@@ -16,10 +16,9 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  html[data-motion="enhanced"] :is(.text-link .icon, .action, .brand-link img) {
+  html[data-motion="enhanced"] :is(.action, .brand-link img) {
     transition: transform 160ms var(--ease-interaction);
   }
-  html[data-motion="enhanced"] .text-link:hover .icon--arrow-right { transform: translateX(3px); }
   html[data-motion="enhanced"] .brand-link:hover img { transform: scale(1.02); }
   html[data-motion="enhanced"] .action:hover { transform: translateY(-2px); }
   html[data-motion="enhanced"] .action:active { transform: translateY(1px); transition-duration: 90ms; }

@@ -37,13 +37,12 @@ body {
   font: 400 var(--text-body)/1.58 var(--font-sans);
 }
 [hidden] { display: none !important; }
-h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+h1, h2, h3, p { margin: 0; overflow-wrap: break-word; }
 h1, h2 { font-family: var(--font-serif); font-weight: 450; text-wrap: balance; }
 h1 { font-size: var(--text-h1); line-height: 1.04; letter-spacing: -.035em; max-inline-size: 19ch; }
 h2 { font-size: var(--text-h2); line-height: 1.09; letter-spacing: -.025em; max-inline-size: 26ch; }
 h3 { font: 600 var(--text-h3)/1.28 var(--font-sans); letter-spacing: -.015em; }
 p { max-inline-size: 62ch; }
-.prose p, .prose li { hyphens: auto; }
 .prose > h3 + p { margin-block-start: var(--rhythm-heading); }
 .prose > p + p { margin-block-start: var(--rhythm-paragraph); }
 .t-lead { max-inline-size: 46ch; font-size: var(--text-lead); line-height: 1.5; letter-spacing: -.01em; }
@@ -102,6 +101,11 @@ p { max-inline-size: 62ch; }
   font-weight: 700;
   padding-inline: var(--space-2);
 }
+/* Main menu: only the page you are on is underlined. */
+.nav-link .text-link__label { text-decoration-line: none; }
+.nav-link:is(:hover, :focus-visible) .text-link__label,
+.nav-link[aria-current="page"] .text-link__label { text-decoration-line: underline; }
+.nav-link[aria-current="page"] { background: none; font-weight: 600; padding-inline: 0; }
 .action, .command {
   justify-content: center;
   border-radius: var(--radius-control);
