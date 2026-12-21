@@ -1,71 +1,105 @@
-label: Metodo GUIDA™
-summary: Il mio modello professionale di consulenza e relazione, nato in oltre vent’anni nel settore beauty e medico-estetico.
+label: Metodo GUIDA®
+summary: Il mio modello professionale di consulenza e relazione. Non insegna a convincere, insegna ad accompagnare.
 seo:
-  title: Metodo GUIDA™ | Consulenza e relazione | Alice Menta
-  description: Il Metodo GUIDA™ aiuta i professionisti del beauty e della medicina estetica a comprendere le persone e a costruire proposte coerenti. Libro in arrivo.
-prompt: Vuoi portare il Metodo GUIDA™ nella tua struttura o sapere quando uscirà il libro? Scrivimi.
+  title: Metodo GUIDA® | Consulenza e relazione | Alice Menta
+  description: Il Metodo GUIDA® porta più etica, ascolto e professionalità nella consulenza beauty e medico-estetica. Filosofia REAM™ e cinque fasi per accompagnare le persone a una scelta consapevole.
+prompt: Vuoi portare il Metodo GUIDA® nella tua struttura o sapere quando uscirà il libro? Scrivimi.
 mark:
   name: Metodo GUIDA
-  symbol: ™
+  symbol: ®
+  logo:
+    src: /media/metodo-guida-logo.png
+    alt: "Metodo GUIDA: relazione, empatia, ascolto, metodo."
 hero:
   eyebrow: Il metodo di Alice Menta
-  title: Metodo GUIDA™, consulenza e relazione autentiche
-  intro: Un modello professionale nato in oltre vent’anni nel settore beauty e medico-estetico. Aiuta a comprendere le persone, esplorare i loro bisogni e costruire proposte coerenti.
+  title: Metodo GUIDA®, consulenza e relazione autentiche
+  intro: Un approccio proprietario che trasforma la consulenza nel beauty e nel medical beauty in una relazione di valore, non in una semplice fase di vendita. Non insegna a convincere, insegna ad accompagnare.
   image:
     src: /media/conversation.jpg
     alt: Alice conversa con la persona seduta di fronte a lei e accompagna le parole con un gesto della mano.
 intro:
   title: Un metodo, non un copione
   paragraphs:
-    - Il Metodo GUIDA™ è il mio modello professionale di consulenza e relazione. L’ho sviluppato attraverso l’esperienza maturata in oltre vent’anni nel settore beauty e medico-estetico.
-    - Non è un semplice corso di vendita e non è un insieme di frasi da imparare a memoria. È un metodo che aiuta i professionisti a sviluppare la capacità di comprendere le persone, esplorare i loro bisogni, individuare obiettivi e costruire proposte coerenti.
-    - Ha una propria identità, ma resta legato al mio modo di lavorare. Il suo fondamento è la filosofia REAM.
+    - Il Metodo GUIDA® è il mio modello professionale di consulenza e relazione. Nasce dall’esigenza di portare più etica, più ascolto e più professionalità in un settore dove spesso la tecnica rischia di sovrastare la persona.
+    - Non è un semplice corso di vendita e non è un insieme di frasi da imparare a memoria. È una struttura che aiuta i professionisti a comprendere le persone, esplorare i loro bisogni e accompagnarle verso una scelta consapevole e realistica.
+    - Alla base c’è la filosofia REAM™, a cui si integra la struttura operativa in cinque fasi G.U.I.D.A.
 quote: Non insegno alle persone a recitare una consulenza perfetta. Insegno loro a sviluppare le competenze per gestire una consulenza autentica, anche quando la conversazione prende una direzione inaspettata.
+origin:
+  title: Perché è nato il metodo
+  paragraphs:
+    - Osservando ciò che accadeva ogni giorno nei centri (relazioni veloci, ascolto superficiale, domande chiuse, assenza di direzione) ho capito che serviva qualcosa di più di una filosofia. Servivano una pratica e un metodo quotidiani, chiari, concreti, replicabili e testati ogni giorno nella realtà dei centri.
+    - Un modo di lavorare che aiutasse davvero le professioniste e i professionisti a guidare le persone attraverso un percorso consapevole. È così che è nato il Metodo GUIDA®.
+    - Non nasce per piacere a tutti, ma per aiutare davvero. Inizia dalle persone, da chi sei tu come professionista e da chi hai davanti. Non più “So fare questo trattamento”, ma “Come posso accompagnarti verso il risultato che desideri?”.
 ream:
-  title: La filosofia REAM
-  intro: REAM rappresenta i principi che guidano il mio approccio alla relazione e alla consulenza. Sono la base su cui poggiano le cinque fasi di GUIDA.
+  title: La filosofia REAM™
+  intro: REAM™ non è solo un acronimo, ma una sequenza e l’ordine naturale della guida. Prima si costruisce la relazione, poi si comprende il mondo dell’altro, si accoglie ciò che porta con sé e solo alla fine si applica la tecnica. Se inverti l’ordine, il metodo diventa una tecnica. Se lo rispetti, diventa un’esperienza.
   items:
     - letter: R
-      title: "[Da completare con Alice] Principio della lettera R"
-      text: "[Da completare con Alice] Spiegazione breve di che cosa significa la R e di come guida la relazione con la persona."
+      title: Relazione
+      text: Creo un contatto umano, sicuro, autentico.
     - letter: E
-      title: "[Da completare con Alice] Principio della lettera E"
-      text: "[Da completare con Alice] Spiegazione breve di che cosa significa la E e di come guida la relazione con la persona."
+      title: Empatia
+      text: Entro nel mondo dell’altro, senza giudizio.
     - letter: A
-      title: "[Da completare con Alice] Principio della lettera A"
-      text: "[Da completare con Alice] Spiegazione breve di che cosa significa la A e di come guida la relazione con la persona."
+      title: Ascolto
+      text: Ascolto davvero, non per rispondere ma per comprendere.
     - letter: M
-      title: "[Da completare con Alice] Principio della lettera M"
-      text: "[Da completare con Alice] Spiegazione breve di che cosa significa la M e di come guida la relazione con la persona."
+      title: Metodo
+      text: Solo a questo punto applico la tecnica, la struttura, il percorso.
 phases:
   title: Le cinque fasi di GUIDA
-  intro: Il metodo si sviluppa in cinque fasi. Ognuna ha un obiettivo e gli strumenti per raggiungerlo.
+  intro: Alla filosofia REAM™ si integra la struttura operativa G.U.I.D.A., che accompagna la consulenza dalla prima osservazione fino alla scelta.
   items:
     - letter: G
-      title: "[Da completare con Alice] Nome della fase G"
-      summary: "[Da completare con Alice] Sintesi di una frase di che cosa avviene nella prima fase."
+      title: Guarda
+      summary: Osserva la persona e ciò che comunica oltre le parole.
       details:
-        - "[Da completare con Alice] Descrizione della fase G: obiettivo, che cosa si fa e quali competenze si sviluppano."
+        - Osserva senza giudicare.
     - letter: U
-      title: "[Da completare con Alice] Nome della fase U"
-      summary: "[Da completare con Alice] Sintesi di una frase di che cosa avviene nella seconda fase."
+      title: Usa le domande
+      summary: Esplora bisogni, desideri e obiettivi reali.
       details:
-        - "[Da completare con Alice] Descrizione della fase U: obiettivo, che cosa si fa e quali competenze si sviluppano."
+        - Apri possibilità, chiarisci i bisogni e guida verso la consapevolezza. Le domande valgono più delle risposte.
     - letter: I
-      title: "[Da completare con Alice] Nome della fase I"
-      summary: "[Da completare con Alice] Sintesi di una frase di che cosa avviene nella terza fase."
+      title: Incontra la mappa
+      summary: Costruisci una visione condivisa della situazione.
       details:
-        - "[Da completare con Alice] Descrizione della fase I: obiettivo, che cosa si fa e quali competenze si sviluppano."
+        - Ogni cliente ha una mappa diversa. Comprendi chi hai davanti, non solo il problema che porta.
     - letter: D
-      title: "[Da completare con Alice] Nome della fase D"
-      summary: "[Da completare con Alice] Sintesi di una frase di che cosa avviene nella quarta fase."
+      title: Dai direzione
+      summary: Traduci ciò che hai compreso in una proposta chiara e coerente.
       details:
-        - "[Da completare con Alice] Descrizione della fase D: obiettivo, che cosa si fa e quali competenze si sviluppano."
+        - Guida con chiarezza, leadership gentile e visione.
     - letter: A
-      title: "[Da completare con Alice] Nome della fase A"
-      summary: "[Da completare con Alice] Sintesi di una frase di che cosa avviene nella quinta fase."
+      title: Accompagna alla scelta
+      summary: Sostieni una decisione consapevole, senza forzare.
       details:
-        - "[Da completare con Alice] Descrizione della fase A: obiettivo, che cosa si fa e quali competenze si sviluppano."
+        - Etica, presenza, responsabilità. Guidare una persona non significa convincerla o forzarla, ma accompagnarla verso una scelta consapevole e realistica.
+levels:
+  title: Tecnica, ruolo e identità
+  intro: Il Metodo GUIDA® non è solo un insieme di tecniche. È una struttura identitaria che lavora su tre livelli.
+  items:
+    - title: Tecnica
+      text: Come si gestisce una consulenza, come si pongono le domande, come si leggono le obiezioni e come si costruisce un percorso.
+    - title: Ruolo
+      text: Chi sei quando entri nella relazione. Non sei lì per vendere né per convincere, sei lì per guidare.
+    - title: Identità
+      text: Qui nasce la filosofia. Il metodo smette di essere tecnica e diventa esperienza, e la consulenza diventa un modo di pensare, non un insieme di frasi da dire.
+convictions:
+  title: Dieci convinzioni
+  intro: Il Metodo GUIDA® non si fonda su dieci tecniche, ma su dieci convinzioni.
+  groups:
+    - items:
+        - Prima della proposta viene la relazione.
+        - Chi guida ascolta prima di parlare.
+        - Ogni cliente ha una mappa diversa.
+        - La consulenza non convince, accompagna.
+        - La fiducia nasce dalla coerenza.
+        - Un team guida quando parla con una sola voce.
+        - Il ruolo si conquista con la responsabilità, non con il titolo.
+        - Le domande valgono più delle risposte.
+        - Il metodo è al servizio della persona, mai il contrario.
+        - Ogni persona merita una guida, non una proposta.
 outcomes:
   title: Obiettivi e competenze sviluppate
   intro: Il metodo allena la capacità di gestire una consulenza vera, non di ripetere un copione.
@@ -93,12 +127,12 @@ delivery:
   intro: Il metodo si trasferisce con la formazione e con il lavoro in struttura.
   items:
     - title: "[Da completare con Alice] Modalità di formazione"
-      text: "[Da completare con Alice] Come viene insegnato il Metodo GUIDA™: formati, destinatari e percorso di trasferimento."
+      text: "[Da completare con Alice] Come viene insegnato il Metodo GUIDA®: formati, destinatari e percorso di trasferimento."
     - title: Adattamento al contesto
       text: Gli strumenti vengono adattati alla struttura e alle competenze delle persone che li useranno.
 book:
-  title: Il libro sul Metodo GUIDA™
-  text: È in arrivo un libro dedicato al Metodo GUIDA™. Quando sarà disponibile, lo annuncerò in questa pagina.
+  title: Il libro sul Metodo GUIDA®
+  text: È in arrivo un libro dedicato al Metodo GUIDA®. Quando sarà disponibile, lo annuncerò in questa pagina.
 projects:
   title: Corsi, laboratori e approfondimenti
-  intro: Le iniziative dedicate al Metodo GUIDA™ le trovi qui, man mano che vengono pubblicate.
+  intro: Le iniziative dedicate al Metodo GUIDA® le trovi qui, man mano che vengono pubblicate.

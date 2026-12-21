@@ -63,7 +63,7 @@ test.each(AREA_KEYS)('area %s: intro, topics and aim in order', async (page) => 
   expect(html.includes('data-theme="guida"')).toBe(page === 'training');
 });
 
-test('guida: deep theme, four-letter tiles and five native phase disclosures', async () => {
+test('guida: own theme, logo or written mark, four-letter tiles, five phase disclosures and the method sections', async () => {
   const guida = content.getGuidaContent();
   const html = await render(Guida);
   expectStructure(html, [FRAGMENTS.ream, FRAGMENTS.phases]);
@@ -71,7 +71,9 @@ test('guida: deep theme, four-letter tiles and five native phase disclosures', a
   expect(html.match(/<summary\b/g)).toHaveLength(5);
   expect(html.match(/class="ream-tile"/g)?.length ?? 0).toBe(guida.ream.items.length);
   expect(html).toContain(content.getSiteContent().ui.phaseMore);
-  expect(html).toContain('guida-mark__word');
+  expect(html).toContain(guida.mark.logo ? 'data-photo-slot="mark"' : 'guida-mark__word');
+  for (const id of ['origin-title', 'levels-title', 'convictions-title']) expect(html).toContain(`id="${id}"`);
+  expect(html.match(/class="steps-item"/g)?.length ?? 0).toBe(guida.levels.items.length);
   expect(html).toContain(guida.quote.split('. ')[0]);
 });
 

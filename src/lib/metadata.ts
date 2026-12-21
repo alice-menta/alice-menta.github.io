@@ -1,7 +1,7 @@
 import { getAreas, getPageSeo, getSiteContent, type SiteContent } from './content';
 import { FRAGMENTS, getAbsoluteUrl, getPageFragmentPath, getPagePath, type PageKey } from './routes';
 
-export const THEME_COLOR = '#F5FBF9' as const;
+export const THEME_COLOR = '#FAF8F5' as const;
 const PERSON_PATH = getPageFragmentPath('profile', FRAGMENTS.person);
 
 export interface ResolvedMetadataAssets {

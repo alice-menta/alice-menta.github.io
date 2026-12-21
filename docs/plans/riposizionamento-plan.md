@@ -42,7 +42,9 @@
 
 ## 5. Contenuti da Alice, rilascio e dominio
 
-- [ ] Ricevere da Alice: significato di REAM, nomi e descrizioni delle cinque fasi di GUIDA, logo del Metodo GUIDA™, fotografie in aula, in consulenza e in struttura.
+- [x] Ricevere da Alice e inserire: filosofia REAM™, cinque fasi di GUIDA, tre livelli, dieci convinzioni, origine del metodo e logo del Metodo GUIDA®; palette del sito ricavata dai colori del logo.
+- [ ] Ricevere da Alice le fotografie in aula, in consulenza e in struttura, e verificare il permesso per le foto scattate nel vecchio centro.
+- [ ] Ricevere da Alice le modalità di formazione del metodo, i dati del libro (titolo, uscita, dove acquistarlo) e la conferma del nome della fase I (“Incontra la mappa” o “Incontra la persona”).
 - [ ] Sostituire tutti i segnaposto `[Da completare con Alice]` e far approvare ad Alice i testi.
 - [ ] Confermare con Alice diritti sulle fotografie, recapiti, uso di WhatsApp e informativa privacy (dati reali di titolare, finalità e conservazione).
 - [ ] Pubblicare su `https://alice-menta.github.io/` senza `public/CNAME` e verificare pagine, alias, ancore e recapiti.
