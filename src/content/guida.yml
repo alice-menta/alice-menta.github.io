@@ -52,29 +52,19 @@ phases:
   items:
     - letter: G
       title: Guarda
-      summary: Osserva la persona e ciò che comunica oltre le parole.
-      details:
-        - Osserva senza giudicare.
+      text: Osserva la persona e ciò che comunica oltre le parole. Osserva senza giudicare.
     - letter: U
       title: Usa le domande
-      summary: Esplora bisogni, desideri e obiettivi reali.
-      details:
-        - Apri possibilità, chiarisci i bisogni e guida verso la consapevolezza. Le domande valgono più delle risposte.
+      text: Esplora bisogni, desideri e obiettivi reali. Apri possibilità, chiarisci i bisogni e guida verso la consapevolezza. Le domande valgono più delle risposte.
     - letter: I
       title: Incontra la mappa
-      summary: Costruisci una visione condivisa della situazione.
-      details:
-        - Ogni cliente ha una mappa diversa. Comprendi chi hai davanti, non solo il problema che porta.
+      text: Costruisci una visione condivisa della situazione. Ogni cliente ha una mappa diversa. Comprendi chi hai davanti, non solo il problema che porta.
     - letter: D
       title: Dai direzione
-      summary: Traduci ciò che hai compreso in una proposta chiara e coerente.
-      details:
-        - Guida con chiarezza, leadership gentile e visione.
+      text: Traduci ciò che hai compreso in una proposta chiara e coerente. Guida con chiarezza, leadership gentile e visione.
     - letter: A
       title: Accompagna alla scelta
-      summary: Sostieni una decisione consapevole, senza forzare.
-      details:
-        - Etica, presenza, responsabilità. Guidare una persona non significa convincerla o forzarla, ma accompagnarla verso una scelta consapevole e realistica.
+      text: Sostieni una decisione consapevole, senza forzare. Etica, presenza, responsabilità. Guidare una persona non significa convincerla o forzarla, ma accompagnarla verso una scelta consapevole e realistica.
 levels:
   title: Tecnica, ruolo e identità
   intro: Il Metodo GUIDA® non è solo un insieme di tecniche. È una struttura identitaria che lavora su tre livelli.

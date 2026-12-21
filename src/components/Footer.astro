@@ -20,7 +20,7 @@ const groups = [
 ];
 const privacyHref = getPageFragmentPath('contact', FRAGMENTS.privacy);
 ---
-<footer class="surface-paper">
+<footer class="site-footer">
   <div class="container grid footer-grid">
     <div class="footer-identity col-t-1-8 col-d-1-4">
       <p class="footer-name">{site.name}</p>
@@ -44,7 +44,19 @@ const privacyHref = getPageFragmentPath('contact', FRAGMENTS.privacy);
   </div>
 </footer>
 <style>
-  footer { padding-block: var(--footer-pad); }
+  /* A dark ground in the logo's espresso brown, so the footer never shares a colour with the last section.
+     Contrast (WCAG) on #382c24: text 12.8, muted 7.6, links 8.5. */
+  footer {
+    --surface-bg: #382c24; /* the site ink, written out: --color-ink is redefined just below */
+    --color-ink: var(--color-paper);
+    --color-muted: #c9c1b6;
+    --color-accent: #bccfe0;
+    --color-accent-deep: var(--color-paper);
+    padding-block: var(--footer-pad);
+    color: var(--color-ink);
+    background: var(--surface-bg);
+  }
+  @media (forced-colors: active) { footer { background: Canvas; color: CanvasText; } }
   .footer-grid { row-gap: var(--space-8); }
   .footer-name { font-weight: 600; }
   .footer-groups { display: grid; gap: var(--space-8) var(--gutter); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); align-items: start; }

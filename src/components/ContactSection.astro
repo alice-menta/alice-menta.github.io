@@ -47,6 +47,29 @@ const { emailLabel, phoneLabel, chatLabel, reply } = channels;
   .contact-mount :global([data-channel="email"] .contact-value) {
     display: inline-block;
   }
+  /* Copy: an icon button; its name shows as a tooltip after a short hover, or at once on keyboard focus. */
+  .contact-mount :global(.copy-button) { position: relative; inline-size: 2.75rem; padding: 0; }
+  .contact-mount :global(.copy-button::after) {
+    content: attr(data-tooltip);
+    position: absolute;
+    inset-block-end: calc(100% + var(--space-2));
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-control);
+    color: var(--color-paper);
+    background: var(--color-ink);
+    font: 500 var(--text-note)/1.3 var(--font-sans);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .15s var(--ease-interaction), visibility 0s linear .15s;
+  }
+  .contact-mount :global(.copy-button:hover::after) { opacity: 1; visibility: visible; transition-delay: .4s, .4s; }
+  .contact-mount :global(.copy-button:focus-visible::after) { opacity: 1; visibility: visible; transition-delay: 0s; }
+  @media (prefers-reduced-motion: reduce) { .contact-mount :global(.copy-button::after) { transition: none; } }
+  @media (forced-colors: active) { .contact-mount :global(.copy-button::after) { border: 1px solid CanvasText; } }
   [data-contact-status]:not(:empty) { margin-block-start: var(--space-4); }
   @media (scripting: enabled) {
     .contact-mount[data-contact], .contact-mount:has(:global(address)) { min-block-size: 13rem; }

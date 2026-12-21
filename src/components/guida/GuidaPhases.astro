@@ -1,11 +1,10 @@
 ---
 import Section from '../sections/Section.astro';
-import { getSiteContent, type GuidaContent } from '../../lib/content';
+import type { GuidaContent } from '../../lib/content';
 import { FRAGMENTS } from '../../lib/routes';
 
 interface Props { phases: GuidaContent['phases'] }
 const { phases } = Astro.props;
-const { phaseMore } = getSiteContent().ui;
 ---
 <Section labelledby="phases-title" id={FRAGMENTS.phases} theme="guida" class="guida-phases">
   <div class="stack prose col-d-1-8">
@@ -13,18 +12,12 @@ const { phaseMore } = getSiteContent().ui;
     <p class="t-lead">{phases.intro}</p>
   </div>
   <ol class="plain-list phases-list col-d-1-12">
-    {phases.items.map(({ letter, title, summary, details }) => (
+    {phases.items.map(({ letter, title, text }) => (
       <li class="phase">
         <p class="phase__letter" aria-hidden="true">{letter}</p>
         <div class="phase__body prose">
           <h3>{title}</h3>
-          <p>{summary}</p>
-          <details class="phase__details">
-            <summary><span class="text-link__label">{phaseMore}<span class="sr-only"> {title}</span></span></summary>
-            <div class="phase__more prose">
-              {details.map((paragraph) => <p>{paragraph}</p>)}
-            </div>
-          </details>
+          <p>{text}</p>
         </div>
       </li>
     ))}

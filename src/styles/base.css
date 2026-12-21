@@ -86,21 +86,17 @@ p { max-inline-size: 62ch; }
   text-decoration: none;
 }
 .text-link, .text-link:visited { color: var(--color-accent); }
-.text-link__label {
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
+.text-link__label { min-inline-size: 0; overflow-wrap: anywhere; }
+.text-link:is(:hover, :focus-visible) { color: var(--color-accent-deep); }
+.text-link[aria-current="page"] { font-weight: 600; }
+/* Links are never underlined, except the page you are on in a menu and the email address and phone number. */
+.text-link[aria-current="page"] .text-link__label,
+:is([data-channel="email"], [data-channel="phone"]) .contact-value .text-link__label {
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: .18em;
   text-decoration-skip-ink: auto;
 }
-.text-link:is(:hover, :focus-visible) { color: var(--color-accent-deep); }
-.text-link:is(:hover, :focus-visible) .text-link__label { text-decoration-thickness: 3px; }
-.text-link[aria-current="page"] { font-weight: 600; }
-/* Menus (header and footer): only the page you are on is underlined, the rest on hover and focus. */
-.nav-link .text-link__label { text-decoration-line: none; }
-.nav-link:is(:hover, :focus-visible) .text-link__label,
-.nav-link[aria-current="page"] .text-link__label { text-decoration-line: underline; }
 .action, .command {
   justify-content: center;
   border-radius: var(--radius-control);

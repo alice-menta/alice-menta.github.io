@@ -33,19 +33,11 @@
 @media (min-width: 48rem) { .ream-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); } }
 @media (min-width: 64rem) { .ream-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-/* Five phases: big letter, title, summary and a native disclosure */
+/* Five phases: big letter, title and text */
 .phases-list { display: grid; gap: var(--space-3); }
 .phase { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); column-gap: var(--space-4); padding: var(--space-6); background: var(--tile-bg); }
 .phase__letter { margin: 0; font: 450 clamp(3.75rem, 3rem + 3vw, 6.5rem)/.85 var(--font-serif); color: var(--guida-blue); }
 .phase__body > p { margin-block-start: var(--space-2); }
-.phase__details summary {
-  display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 2.75rem; margin-block-start: var(--space-2);
-  color: var(--color-accent); font: 600 var(--text-ui)/1.35 var(--font-sans); cursor: pointer; list-style: none;
-}
-.phase__details summary::-webkit-details-marker { display: none; }
-.phase__details summary .text-link__label { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
-.phase__details summary:hover { color: var(--color-accent-deep); }
-.phase__more { display: grid; gap: var(--rhythm-paragraph); margin-block-start: var(--space-3); }
 @media (min-width: 48rem) { .phase { grid-template-columns: 6rem minmax(0, 1fr); column-gap: var(--gutter); } }
 @media (min-width: 64rem) { .phase { grid-template-columns: 9rem minmax(0, 40rem); } }
 @media (forced-colors: active) {

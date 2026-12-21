@@ -1,7 +1,8 @@
 ---
 export type IconName =
   | 'menu'
-  | 'close';
+  | 'close'
+  | 'copy';
 
 export interface Props {
   name: IconName;
@@ -30,6 +31,12 @@ const { name, class: className = '', ...rest } = Astro.props;
     <>
       <path d="M1 7H19" />
       <path d="M1 13H19" />
+    </>
+  )}
+  {name === 'copy' && (
+    <>
+      <rect x="7" y="7" width="10.5" height="10.5" rx="1.5" />
+      <path d="M13,4V3.5C13,2.67,12.33,2,11.5,2H4C3.17,2,2.5,2.67,2.5,3.5V11C2.5,11.83,3.17,12.5,4,12.5H4.5" />
     </>
   )}
   {name === 'close' && (
