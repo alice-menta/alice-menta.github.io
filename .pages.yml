@@ -328,11 +328,12 @@ content:
         required: true
         fields:
           - {name: name, label: Nome (es. Metodo GUIDA), type: string, required: true}
-          - {name: symbol, label: Simbolo (es. ™), type: string, required: true}
+          - {name: symbol, label: Simbolo (es. ®), type: string, required: true}
           - {name: logo, label: Logo da usare al posto del marchio scritto, component: photo}
       - {name: hero, component: hero, required: true}
       - {name: intro, component: textsection, required: true}
       - {name: quote, label: Citazione in grande, type: text, required: true}
+      - {name: origin, label: Perché è nato il metodo, component: textsection, required: true}
       - name: ream
         label: Filosofia REAM
         type: object
@@ -358,6 +359,8 @@ content:
               - {name: title, label: Nome della fase, type: string, required: true}
               - {name: summary, label: Sintesi, type: text, required: true}
               - {name: details, label: Dettaglio (paragrafi), type: text, required: true, list: {min: 1, max: 6}}
+      - {name: levels, label: Tecnica, ruolo e identità, component: steps, required: true}
+      - {name: convictions, label: Dieci convinzioni, component: topics, required: true}
       - {name: outcomes, label: Obiettivi e competenze, component: topics, required: true}
       - name: contexts
         label: Dove si applica

@@ -1,11 +1,15 @@
 :root {
-  --color-paper: #f5fbf9;
-  --color-stone: #dceee8;
+  /* Palette taken from the Metodo GUIDA logo: espresso and walnut browns, greige, dusty blue.
+     Ink and muted are the logo's own browns; the accent is the logo blue deepened for text and buttons.
+     Contrast (WCAG): ink on paper 12.8 / stone 10.9; muted on paper 5.6 / stone 4.8;
+     accent on paper 6.3 / stone 5.4; white on accent 6.7. */
+  --color-paper: #faf8f5;
+  --color-stone: #ebe7e0;
   --color-brand-surface: #f4f4f4;
-  --color-ink: #172d29;
-  --color-muted: #495f59;
-  --color-accent: #006855;
-  --color-accent-deep: #004b3e;
+  --color-ink: #382c24;
+  --color-muted: #74604c;
+  --color-accent: #3d5f7c;
+  --color-accent-deep: #2b4760;
   --surface-bg: var(--color-paper);
   --font-serif: 'Newsreader Variable', Georgia, serif;
   --font-sans: 'DM Sans Variable', Arial, sans-serif;

@@ -64,8 +64,8 @@ export const SLOT_CONFIGS: Record<PhotoSlot, SlotConfig> = {
     sizes: { mobile: fixed(64), tablet: fixed(76), desktop: fixed(88) },
   },
   mark: {
-    priority: 'lazy', widths: [160, 240, 320, 480],
-    sizes: { mobile: fixed(200), tablet: fixed(240), desktop: fixed(240) },
+    priority: 'lazy', widths: [320, 416, 640, 832],
+    sizes: { mobile: fixed(320), tablet: fixed(416), desktop: fixed(416) },
   },
   hero: {
     priority: 'hero', crop: true,

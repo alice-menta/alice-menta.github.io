@@ -13,7 +13,7 @@ const words = mark.name.trim().split(/\s+/);
 const word = words.pop() ?? mark.name;
 const small = words.join(' ');
 ---
-<p class={`guida-mark guida-mark--${size}`} aria-hidden={decorative ? 'true' : undefined}>
+<div class={`guida-mark guida-mark--${size}`} aria-hidden={decorative ? 'true' : undefined}>
   {mark.logo
     ? <Photo photo={mark.logo} kind="mark" context={{ document: contentFile('guida'), field: 'mark.logo' }} decorative={decorative} />
     : (
@@ -22,4 +22,4 @@ const small = words.join(' ');
         <span class="guida-mark__word">{word}<span class="guida-mark__symbol">{mark.symbol}</span></span>
       </>
     )}
-</p>
+</div>

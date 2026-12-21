@@ -72,7 +72,7 @@ test('builds opaque icons and links them from canonical and alias pages', async 
   const manifest = JSON.parse(await readDist('site.webmanifest', 'utf8'));
   assert.deepEqual(manifest, {
     name: 'Alice Menta Beauty Consultant', short_name: 'Alice Menta', start_url: '/', display: 'browser',
-    background_color: '#F5FBF9', theme_color: '#F5FBF9',
+    background_color: '#FAF8F5', theme_color: '#FAF8F5',
     icons: [192, 512].map((size) => ({
       src: `/icon-${size}.png`, sizes: `${size}x${size}`, type: 'image/png', purpose: 'any maskable',
     })),

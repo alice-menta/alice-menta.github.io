@@ -5,6 +5,7 @@ import GuidaReam from '../components/guida/GuidaReam.astro';
 import CardsSection from '../components/sections/CardsSection.astro';
 import PageHero from '../components/sections/PageHero.astro';
 import PairGrid from '../components/sections/PairGrid.astro';
+import Steps from '../components/sections/Steps.astro';
 import Statement from '../components/sections/Statement.astro';
 import TextBlock from '../components/sections/TextBlock.astro';
 import Topics from '../components/sections/Topics.astro';
@@ -26,8 +27,11 @@ const projects = getGuidaProjects();
 </PageHero>
 <TextBlock name="intro-title" title={guida.intro.title} paragraphs={guida.intro.paragraphs} lead />
 <Statement text={guida.quote} size="quote" quote />
+<TextBlock name="origin-title" title={guida.origin.title} paragraphs={guida.origin.paragraphs} />
 <GuidaReam ream={guida.ream} />
 <GuidaPhases phases={guida.phases} />
+<Steps name="levels-title" steps={guida.levels} />
+<Topics name="convictions-title" topics={guida.convictions} />
 <Topics name="outcomes-title" topics={guida.outcomes} />
 <PairGrid name="contexts-title" title={guida.contexts.title} intro={guida.contexts.intro} items={guida.contexts.items} />
 <PairGrid name="delivery-title" title={guida.delivery.title} intro={guida.delivery.intro} items={guida.delivery.items} variant="rows" />
