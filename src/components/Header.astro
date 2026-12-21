@@ -22,10 +22,10 @@ const isCurrent = (key: string) => key === page;
     </a>
     <nav class="header-nav" aria-label={site.ui.primary}>
       <ul class="plain-list header-links">
-        {barLinks.map(({ key, href, label }) => <li><TextLink {href} {label} icon="none" current={isCurrent(key)} /></li>)}
+        {barLinks.map(({ key, href, label }) => <li><TextLink class="nav-link" {href} {label} current={isCurrent(key)} /></li>)}
       </ul>
     </nav>
-    <Action compact class="header-action" icon={false} current={page === 'contact'} />
+    <Action compact class="header-action" current={page === 'contact'} />
     <button class="command menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" data-menu-open hidden>
       <span class="menu-toggle__label">{site.ui.open}</span><Icon name="menu" />
     </button>
@@ -37,10 +37,10 @@ const isCurrent = (key: string) => key === page;
       </button>
       <nav aria-label={site.ui.primary}>
         <ul class="plain-list">
-          {links.map(({ key, href, label }) => <li><TextLink {href} {label} icon="none" current={isCurrent(key)} /></li>)}
+          {links.map(({ key, href, label }) => <li><TextLink class="nav-link" {href} {label} current={isCurrent(key)} /></li>)}
         </ul>
       </nav>
-      <Action icon={false} current={page === 'contact'} />
+      <Action current={page === 'contact'} />
     </div>
   </dialog>
 </header>

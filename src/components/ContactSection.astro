@@ -45,8 +45,6 @@ const { emailLabel, phoneLabel, chatLabel, reply } = channels;
   .contact-mount :global([data-channel="email"] .contact-value) {
     display: inline-block;
   }
-  .contact-mount :global(.contact-value__end) { white-space: nowrap; }
-  .contact-mount :global(.contact-value__end .icon) { margin-inline-start: var(--space-2); }
   [data-contact-status]:not(:empty) { margin-block-start: var(--space-4); }
   @media (scripting: enabled) {
     .contact-mount[data-contact], .contact-mount:has(:global(address)) { min-block-size: 16rem; }

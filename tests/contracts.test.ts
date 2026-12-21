@@ -20,7 +20,7 @@ test('keeps link text, decoration and current state separate', async () => {
   } });
   expect(html).toMatch(/<a[^>]*aria-current="page"/);
   expect(html).toMatch(/<span[^>]*text-link__label[^>]*>Long destination.*<\/span>/);
-  expect(html).toMatch(/<svg[^>]*aria-hidden="true"/);
+  expect(html).not.toContain('<svg');
 });
 
 test('renders one contact payload and an inert contact template with readable fallback', async () => {
@@ -87,7 +87,7 @@ test.each(LEGACY_ALIASES)('keeps a minimal noindex fallback for $slug', async (e
   const container = await create();
   const html = await container.renderToString(LegacyAliasPage, { props: { alias: entry } });
   expect(html).toContain(`href="${entry.target}"`);
-  expect(html).toContain('icon--arrow-right');
+  expect(html).not.toContain('icon--arrow');
   expect(html).toContain(`content="0;url=${entry.target}"`);
   expect(html).toContain('noindex,follow');
   expect(html).toContain(getCanonicalUrl('home', import.meta.env.SITE));

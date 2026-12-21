@@ -26,7 +26,7 @@ const { page, seo, path, prompt = getPagePrompt(page) } = Astro.props;
 <html lang="it">
   <Head {page} {seo} {path} />
   <body id={FRAGMENTS.top} tabindex="-1" data-type="service">
-    <TextLink class="skip-link" href={localFragment(FRAGMENTS.main)} label={getSiteContent().ui.skip} icon="none" />
+    <TextLink class="skip-link" href={localFragment(FRAGMENTS.main)} label={getSiteContent().ui.skip} />
     <Header {page} />
     <main id={FRAGMENTS.main} tabindex="-1">
       <slot />
