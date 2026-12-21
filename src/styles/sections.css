@@ -1,9 +1,12 @@
 /* Reusable page sections. Ground alternates from the contact section upwards, so the last content section
-   is always paper against the stone contact block, whatever optional sections a page has. */
-:where(main > .section:nth-last-child(odd)) { --surface-bg: var(--color-stone); --tile-bg: var(--color-paper); }
-:where(main > .section:nth-last-child(even)) { --surface-bg: var(--color-paper); --tile-bg: var(--color-stone); }
+   is always paper against the stone contact block, whatever optional sections a page has. Only sections
+   are counted: the contact script that follows the last section inside main must not shift the count. */
+:where(main > .section:nth-last-child(odd of .section)) { --surface-bg: var(--color-stone); --tile-bg: var(--color-paper); }
+:where(main > .section:nth-last-child(even of .section)) { --surface-bg: var(--color-paper); --tile-bg: var(--color-stone); }
 :where(main > .section) { background: var(--surface-bg); }
 .hero { --surface-bg: var(--color-paper); --tile-bg: var(--color-stone); background: var(--surface-bg); }
+/* When the first section below is paper, the hero takes stone so the two never merge. */
+main > .hero:has(+ .section:not(.surface-stone):nth-last-child(even of .section)) { --surface-bg: var(--color-stone); --tile-bg: var(--color-paper); }
 :root {
   --text-statement: clamp(2.125rem, 1.3rem + 3.5vw, 4rem);
   --text-quote: clamp(1.625rem, 1.1rem + 2vw, 2.75rem);
