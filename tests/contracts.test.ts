@@ -7,7 +7,7 @@ import Header from '../src/components/Header.astro';
 import Footer from '../src/components/Footer.astro';
 import LegacyAliasPage from '../src/components/LegacyAlias.astro';
 import * as content from '../src/lib/content';
-import { FRAGMENTS, LEGACY_ALIASES, PRIMARY_LINKS, getCanonicalUrl, localFragment } from '../src/lib/routes';
+import { FRAGMENTS, LEGACY_ALIASES, getCanonicalUrl, getPagePath, localFragment } from '../src/lib/routes';
 import { decodeContactPayload } from '../src/scripts/contacts';
 import { initMoments, MOMENT_VISIBILITY_THRESHOLD } from '../src/scripts/moments';
 
@@ -28,7 +28,7 @@ test('renders one contact payload and an inert contact template with readable fa
   const contact = content.getContactContent();
   const channels = { ...contact.channels, email: 'sample@example.test', phone: '+39 021 234 5678' };
   const getContact = vi.spyOn(content, 'getContactContent').mockReturnValue({ ...contact, channels });
-  const html = await container.renderToString(ContactSection, { props: { prompt: content.getGuideContent().prompt } })
+  const html = await container.renderToString(ContactSection, { props: { prompt: content.getPagePrompt('home') } })
     .finally(() => getContact.mockRestore());
   const payloads = [...html.matchAll(/data-contact="([^"]+)"/g)];
   expect(payloads).toHaveLength(1);
@@ -47,17 +47,38 @@ test('renders one contact payload and an inert contact template with readable fa
   expect(privacy).toContain(contact.privacy.contactLink);
 });
 
-test('shares the local action, navigation targets and footer semantics', async () => {
+test('renders the menu in contract order with the contact action and aria-current', async () => {
   const container = await create();
-  const header = await container.renderToString(Header, { props: { page: 'guide' } });
-  expect(header).toContain(content.getSiteContent().action);
+  const site = content.getSiteContent();
+  const header = await container.renderToString(Header, { props: { page: 'people' } });
+  const bar = header.match(/<ul class="plain-list header-links[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? '';
+  const barHrefs = [...bar.matchAll(/href="([^"]+)"/g)].map(([, href]) => href);
+  expect(barHrefs).toEqual(['profile', 'consulting', 'people', 'training', 'guida', 'onsite'].map((key) => getPagePath(key as 'profile')));
+  expect(header).toMatch(/<a class="brand-link" href="\/"/);
+  expect(header).toContain(`href="${getPagePath('contact')}"`);
+  expect(header).toContain(site.action);
   expect(header).toMatch(/<button[^>]*data-menu-open[^>]*hidden/);
-  expect(header).not.toContain('aria-current');
-  for (const { href } of PRIMARY_LINKS) expect(header).toContain(`href="${href}"`);
-  expect(header.match(/icon--arrow-down/g)).toHaveLength(8);
-  const audienceHeader = await container.renderToString(Header, { props: { page: 'center' } });
-  expect(audienceHeader.match(/icon--arrow-right/g)).toHaveLength(6);
+  const dialog = header.match(/<dialog[\s\S]*<\/dialog>/)?.[0] ?? '';
+  expect(dialog).toContain(`href="${getPagePath('home')}"`);
+  expect(dialog).toContain(site.action);
+  // The current page is marked in the bar and in the dialog, never anywhere else.
+  expect(header.match(/aria-current="page"/g)).toHaveLength(2);
+  expect(bar).toMatch(/href="\/persone-e-leadership\/"[^>]*aria-current="page"|aria-current="page"[^>]*href="\/persone-e-leadership\/"/);
+  const contactHeader = await container.renderToString(Header, { props: { page: 'contact' } });
+  expect(contactHeader.match(/aria-current="page"/g)).toHaveLength(2);
+});
+
+test('lists areas, audiences, GUIDA, projects, profile, contact and privacy in the footer', async () => {
+  const container = await create();
+  const site = content.getSiteContent();
   const footer = await container.renderToString(Footer, { props: { page: 'center' } });
+  for (const key of ['consulting', 'people', 'training', 'onsite', 'center', 'clinic', 'academy', 'guida', 'home', 'profile', 'contact'] as const) {
+    expect(footer).toContain(`href="${getPagePath(key)}"`);
+  }
+  expect(footer.includes(`href="${getPagePath('projects')}"`)).toBe(content.hasProjects());
+  expect(footer).toContain(`href="${getPagePath('contact')}#${FRAGMENTS.privacy}"`);
+  expect(footer).toContain(site.nav.areas);
+  expect(footer).toContain(site.nav.audiences);
   expect(footer.match(/aria-current="page"/g)).toHaveLength(1);
   expect(footer).not.toContain('data-contact');
 });
@@ -69,7 +90,7 @@ test.each(LEGACY_ALIASES)('keeps a minimal noindex fallback for $slug', async (e
   expect(html).toContain('icon--arrow-right');
   expect(html).toContain(`content="0;url=${entry.target}"`);
   expect(html).toContain('noindex,follow');
-  expect(html).toContain(getCanonicalUrl('guide', import.meta.env.SITE));
+  expect(html).toContain(getCanonicalUrl('home', import.meta.env.SITE));
   expect(html).not.toMatch(/ld\+json|data-contact/);
 });
 

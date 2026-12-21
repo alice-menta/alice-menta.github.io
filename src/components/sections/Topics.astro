@@ -1,0 +1,24 @@
+---
+import Section from './Section.astro';
+import type { TopicsContent } from '../../lib/content';
+
+interface Props { name: string; topics: TopicsContent; id?: string; theme?: 'guida' }
+const { name, topics, id, theme } = Astro.props;
+const single = topics.groups.length === 1;
+---
+<Section labelledby={name} {id} {theme} class="topics">
+  <div class="stack prose col-d-1-8">
+    <h2 class="target-heading" id={name}>{topics.title}</h2>
+    {topics.intro && <p class="t-lead">{topics.intro}</p>}
+  </div>
+  <div class:list={['topics-groups col-d-1-12', { 'topics-groups--single': single }]}>
+    {topics.groups.map((group) => (
+      <div class="topics-group">
+        {group.title && <h3 class="topics-group__title">{group.title}</h3>}
+        <ul class:list={['plain-list topics-list', { 'topics-list--columns': single }]}>
+          {group.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+</Section>

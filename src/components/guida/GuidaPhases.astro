@@ -1,0 +1,33 @@
+---
+import Icon from '../Icon.astro';
+import Section from '../sections/Section.astro';
+import { getSiteContent, type GuidaContent } from '../../lib/content';
+import { FRAGMENTS } from '../../lib/routes';
+
+interface Props { phases: GuidaContent['phases'] }
+const { phases } = Astro.props;
+const { phaseMore } = getSiteContent().ui;
+---
+<Section labelledby="phases-title" id={FRAGMENTS.phases} theme="guida" class="guida-phases">
+  <div class="stack prose col-d-1-8">
+    <h2 class="target-heading" id="phases-title">{phases.title}</h2>
+    <p class="t-lead">{phases.intro}</p>
+  </div>
+  <ol class="plain-list phases-list col-d-1-12">
+    {phases.items.map(({ letter, title, summary, details }) => (
+      <li class="phase">
+        <p class="phase__letter" aria-hidden="true">{letter}</p>
+        <div class="phase__body prose">
+          <h3>{title}</h3>
+          <p>{summary}</p>
+          <details class="phase__details">
+            <summary><span class="text-link__label">{phaseMore}<span class="sr-only"> {title}</span></span><Icon name="arrow-down" /></summary>
+            <div class="phase__more prose">
+              {details.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </details>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Section>

@@ -1,0 +1,33 @@
+---
+import Icon from '../Icon.astro';
+import Photo from '../Photo.astro';
+import type { PhotoData } from '../../lib/content';
+import type { MediaContext } from '../../lib/media';
+
+export interface LinkCard {
+  href: string;
+  title: string;
+  text: string;
+  image?: PhotoData;
+  context?: MediaContext;
+  meta?: string;
+}
+interface Props { items: LinkCard[]; imageSlot?: 'card' | 'tile'; columns?: 3 | 4; more: string; level?: 2 | 3 }
+const { items, imageSlot = 'card', columns = 3, more, level = 3 } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+<ul class:list={['plain-list link-cards col-d-1-12', `link-cards--${columns}`]}>
+  {items.map(({ href, title, text, image, context, meta }) => (
+    <li class="link-card">
+      {image && context && <Photo photo={image} kind={imageSlot} {context} decorative />}
+      <div class="link-card__body">
+        {meta && <p class="t-note">{meta}</p>}
+        <Heading class="link-card__heading">
+          <a class="link-card__link" {href}><span class="link-card__title">{title}</span></a>
+        </Heading>
+        <p>{text}</p>
+        <p class="link-card__more" aria-hidden="true"><span>{more}</span><Icon name="arrow-right" /></p>
+      </div>
+    </li>
+  ))}
+</ul>

@@ -1,8 +1,8 @@
-import { getFormats, getPageSeo, getSiteContent, type GuideContent, type SiteContent } from './content';
-import { FRAGMENTS, getAbsoluteUrl, getCanonicalUrl, guideFragment, type PageKey } from './routes';
+import { getAreas, getPageSeo, getSiteContent, type SiteContent } from './content';
+import { FRAGMENTS, getAbsoluteUrl, getPageFragmentPath, getPagePath, type PageKey } from './routes';
 
 export const THEME_COLOR = '#F5FBF9' as const;
-const PERSON_FRAGMENT = guideFragment(FRAGMENTS.profile);
+const PERSON_PATH = getPageFragmentPath('profile', FRAGMENTS.person);
 
 export interface ResolvedMetadataAssets {
   ogImagePath: string;
@@ -68,8 +68,11 @@ export interface PageMetadataModel {
 
 export interface MetadataBuildDeps {
   site?: SiteContent;
-  guide?: GuideContent;
   origin: string;
+  /** Explicit SEO and path for pages that are not one of the page keys (project entries). */
+  seo?: { title: string; description: string };
+  path?: string;
+  areas?: ReturnType<typeof getAreas>;
 }
 
 function toAbsoluteAssetUrl(assetPath: string, origin: string): string {
@@ -97,7 +100,7 @@ export function buildJsonLdGraph(
   const { origin } = deps;
   const site = deps.site ?? getSiteContent();
 
-  const personId = getAbsoluteUrl(PERSON_FRAGMENT, origin);
+  const personId = getAbsoluteUrl(PERSON_PATH, origin);
   const person: JsonLdPerson = {
     '@type': 'Person',
     '@id': personId,
@@ -109,17 +112,16 @@ export function buildJsonLdGraph(
 
   const graph: Array<JsonLdPerson | JsonLdService> = [person];
 
-  if (page === 'guide') {
-    const formats = getFormats(deps.guide);
-    for (const item of formats) {
+  if (page === 'home') {
+    for (const item of deps.areas ?? getAreas()) {
       const serviceUrl = getAbsoluteUrl(item.href, origin);
       graph.push({
         '@type': 'Service',
         '@id': serviceUrl,
         url: serviceUrl,
-        name: item.title,
-        serviceType: item.title,
-        description: item.text,
+        name: item.label,
+        serviceType: item.label,
+        description: item.summary,
         provider: {
           '@id': personId,
         },
@@ -140,17 +142,13 @@ export function buildPageMetadata(
 ): PageMetadataModel {
   const { origin } = deps;
   const site = deps.site ?? getSiteContent();
-  const seo = getPageSeo(page);
-  const canonical = getCanonicalUrl(page, origin);
+  const seo = deps.seo ?? getPageSeo(page);
+  const canonical = getAbsoluteUrl(deps.path ?? getPagePath(page), origin);
 
   const ogImageUrl = toAbsoluteAssetUrl(assets.ogImagePath, origin);
   const portraitUrl = toAbsoluteAssetUrl(assets.portraitPath, origin);
 
-  const jsonLd = buildJsonLdGraph(page, portraitUrl, {
-    site,
-    guide: deps.guide,
-    origin,
-  });
+  const jsonLd = buildJsonLdGraph(page, portraitUrl, { site, areas: deps.areas, origin });
 
   return {
     title: seo.title,

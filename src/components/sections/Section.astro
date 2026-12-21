@@ -1,0 +1,15 @@
+---
+interface Props {
+  labelledby?: string;
+  /** Fragment id: makes the section an anchor target. */
+  id?: string;
+  theme?: 'guida';
+  class?: string;
+}
+const { labelledby, id, theme, class: className } = Astro.props;
+---
+<section class:list={['section', className]} {id} tabindex={id ? '-1' : undefined} aria-labelledby={labelledby} data-theme={theme}>
+  <div class="container grid">
+    <slot />
+  </div>
+</section>

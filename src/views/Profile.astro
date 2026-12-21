@@ -1,0 +1,22 @@
+---
+import PageHero from '../components/sections/PageHero.astro';
+import PairGrid from '../components/sections/PairGrid.astro';
+import TextBlock from '../components/sections/TextBlock.astro';
+import { contentFile, getProfileContent, getSiteContent } from '../lib/content';
+import { FRAGMENTS, localFragment } from '../lib/routes';
+
+const profile = getProfileContent();
+const document = contentFile('profile');
+---
+<PageHero
+  eyebrow={profile.hero.eyebrow} title={profile.hero.title} intro={profile.hero.intro}
+  image={profile.hero.image} context={{ document, field: 'hero.image' }}
+  action={{ href: localFragment(FRAGMENTS.contact), label: getSiteContent().action }}
+/>
+<TextBlock
+  name="story-title" title={profile.story.title} paragraphs={profile.story.paragraphs}
+  image={profile.story.image} context={{ document, field: 'story.image' }} imageSlot="portrait"
+/>
+<PairGrid name="field-title" title={profile.field.title} intro={profile.field.intro} items={profile.field.items} />
+<PairGrid name="principle-title" title={profile.principle.title} intro={profile.principle.intro} items={profile.principle.items} />
+<PairGrid name="education-title" id={FRAGMENTS.education} title={profile.education.title} items={profile.education.items} variant="rows" />

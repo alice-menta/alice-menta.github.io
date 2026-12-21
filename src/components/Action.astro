@@ -1,12 +1,12 @@
 ---
 import Icon from './Icon.astro';
 import { getSiteContent } from '../lib/content';
-import { FRAGMENTS, localFragment } from '../lib/routes';
+import { getPagePath } from '../lib/routes';
 
-interface Props { compact?: boolean; class?: string }
-const { compact = false, class: className } = Astro.props;
+interface Props { compact?: boolean; class?: string; href?: string; label?: string; current?: boolean }
+const { compact = false, class: className, href = getPagePath('contact'), label = getSiteContent().action, current } = Astro.props;
 ---
-<a class:list={['action', { 'action--compact': compact }, className]} href={localFragment(FRAGMENTS.contact)}>
-  <span>{getSiteContent().action}</span>
-  <Icon name="arrow-down" />
+<a class:list={['action', { 'action--compact': compact }, className]} {href} aria-current={current ? 'page' : undefined}>
+  <span>{label}</span>
+  <Icon name={href.startsWith('#') ? 'arrow-down' : 'arrow-right'} />
 </a>

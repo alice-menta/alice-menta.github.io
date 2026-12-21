@@ -1,0 +1,23 @@
+---
+import Section from '../sections/Section.astro';
+import type { GuidaContent } from '../../lib/content';
+import { FRAGMENTS } from '../../lib/routes';
+
+interface Props { ream: GuidaContent['ream'] }
+const { ream } = Astro.props;
+---
+<Section labelledby="ream-title" id={FRAGMENTS.ream} class="guida-ream">
+  <div class="stack prose col-d-1-8">
+    <h2 class="target-heading" id="ream-title">{ream.title}</h2>
+    <p class="t-lead">{ream.intro}</p>
+  </div>
+  <ul class="plain-list ream-tiles col-d-1-12">
+    {ream.items.map(({ letter, title, text }) => (
+      <li class="ream-tile" data-theme="guida">
+        <p class="ream-tile__letter" aria-hidden="true">{letter}</p>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ul>
+</Section>

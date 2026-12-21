@@ -1,0 +1,44 @@
+label: Consulenza strategica
+summary: Analizzo la tua struttura, individuo le criticità e costruisco con te un percorso di miglioramento organizzativo e gestionale.
+seo:
+  title: Consulenza strategica e organizzativa | Alice Menta
+  description: Analisi organizzativa ed economica, KPI, ruoli, agenda e processi per titolari di centri estetici e medico-estetici. Un percorso di miglioramento.
+prompt: Descrivimi come è organizzata la tua struttura oggi e dove senti che si perde tempo o redditività.
+hero:
+  eyebrow: Consulenza strategica e organizzativa
+  title: Capire come funziona davvero la tua attività
+  intro: Lavoro con titolari, imprenditori e responsabili per analizzare la situazione della struttura, individuare le criticità e costruire un percorso di miglioramento.
+  image:
+    src: /media/office.jpg
+    alt: La scrivania, le sedie e il lettino in uno studio medico-estetico.
+intro:
+  title: Un percorso, non una diagnosi
+  paragraphs:
+    - Molti titolari sentono che qualcosa non scorre, ma non sempre sanno dove. La consulenza serve a vederlo con chiarezza, numeri alla mano.
+    - Conosco le dinamiche operative e gestionali di queste strutture perché le ho gestite. Per questo parto da come lavorate davvero, non da un modello astratto.
+topics:
+  title: Gli ambiti di intervento
+  groups:
+    - items:
+        - Analisi organizzativa e gestionale.
+        - Analisi economica, costi, ricavi e break-even.
+        - Definizione degli obiettivi e degli indicatori di performance (KPI).
+        - Organizzazione dei ruoli e delle responsabilità.
+        - Gestione e programmazione dell’agenda.
+        - Ottimizzazione dei processi operativi.
+        - Analisi dei flussi di lavoro e delle procedure.
+        - Organizzazione e gestione delle risorse.
+        - Sviluppo della produttività e della redditività.
+approach:
+  title: Come procede il lavoro
+  items:
+    - title: Analizzo la situazione
+      text: Guardo come è organizzata la struttura, come lavorano le persone e come si leggono i numeri.
+    - title: Individuo le criticità
+      text: Insieme a te capiamo dove si trovano i punti deboli e quali pesano di più.
+    - title: Costruisco il percorso
+      text: Definiamo obiettivi, indicatori e azioni da mettere in campo, in ordine di priorità.
+aim:
+  title: L’obiettivo
+  text: Aiutarti a comprendere come funziona realmente la tua attività, dove si trovano le criticità e quali azioni mettere in campo.
+statement: Prima si capisce, poi si decide.

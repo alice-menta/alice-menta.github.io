@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getProjects, getProjectsPageContent, getSiteContent } from '../../lib/content';
+import { getProjectPath } from '../../lib/routes';
+import Project from '../../views/Project.astro';
+
+export function getStaticPaths() {
+  return getProjects().map(({ slug }) => ({ params: { slug }, props: { slug } }));
+}
+
+const { slug } = Astro.props;
+const project = getProjects().find((entry) => entry.slug === slug)!;
+const seo = { title: `${project.title} | ${getSiteContent().name}`, description: project.summary };
+---
+<SiteLayout page="projects" {seo} path={getProjectPath(slug)} prompt={getProjectsPageContent().prompt}>
+  <Project {slug} />
+</SiteLayout>

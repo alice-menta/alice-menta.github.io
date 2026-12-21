@@ -1,0 +1,64 @@
+/* Metodo GUIDA identity: a deep green ground derived from the palette and a warm sand accent.
+   Contrast (WCAG): paper on ground 11.9, sand on ground 7.3, muted on ground 8.3, light sand on ground 8.9,
+   ground on sand (action) 7.3. */
+:root {
+  --guida-ground: #0d3b33;
+  --guida-tile: #124439;
+  --guida-text: #f5fbf9;
+  --guida-muted: #c3d8d1;
+  --guida-sand: #d8c49a;
+  --guida-sand-light: #ead9b2;
+}
+[data-theme="guida"] {
+  --surface-bg: var(--guida-ground);
+  --tile-bg: var(--guida-tile);
+  --color-ink: var(--guida-text);
+  --color-muted: var(--guida-muted);
+  --color-accent: var(--guida-sand);
+  --color-accent-deep: var(--guida-sand-light);
+  background: var(--guida-ground);
+  color: var(--guida-text);
+}
+[data-theme="guida"] .action { color: var(--guida-ground); background: var(--guida-sand); }
+[data-theme="guida"] .action:is(:hover, :focus-visible, :active) { background: var(--guida-sand-light); }
+[data-theme="guida"] .command { color: var(--guida-text); }
+
+/* Typographic wordmark: "Metodo" small, "GUIDA" letter-spaced serif, "™" raised. */
+.guida-mark { display: grid; gap: var(--space-2); justify-items: start; margin: 0; max-inline-size: none; color: var(--guida-text); }
+.guida-mark__small { font: 600 var(--text-note)/1 var(--font-sans); letter-spacing: .24em; text-transform: uppercase; }
+.guida-mark__word { font: 450 clamp(2.5rem, 1.9rem + 2.4vw, 3.75rem)/1 var(--font-serif); letter-spacing: .16em; color: var(--guida-sand); white-space: nowrap; }
+.guida-mark--large .guida-mark__word { font-size: clamp(3.25rem, 2rem + 5vw, 6.5rem); }
+.guida-mark__symbol { margin-inline-start: .12em; font-size: .35em; letter-spacing: 0; vertical-align: super; }
+.guida-mark .photo-frame { inline-size: min(100%, 15rem); }
+
+/* Home band and Formazione reference */
+.guida-band .grid { align-items: start; }
+.guida-band h2 { font-size: var(--text-h2); }
+
+/* REAM: four letter tiles */
+.ream-tiles { display: grid; gap: var(--space-3); }
+.ream-tile { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-6); }
+.ream-tile__letter { margin: 0; font: 450 clamp(4.5rem, 3.5rem + 4vw, 7rem)/.9 var(--font-serif); color: var(--guida-sand); }
+@media (min-width: 48rem) { .ream-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); } }
+@media (min-width: 64rem) { .ream-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Five phases: big letter, title, summary and a native disclosure */
+.phases-list { display: grid; gap: var(--space-3); }
+.phase { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); column-gap: var(--space-4); padding: var(--space-6); background: var(--tile-bg); }
+.phase__letter { margin: 0; font: 450 clamp(3.75rem, 3rem + 3vw, 6.5rem)/.85 var(--font-serif); color: var(--guida-sand); }
+.phase__body > p { margin-block-start: var(--space-2); }
+.phase__details summary {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 2.75rem; margin-block-start: var(--space-2);
+  color: var(--color-accent); font: 600 var(--text-ui)/1.35 var(--font-sans); cursor: pointer; list-style: none;
+}
+.phase__details summary::-webkit-details-marker { display: none; }
+.phase__details summary .text-link__label { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.phase__details summary:hover { color: var(--color-accent-deep); }
+.phase__details[open] summary .icon { transform: rotate(180deg); }
+.phase__more { display: grid; gap: var(--rhythm-paragraph); margin-block-start: var(--space-3); }
+@media (min-width: 48rem) { .phase { grid-template-columns: 6rem minmax(0, 1fr); column-gap: var(--gutter); } }
+@media (min-width: 64rem) { .phase { grid-template-columns: 9rem minmax(0, 40rem); } }
+@media (forced-colors: active) {
+  [data-theme="guida"] { background: Canvas; color: CanvasText; }
+  [data-theme="guida"] .action { color: ButtonText; background: Canvas; }
+}

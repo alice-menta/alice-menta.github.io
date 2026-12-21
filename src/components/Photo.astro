@@ -8,7 +8,7 @@ import {
 
 interface Props {
   photo: PhotoData;
-  slot: PhotoSlot;
+  kind: PhotoSlot;
   context: MediaContext;
   priority?: PhotoPriority;
   class?: string;
@@ -16,12 +16,12 @@ interface Props {
   entrance?: boolean;
 }
 
-const { photo, slot, context, priority, class: className, decorative = false, entrance = false } = Astro.props;
-const config = SLOT_CONFIGS[slot];
+const { photo, kind, context, priority, class: className, decorative = false, entrance = false } = Astro.props;
+const config = SLOT_CONFIGS[kind];
 const effective = priority ?? config.priority;
 const metadata = await resolveMediaAsset(photo.src, context);
-const widths = computeCandidateWidths(metadata, slot);
-const sizes = computeSlotSizes(slot, metadata);
+const widths = computeCandidateWidths(metadata, kind);
+const sizes = computeSlotSizes(kind, metadata);
 const variables = Object.entries(config.sizes).flatMap(([breakpoint, rules]) => {
   const ratio = rules.aspect ?? metadata.width / metadata.height;
   const intrinsicWidth = Math.min(metadata.width, metadata.height * ratio);
@@ -35,7 +35,7 @@ const variables = Object.entries(config.sizes).flatMap(([breakpoint, rules]) => 
 <div
   class:list={['photo-frame', { 'photo-frame--cover': config.crop }, className]}
   style={variables.join(';')}
-  data-photo-slot={slot}
+  data-photo-slot={kind}
   data-entrance-media={entrance ? '' : undefined}
 >
   <Picture

@@ -1,41 +1,60 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { parse, stringify } from 'yaml';
 import { expect, test } from 'vitest';
-import { contentFile, getAudiences, getFormats, getGuideContent, getTiming, loadContent } from '../src/lib/content';
-import { AUDIENCE_KEYS, FORMAT_FRAGMENTS, FORMAT_KEYS } from '../src/lib/routes';
+import {
+  contentFile, getAreas, getAudiences, getGuidaProjects, getLatestProjects, getMenu, getProjects, loadContent,
+  type RawContent,
+} from '../src/lib/content';
+import { AREA_KEYS, AUDIENCE_KEYS, MENU_KEYS, PAGE_KEYS } from '../src/lib/routes';
 
-const keys = ['site', 'guide', ...AUDIENCE_KEYS, 'contact'] as const;
-const fixtures = () => Object.fromEntries(keys.map((key) => [key, parse(readFileSync(contentFile(key), 'utf8'))]));
-const validate = (data: ReturnType<typeof fixtures>) => loadContent(
-  Object.fromEntries(keys.map((key) => [key, stringify(data[key])])) as Record<(typeof keys)[number], string>,
-);
-
-test('validates production content recursively and caches it', () => {
-  expect(getGuideContent()).toBe(getGuideContent());
-  expect(getAudiences().map(({ key }) => key)).toEqual(AUDIENCE_KEYS);
-  expect(getFormats().map(({ fragment }) => fragment)).toEqual(FORMAT_KEYS.map((key) => FORMAT_FRAGMENTS[key]));
+const documentKeys = [...new Set(['site', ...PAGE_KEYS])] as Array<keyof RawContent>;
+const fixtures = () => Object.fromEntries(documentKeys.map((key) => [key, parse(readFileSync(contentFile(key), 'utf8'))]));
+const projectFixtures = () => Object.fromEntries(readdirSync('src/content/progetti').filter((f) => f.endsWith('.yml'))
+  .map((file) => [file.replace(/\.yml$/, ''), parse(readFileSync(`src/content/progetti/${file}`, 'utf8'))]));
+const dump = (data: Record<string, unknown>) => Object.fromEntries(Object.entries(data).map(([key, value]) => [key, stringify(value)]));
+const validate = (data: Record<string, any>, projects: Record<string, any> = projectFixtures()) =>
+  loadContent(dump(data) as RawContent, dump(projects));
+const inline = (slug: string, extra: Record<string, unknown> = {}) => ({
+  [slug]: { title: slug, kind: 'corso', summary: 'Summary', body: ['Body'], guida: false, ...extra },
 });
 
-test('accepts CMS edits while preserving destinations, list order and the timing title', () => {
-  const data = fixtures();
-  data.center.label = 'A long editorial label '.repeat(8).trim();
-  data.guide.method.consulting.title = 'Updated format';
-  data.guide.education.items = [{ title: 'Second', text: 'Entry' }, { title: 'First', text: 'Entry' }];
-  data.center.duration = 'Specific answer';
-  data.clinic.duration = '  ';
-  data.contact.channels.chatLabel = null;
-  data.contact.channels.reply = ' ';
-  delete data.site.legalLine;
+test('validates every production document and caches the loaded content', () => {
+  expect(getAreas().map(({ key }) => key)).toEqual(AREA_KEYS);
+  expect(getAudiences().map(({ key }) => key)).toEqual(AUDIENCE_KEYS);
+  expect(getMenu().map(({ key }) => key)).toEqual(MENU_KEYS);
+  expect(getMenu().every(({ label, href }) => label && href.startsWith('/'))).toBe(true);
+  expect(getLatestProjects(1)).toHaveLength(Math.min(1, getProjects().length));
+  expect(getGuidaProjects().every((project) => project.guida)).toBe(true);
+});
 
+test('accepts CMS edits: empty optional fields, reordered lists and new projects', () => {
+  const data = fixtures();
+  data.site.legalLine = '  ';
+  data.contact.channels.chatLabel = null;
+  data.home.principle.note = '';
+  data.consulting.approach = null;
+  data.consulting.statement = '';
+  data.consulting.recipients = undefined;
+  data.guida.mark.logo = null;
+  data.profile.education.items = [{ title: 'Second', text: 'Entry' }, { title: 'First', text: 'Entry' }];
   const edited = validate(data);
-  expect(getAudiences(edited)[0]).toMatchObject({ href: getAudiences()[0].href, label: data.center.label });
-  expect(getFormats(edited.guide)[0]).toMatchObject({ title: 'Updated format', fragment: FORMAT_FRAGMENTS.consulting });
-  expect(edited.guide.education.items).toEqual(data.guide.education.items);
-  expect(getTiming('center', edited)).toEqual({ title: edited.guide.timing.title, text: 'Specific answer' });
-  expect(getTiming('clinic', edited)).toEqual(edited.guide.timing);
-  expect(edited.contact.channels.chatLabel).toBeUndefined();
-  expect(edited.contact.channels.reply).toBeUndefined();
-  expect(edited.site.legalLine).toBeUndefined();
+  expect(edited.documents.site.legalLine).toBeUndefined();
+  expect(edited.documents.contact.channels.chatLabel).toBeUndefined();
+  expect(edited.documents.home.principle.note).toBeUndefined();
+  expect(edited.documents.consulting.approach).toBeUndefined();
+  expect(edited.documents.consulting.statement).toBeUndefined();
+  expect(edited.documents.guida.mark.logo).toBeUndefined();
+  expect(edited.documents.profile.education.items.map(({ title }) => title)).toEqual(['Second', 'First']);
+});
+
+test('sorts projects newest first, undated after dated, then by title, and takes the slug from the file name', () => {
+  const projects = {
+    ...inline('zeta'), ...inline('alfa'),
+    ...inline('old', { date: '2025-01-01' }), ...inline('new', { date: '2026-03-02' }),
+  };
+  const { projects: list } = validate(fixtures(), projects);
+  expect(list.map(({ slug }) => slug)).toEqual(['new', 'old', 'alfa', 'zeta']);
+  expect(validate(fixtures(), {}).projects).toEqual([]);
 });
 
 test('rejects missing data, extra nested fields, multiline labels and invalid list lengths', () => {
@@ -49,32 +68,52 @@ test('rejects missing data, extra nested fields, multiline labels and invalid li
   data.site.ui.open = 'Two\nlines';
   expect(() => validate(data)).toThrow('ui.open');
   data.site.ui.open = 'Open';
-  data.center.work.items = [];
-  expect(() => validate(data)).toThrow('work.items');
+  data.home.thread.items = data.home.thread.items.slice(0, 2);
+  expect(() => validate(data)).toThrow('thread.items');
+  data.home.thread.items.push({ title: 'Third', text: 'Text' });
+  data.guida.phases.items = data.guida.phases.items.slice(0, 4);
+  expect(() => validate(data)).toThrow('phases.items');
 });
 
-test('rejects invalid contacts or disclosure in other fields without echoing values', () => {
+test('rejects unknown keys, bad project fields and unsafe project file names', () => {
+  const data = fixtures();
+  data.people.unexpected = 'value';
+  expect(() => validate(data)).toThrow('Unexpected fields');
+  delete data.people.unexpected;
+  expect(() => validate(data, inline('ok', { kind: 'webinar' }))).toThrow('kind');
+  expect(() => validate(data, inline('ok', { date: '12/01/2026' }))).toThrow('date');
+  expect(() => validate(data, inline('ok', { guida: 'yes' }))).toThrow('guida');
+  expect(() => validate(data, inline('Bad Name'))).toThrow('[a-z0-9-]');
+  expect(() => validate(data, inline('ok', { body: [] }))).toThrow('body');
+});
+
+test('reports a missing file without crashing', () => {
+  const raw = dump(fixtures()) as Record<string, string | undefined>;
+  delete raw.profile;
+  expect(() => loadContent(raw as RawContent, {})).toThrow('src/content/profile.yml: $: Missing file');
+});
+
+test('rejects invalid contacts or disclosure in any document, projects included, without echoing values', () => {
   const data = fixtures();
   data.contact.channels.email = 'private..value@example.test';
-  data.contact.channels.phone = '+39 123 456\n';
   expect(() => validate(data)).toThrow('channels.email');
   data.contact.channels.email = 'private@example.test';
-  expect(() => validate(data)).toThrow('channels.phone');
   data.contact.channels.phone = '+39 012 345 6789';
   data.site.logo.alt = data.contact.channels.email;
   expect(() => validate(data)).toThrow('logo.alt: plain email address');
   data.site.logo.alt = 'Replacement alt';
-  data.clinic.seo.description = '(012) 345-6789';
+  data.academy.seo.description = '(012) 345-6789';
   expect(() => validate(data)).toThrow('seo.description: plain phone number');
-  data.clinic.seo.description = 'Edited description';
+  data.academy.seo.description = 'Edited description';
+  expect(() => validate(data, inline('leak', { summary: 'Write to private@example.test' }))).toThrow('progetti/leak.yml');
 });
 
 test('sanitizes diagnostics from raw YAML and unknown keys', () => {
-  const raw = Object.fromEntries(keys.map((key) => [key, readFileSync(contentFile(key), 'utf8')])) as Parameters<typeof loadContent>[0] & object;
+  const raw = Object.fromEntries(documentKeys.map((key) => [key, readFileSync(contentFile(key), 'utf8')])) as RawContent;
   const secret = 'private@example.test';
   for (const input of [`[${secret}:`, `${raw.site}\n"${secret}": unexpected\n`]) {
-    expect(() => loadContent({ ...raw, site: input })).toThrow(/src\/content\/site\.yml/);
-    try { loadContent({ ...raw, site: input }); } catch (error) {
+    expect(() => loadContent({ ...raw, site: input }, {})).toThrow(/src\/content\/site\.yml/);
+    try { loadContent({ ...raw, site: input }, {}); } catch (error) {
       expect(String(error)).not.toContain(secret);
     }
   }

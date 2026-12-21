@@ -1,0 +1,19 @@
+---
+import { splitStatement } from '../../lib/statement';
+
+interface Props { text: string; note?: string; size?: 'passage' | 'quote'; quote?: boolean }
+const { text, note, size = 'passage', quote = false } = Astro.props;
+const { lead, accent } = splitStatement(text);
+const Tag = quote ? 'blockquote' : 'p';
+---
+<div class="section statement">
+  <div class="container grid">
+    <div class="statement__body col-d-1-10">
+      <Tag class:list={['statement__text', `statement__text--${size}`]} data-moment>
+        {lead && <span>{lead}{' '}</span>}
+        {accent.map((part, index) => <><span data-moment-item style={`--moment-index:${index}`}>{part}</span>{index < accent.length - 1 ? ' ' : ''}</>)}
+      </Tag>
+      {note && <p class="statement__note">{note}</p>}
+    </div>
+  </div>
+</div>

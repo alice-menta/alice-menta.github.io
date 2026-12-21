@@ -1,0 +1,36 @@
+label: Academy e società di formazione
+summary: Collaboro con realtà formative per progettare e realizzare percorsi, giornate d’aula, laboratori e programmi di sviluppo professionale.
+seo:
+  title: Collaborazioni per academy e società di formazione
+  description: Progetto e conduco percorsi formativi, giornate d’aula, laboratori e programmi di sviluppo professionale per il settore beauty e medico-estetico.
+hero:
+  title: Percorsi formativi per il settore beauty e medico-estetico
+  intro: Se organizzi corsi per professionisti del settore, la prima cosa che ti chiedo è chi avrò davanti. Un’estetista e una receptionist incontrano la stessa cliente in momenti diversi.
+  aim: Progettiamo la formazione a partire da ciò che i partecipanti dovranno saper fare al rientro al lavoro.
+  image:
+    src: /media/lecture.jpg
+    alt: Alice in giacca arancione indica una diapositiva sulle competenze nel settore estetico.
+example:
+  title: Dall’aula al primo colloquio con una cliente
+  intro: Prendiamo un tema ampio come la gestione delle obiezioni. Per fare pratica possiamo partire da una cliente che trova la proposta troppo costosa.
+  first:
+    title: In aula
+    text: Chiedo alle partecipanti come risponderebbero. Confrontiamo le domande che aiutano a capire il dubbio e le risposte che anticipano troppo la decisione.
+  next:
+    title: Al rientro al lavoro
+    text: Una domanda da provare potrebbe essere «Quale parte della proposta vorresti capire meglio?». Poi lasciamo alla cliente il tempo di rispondere.
+  check: Alla fine dell’esercizio, ogni partecipante sa formulare una domanda adatta al proprio ruolo e spiegare che cosa vuole capire?
+  image:
+    src: /media/workshop.jpg
+    alt: Alice parla alle partecipanti sedute in prima fila durante un corso.
+work:
+  title: Come costruiamo il programma
+  items:
+    - title: I destinatari e il tema
+      text: Partiamo dai ruoli e dall’esperienza dei partecipanti. Possiamo lavorare su consulenza, vendita, leadership e organizzazione.
+    - title: Il formato
+      text: Percorsi formativi, giornate d’aula, laboratori e programmi di sviluppo professionale, scelti in base agli obiettivi.
+    - title: La pratica
+      text: Scelgo con te una situazione da portare in aula. Dalle risposte dei partecipanti ricaviamo modi diversi di affrontarla.
+trust: Ho conseguito il Master in Formazione Formatori presso l’Università Mercatorum. In aula porto la mia esperienza di dieci anni da Clinic Manager.
+prompt: Scrivimi a chi è rivolto il percorso, quale tema hai in mente e quanto tempo avete a disposizione.

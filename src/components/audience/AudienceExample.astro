@@ -1,0 +1,35 @@
+---
+import Photo from '../Photo.astro';
+import Section from '../sections/Section.astro';
+import { contentFile, getSiteContent, type AudienceContent } from '../../lib/content';
+import { FRAGMENTS, type AudienceKey } from '../../lib/routes';
+
+interface Props { page: AudienceKey; example: AudienceContent['example'] }
+const { page, example } = Astro.props;
+const { ui } = getSiteContent();
+---
+<Section labelledby="audience-example" id={FRAGMENTS.example} class="audience-example">
+  <div class="stack prose audience-example__intro col-d-1-6">
+    <p class="t-note">{ui.exampleLabel}</p>
+    <h2 class="target-heading" id="audience-example">{example.title}</h2>
+    <p>{example.intro}</p>
+  </div>
+  <Photo
+    photo={example.image}
+    kind="feature"
+    context={{ document: contentFile(page), field: 'example.image' }}
+    class="audience-example__photo col-d-8-12"
+  />
+  <ol class="plain-list audience-example__steps col-d-1-7" data-moment>
+    {[example.first, example.next].map(({ title, text }, index) => (
+      <li class="prose">
+        <h3 class="t-passage" data-moment-item style={`--moment-index: ${index}`}>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="prose audience-example__check col-d-1-7">
+    <p class="t-note">{ui.checkLabel}</p>
+    <p class="t-principle">{example.check}</p>
+  </div>
+</Section>

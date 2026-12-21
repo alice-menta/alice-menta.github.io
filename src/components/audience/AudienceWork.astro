@@ -1,0 +1,30 @@
+---
+import Action from '../Action.astro';
+import Section from '../sections/Section.astro';
+import TextLink from '../TextLink.astro';
+import { getPageLabel, getSiteContent, type AudienceContent } from '../../lib/content';
+import { FRAGMENTS, getPagePath, localFragment } from '../../lib/routes';
+
+interface Props { work: AudienceContent['work']; trust: AudienceContent['trust'] }
+const { work, trust } = Astro.props;
+const { name, role } = getSiteContent();
+---
+<Section labelledby="audience-work" id={FRAGMENTS.work} class="audience-work">
+  <h2 class="target-heading col-d-1-8" id="audience-work">{work.title}</h2>
+  <ul class="plain-list prose audience-work__items col-d-1-12">
+    {work.items.map(({ title, text }) => (
+      <li class="grid audience-work__item">
+        <h3 class="col-t-1-3 col-d-1-4">{title}</h3>
+        <p class="col-t-4-8 col-d-5-12">{text}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="stack col-d-1-6">
+    <div class="prose">
+      <p>{trust}</p>
+      <p><strong>{name}</strong><br /><span class="t-note">{role}</span></p>
+    </div>
+    <TextLink href={getPagePath('profile')} label={getPageLabel('profile')} />
+    <Action class="audience-work__action" href={localFragment(FRAGMENTS.contact)} />
+  </div>
+</Section>

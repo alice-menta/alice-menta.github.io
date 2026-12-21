@@ -4,7 +4,7 @@ import Icon, { type IconName } from './Icon.astro';
 interface Props {
   href: string;
   label: string;
-  icon?: Extract<IconName, 'arrow-right' | 'arrow-down' | 'arrow-up' | 'arrow-up-right'>;
+  icon?: Extract<IconName, 'arrow-right' | 'arrow-down' | 'arrow-up' | 'arrow-up-right'> | 'none';
   class?: string;
   current?: boolean;
   rel?: string;
@@ -14,5 +14,5 @@ const { href, label, icon = 'arrow-right', class: className, current, rel } = As
 ---
 <a class:list={['text-link', className]} href={href} aria-current={current ? 'page' : undefined} rel={rel}>
   <span class="text-link__label">{label}</span>
-  <Icon name={icon} />
+  {icon !== 'none' && <Icon name={icon} />}
 </a>

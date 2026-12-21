@@ -1,0 +1,25 @@
+---
+import Photo from '../Photo.astro';
+import { contentFile, type GuidaContent } from '../../lib/content';
+
+interface Props {
+  mark: GuidaContent['mark'];
+  size?: 'large' | 'medium';
+  /** The surrounding text already names the method. */
+  decorative?: boolean;
+}
+const { mark, size = 'medium', decorative = false } = Astro.props;
+const words = mark.name.trim().split(/\s+/);
+const word = words.pop() ?? mark.name;
+const small = words.join(' ');
+---
+<p class={`guida-mark guida-mark--${size}`} aria-hidden={decorative ? 'true' : undefined}>
+  {mark.logo
+    ? <Photo photo={mark.logo} kind="mark" context={{ document: contentFile('guida'), field: 'mark.logo' }} decorative={decorative} />
+    : (
+      <>
+        {small && <span class="guida-mark__small">{small}</span>}
+        <span class="guida-mark__word">{word}<span class="guida-mark__symbol">{mark.symbol}</span></span>
+      </>
+    )}
+</p>

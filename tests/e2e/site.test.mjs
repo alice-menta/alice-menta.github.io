@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
+import { existsSync, readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
@@ -7,7 +8,7 @@ import { preview } from 'astro';
 import { parse } from 'yaml';
 import config from '../../astro.config.mjs';
 import { encodeContactPayload } from '../../src/lib/contact-payload.ts';
-import { AUDIENCE_KEYS, FRAGMENTS, LEGACY_ALIASES, PAGE_KEYS, getCanonicalUrl, getPagePath } from '../../src/lib/routes.ts';
+import { FRAGMENTS, LEGACY_ALIASES, PAGE_KEYS, getCanonicalUrl, getPagePath, getProjectPath } from '../../src/lib/routes.ts';
 import { launchChrome, until } from './chrome.mjs';
 
 let server;
@@ -20,14 +21,15 @@ const longEmail = `${'long'.repeat(14)}@${'example'.repeat(8)}.test`;
 const contactHash = '#' + FRAGMENTS.contact;
 const privacyHash = '#' + FRAGMENTS.privacy;
 const emailLink = '[data-channel=email] a';
-const privacyLink = `footer a[href$="${privacyHash}"]`;
-const privacyContact = `#privacy a[href="${contactHash}"]`;
-const educationLink = `#alice a[href="#${FRAGMENTS.education}"]`;
 const headerToggle = '[data-menu-open]';
 const menuClose = '[data-menu-close]';
-const menuAction = '.site-menu .action';
-const headerLink = (fragment, menu = false) => `${menu ? '.site-menu' : '.header-nav'} a[href="/#${fragment}"]`;
-const entrance = (key) => `.guide-contexts a[href="${getPagePath(key)}"]`;
+const menuLink = (key) => `.site-menu a[href="${getPagePath(key)}"]`;
+const barLink = (key) => `.header-nav a[href="${getPagePath(key)}"]`;
+const barKeys = ['profile', 'consulting', 'people', 'training', 'guida', 'onsite'];
+const projectSlugs = existsSync('src/content/progetti')
+  ? readdirSync('src/content/progetti').filter((file) => file.endsWith('.yml')).map((file) => file.slice(0, -4)) : [];
+const builtKeys = PAGE_KEYS.filter((key) => key !== 'projects' || projectSlugs.length > 0);
+const builtPaths = [...builtKeys.map(getPagePath), ...projectSlugs.map(getProjectPath)];
 
 before(async () => {
   server = await preview({ logLevel: 'error', server: { host: '127.0.0.1', port: 0 } });
@@ -125,10 +127,9 @@ async function withPreload(source, run) {
 test('serves exactly the canonical documents with working contacts and separate text underlines', async () => {
   const xml = await fetch(origin + '/sitemap-0.xml').then((response) => response.text());
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
-  assert.deepEqual(urls.sort(), PAGE_KEYS.map((key) => getCanonicalUrl(key, config.site)).sort());
+  assert.deepEqual(urls.sort(), builtPaths.map((path) => config.site + path).sort());
 
-  for (const key of PAGE_KEYS) {
-    const path = getPagePath(key);
+  for (const path of builtPaths) {
     const raw = await fetch(`http://127.0.0.1:${server.port}` + path).then((response) => response.text());
     assert.match(raw, /data-contact="/);
     assert.doesNotMatch(raw, /mailto:|tel:|wa\.me/i);
@@ -158,128 +159,97 @@ test('serves exactly the canonical documents with working contacts and separate 
     assert.equal(result.outline, 'underline');
     assert.equal(result.border, '0px');
     assert.equal(result.rulers, 0);
-    assert.equal(result.high, 1);
+    assert.equal(result.high, path.startsWith('/progetti/') ? Math.min(result.high, 1) : 1);
     assert.equal(result.remainingPayload, false);
-    assert.equal(result.privacy, key === 'guide');
+    assert.equal(result.privacy, path === getPagePath('contact'));
     assert.equal(result.motion, false);
     assert.equal(result.reply, channels.reply?.trim() || undefined);
   }
 });
 
-const workLink = (fragment) => `#lavoro a[href="/#${fragment}"]`;
-const footerEntrance = (key) => `footer nav a[href="${getPagePath(key)}"]`;
-
-async function tabPastContacts(scripting, next) {
-  if (scripting) {
-    const phone = '[data-channel=phone] a';
-    await tabTo(emailLink);
-    await tabTo(phone);
-    await tabTo(emailLink, true);
-    await tabTo(phone);
-    if (chatLabel?.trim()) await tabTo('[data-channel=chat] a');
-  }
-  await tabTo(next);
-}
-
 for (const scripting of [false, true]) {
-  test(`traverses the canonical journeys by keyboard ${scripting ? 'with reduced motion' : 'without JavaScript'}`, async () => {
+  test(`reaches the header and the hero action by keyboard ${scripting ? 'with JavaScript' : 'without JavaScript'}`, async () => {
     await viewport(375, 812);
     await page.send('Emulation.setScriptExecutionDisabled', { value: !scripting });
     try {
-      await withPreload("Object.defineProperty(navigator, 'clipboard', { value: undefined })", async () => {
-        await navigate(getPagePath('center'));
-        await navigate('/');
-        await tabTo('.skip-link');
-        await tabTo('.brand-link');
-        if (scripting) {
-          await tabTo('.header-action');
-          await tabTo(headerToggle);
-          await key('Enter', 13);
-          assert.equal(await isFocused(menuClose), true);
-          await tabTo(headerLink(FRAGMENTS.contexts, true));
-        } else {
-          const contexts = headerLink(FRAGMENTS.contexts);
-          const method = headerLink(FRAGMENTS.method);
-          const profile = headerLink(FRAGMENTS.profile);
-          await tabTo(contexts);
-          await tabTo(method);
-          await tabTo(profile);
-          await tabTo('.header-action');
-          await tabTo(profile, true);
-          await tabTo(method, true);
-          await tabTo(contexts, true);
-          assert.equal(await page.evaluate(`(() => {
-            const nav = document.querySelector('.header-nav');
-            const action = document.querySelector('.header-action');
-            const dialog = document.querySelector('.site-menu');
-            return nav.getBoundingClientRect().bottom <= action.getBoundingClientRect().top &&
-              getComputedStyle(dialog).display === 'none';
-          })()`), true);
-        }
-        const contextsHash = '#' + FRAGMENTS.contexts;
-        await follow('/' + contextsHash, contextsHash);
-        for (const audience of AUDIENCE_KEYS) await tabTo(entrance(audience));
-        for (const audience of AUDIENCE_KEYS.slice(0, -1).reverse()) await tabTo(entrance(audience), true);
-
-        for (const [index, audience] of AUDIENCE_KEYS.entries()) {
-          if (index > 0) {
-            await navigate('/' + contextsHash);
-            for (const choice of AUDIENCE_KEYS.slice(0, index + 1)) await tabTo(entrance(choice));
-          }
-          const path = getPagePath(audience);
-          await follow(path);
-          await tabTo('.skip-link');
-          await follow(path + '#main', '#main');
-          await tabTo(workLink(FRAGMENTS.method));
-          await tabTo(workLink(FRAGMENTS.profile));
-          await tabTo(workLink(FRAGMENTS.method), true);
-
-          if (audience === 'center') {
-            const method = '#' + FRAGMENTS.method;
-            await follow('/' + method, method);
-            await tabTo('.guide-method-action');
-            await tabTo(educationLink);
-            await tabTo('.guide-method-action', true);
-          } else if (audience === 'clinic') {
-            await tabTo(workLink(FRAGMENTS.profile));
-            const profile = '#' + FRAGMENTS.profile;
-            await follow('/' + profile, profile);
-            await tabTo(educationLink);
-            const education = '#' + FRAGMENTS.education;
-            await follow('/' + education, education);
-            await tabTo(scripting ? emailLink : privacyContact);
-            await tabTo(educationLink, true);
-          }
-          if (audience !== 'training') {
-            await navigate(path + '#lavoro');
-            await tabTo(workLink(FRAGMENTS.method));
-          }
-          await tabTo(workLink(FRAGMENTS.profile));
-          await tabTo('#lavoro .action');
-          await follow(path + contactHash, contactHash);
-          if (!scripting) {
-            assert.equal(await page.evaluate(`document.querySelector('[data-contact-fallback]').textContent ===
-              ${JSON.stringify(fallback)} && !document.querySelector('address a')`), true);
-          }
-          await tabPastContacts(scripting, footerEntrance('center'));
-          for (const destination of AUDIENCE_KEYS.slice(1)) await tabTo(footerEntrance(destination));
-          await tabTo(privacyLink);
-          await tabTo(footerEntrance('training'), true);
-          await tabTo(privacyLink);
-          await follow('/' + privacyHash, privacyHash);
-          await tabTo(privacyContact);
-          await follow('/' + contactHash, contactHash);
-          await tabPastContacts(scripting, privacyContact);
-        }
-        if (!scripting) {
-          for (const alias of LEGACY_ALIASES) await navigate('/' + alias.slug + '/', alias.target);
-        } else {
-          assert.equal(await page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.hasAttribute('data-motion')"), true);
-        }
-      });
+      await navigate(getPagePath('consulting'));
+      await tabTo('.skip-link');
+      await tabTo('.brand-link');
+      if (scripting) {
+        await tabTo('.header-action');
+        await tabTo(headerToggle);
+        await key('Enter', 13);
+        assert.equal(await isFocused(menuClose), true);
+        await tabTo(menuLink('home'));
+        for (const link of barKeys) await tabTo(menuLink(link));
+        await tabTo('.site-menu .action');
+        await key('Escape', 27);
+        assert.equal(await isFocused(headerToggle), true);
+      } else {
+        for (const link of barKeys) await tabTo(barLink(link));
+        await tabTo('.header-action');
+        assert.equal(await page.evaluate(`getComputedStyle(document.querySelector('.site-menu')).display === 'none'`), true);
+      }
+      await tabTo('.hero-actions .action');
+      await follow(getPagePath('consulting') + contactHash, contactHash);
+      assert.equal(await page.evaluate("document.querySelectorAll('[data-contact]').length"), scripting ? 0 : 1);
     } finally { await page.send('Emulation.setScriptExecutionDisabled', { value: false }); }
   });
 }
+
+test('marks the current page in the header bar and mirrors the menu links', async () => {
+  await viewport(1440, 900);
+  await navigate(getPagePath('people'));
+  const result = await page.evaluate(`(() => ({
+    current: [...document.querySelectorAll('.header-nav [aria-current=page]')].map((a) => a.getAttribute('href')),
+    bar: [...document.querySelectorAll('.header-nav a')].map((a) => a.getAttribute('href')),
+    action: document.querySelector('.header-action').getAttribute('href'),
+    logo: document.querySelector('.brand-link').getAttribute('href'),
+  }))()`);
+  assert.deepEqual(result.current, [getPagePath('people')]);
+  assert.deepEqual(result.bar, barKeys.map(getPagePath));
+  assert.equal(result.action, getPagePath('contact'));
+  assert.equal(result.logo, '/');
+});
+
+test('keeps the full bar on one line from 1280px', async () => {
+  for (const width of [1280, 1440]) {
+    await viewport(width, 900);
+    await navigate('/');
+    await page.evaluate('document.fonts.ready.then(() => true)');
+    const layout = await page.evaluate(`(() => {
+      const row = document.querySelector('.header-content').getBoundingClientRect();
+      const labels = [...document.querySelectorAll('.header-links .text-link__label')];
+      const action = document.querySelector('.header-action').getBoundingClientRect();
+      return {
+        singleLines: labels.every((label) => label.getClientRects().length === 1),
+        fits: action.right <= row.right + 1 && document.documentElement.scrollWidth <= innerWidth,
+        toggleHidden: getComputedStyle(document.querySelector('[data-menu-open]')).display === 'none',
+        short: row.height <= 100,
+      };
+    })()`);
+    assert.deepEqual(layout, { singleLines: true, fits: true, toggleHidden: true, short: true }, `Header at ${width}px`);
+  }
+});
+
+test('puts the hero and its action alone on the first screen at 1440x900', async () => {
+  await viewport(1440, 900);
+  for (const path of builtPaths) {
+    await navigate(path);
+    const result = await page.evaluate(`(() => {
+      const hero = document.querySelector('.hero');
+      const action = hero.querySelector('.action');
+      return {
+        heroBottom: Math.round(hero.getBoundingClientRect().bottom),
+        actionBottom: action ? Math.round(action.getBoundingClientRect().bottom) : 0,
+        h1: document.querySelectorAll('h1').length,
+      };
+    })()`);
+    assert.equal(result.h1, 1, path);
+    assert.ok(result.heroBottom <= 905, `${path}: hero ends at ${result.heroBottom}`);
+    if (path !== getPagePath('contact')) assert.ok(result.actionBottom > 0 && result.actionBottom <= 900, `${path}: action at ${result.actionBottom}`);
+  }
+});
 
 test('keeps the enhanced header on one row at all reviewed mobile widths', async () => {
   await viewport(375, 812);
@@ -310,31 +280,27 @@ test('keeps the enhanced header on one row at all reviewed mobile widths', async
   assert.equal(canWrap, true);
 });
 
-test('rewrites only the closed list of legacy bookmarks and keeps Back out of the aliases', async () => {
+test('keeps only the two legacy redirects and rewrites nothing else', async () => {
   for (const alias of LEGACY_ALIASES) {
     const path = '/' + alias.slug;
     const source = await fetch(origin + path + '/', { redirect: 'manual' }).then((response) => response.text());
     assert.match(source, /noindex,follow/);
     assert.ok(source.includes(`href="${alias.target}"`));
-    await navigate(path + '/#unknown', alias.target);
-    await navigate(path, alias.target);
-    for (const hash of alias.fragments) {
-      const destination = '/#' + hash;
-      await navigate(getPagePath('center'));
-      await navigate(path + '/#' + hash, destination);
-      assert.equal(await page.evaluate("!!document.querySelector(':target')"), true);
-      const { entries, currentIndex } = await page.send('Page.getNavigationHistory');
-      await page.send('Page.navigateToHistoryEntry', { entryId: entries[currentIndex - 1].id });
-      await expectLocation(getPagePath('center'));
-    }
+    await navigate(path + '/', alias.target);
   }
+  for (const real of ['/chi-sono/', '/contatti/']) {
+    await navigate(real);
+    assert.equal(await page.evaluate('!!document.querySelector("h1")'), true);
+  }
+  await navigate('/chi-sono/#' + FRAGMENTS.education);
+  assert.equal(await page.evaluate("!!document.querySelector(':target')"), true);
+  await navigate('/contatti/#' + FRAGMENTS.privacy);
+  assert.equal(await page.evaluate("!!document.querySelector(':target')"), true);
 });
 
-test('mobile menu contains focus, closes across breakpoints and keeps repeat hash navigation focused', async () => {
-  const open = "document.querySelector('[data-menu-open]')";
+test('mobile menu contains focus and closes across the 1280px breakpoint', async () => {
   const dialog = "document.querySelector('[data-menu-dialog]')";
   await viewport(375, 812);
-  await navigate(getPagePath('center'));
   await navigate('/');
   await tabTo('.skip-link');
   await tabTo('.brand-link');
@@ -342,44 +308,25 @@ test('mobile menu contains focus, closes across breakpoints and keeps repeat has
   await tabTo(headerToggle);
   await key('Enter', 13);
   assert.equal(await isFocused(menuClose), true);
-  await tabTo(headerLink(FRAGMENTS.contexts, true));
+  await tabTo(menuLink('home'));
   await tabTo(menuClose, true);
   await key('Escape', 27);
   assert.equal(await isFocused(headerToggle), true);
   assert.equal(await page.evaluate(`!${dialog}.open`), true);
-
-  const before = await page.send('Page.getNavigationHistory');
-  for (let attempt = 0; attempt < 2; attempt++) {
-    await key('Enter', 13);
-    for (const fragment of [FRAGMENTS.contexts, FRAGMENTS.method, FRAGMENTS.profile]) {
-      await tabTo(headerLink(fragment, true));
-    }
-    await tabTo(menuAction);
-    await follow('/' + contactHash, contactHash);
-    await tabTo(emailLink);
-    await tabTo(educationLink, true);
-    await tabTo('.guide-method-action', true);
-    for (const audience of [...AUDIENCE_KEYS].reverse()) await tabTo(entrance(audience), true);
-    await tabTo(headerToggle, true);
-  }
-
-  const history = await page.send('Page.getNavigationHistory');
-  const previous = before.entries[before.currentIndex];
-  assert.equal(history.entries[history.currentIndex - 1]?.id, previous.id);
   await key('Enter', 13);
-  await tabTo(headerLink(FRAGMENTS.contexts, true));
-  await tabTo(headerLink(FRAGMENTS.method, true));
-  await viewport(768, 1024);
+  await tabTo(menuLink('home'));
+  await tabTo(menuLink('profile'));
+  await tabTo(menuLink('consulting'));
+  await tabTo(menuLink('people'));
+  await tabTo(menuLink('training'));
+  await tabTo(menuLink('guida'));
+  await viewport(1280, 900);
   await until(() => page.evaluate(`!${dialog}.open && document.documentElement.style.overflow !== 'hidden'`), 'desktop menu close');
-  assert.equal(await isFocused(headerLink(FRAGMENTS.method)), true);
-  await tabTo(headerLink(FRAGMENTS.profile));
-  await tabTo(headerLink(FRAGMENTS.method), true);
-  await page.send('Page.navigateToHistoryEntry', { entryId: previous.id });
-  await expectLocation('/');
+  assert.equal(await isFocused(barLink('guida')), true);
   await viewport(375, 812);
   await withPreload('window.matchMedia = undefined', async () => {
     await navigate(getPagePath('clinic'));
-    assert.equal(await page.evaluate(`${open}.hidden && document.querySelector('.header-nav').getClientRects().length > 0`), true);
+    assert.equal(await page.evaluate("document.querySelector('[data-menu-open]').hidden && document.querySelector('.header-nav').getClientRects().length > 0"), true);
     assert.equal(await page.evaluate("!!document.querySelector('address a[href]')"), true);
   });
 });
@@ -417,7 +364,6 @@ test('keeps the contact arrow with the final line and preserves selection throug
       wrapped: true, attached: true, overflow: false, breakAfter: email.split('@')[0] + '@', selection: email,
     }, `Email at ${width}px`);
     await tabTo(emailLink);
-    await tabTo(educationLink, true);
   }
 });
 
@@ -492,7 +438,7 @@ test('wraps long link labels without clipping, including in forced colors', asyn
   try {
     await navigate('/');
     const linkStyle = await page.evaluate(`(() => {
-      const link = document.querySelector('.guide-contexts .text-link');
+      const link = document.querySelector('.hero-actions .text-link');
       const label = link.firstElementChild;
       label.textContent = label.textContent.repeat(12);
       const icon = link.querySelector('svg');

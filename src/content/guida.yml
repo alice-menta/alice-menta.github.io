@@ -1,0 +1,104 @@
+label: Metodo GUIDA™
+summary: Il mio modello professionale di consulenza e relazione, nato in oltre vent’anni nel settore beauty e medico-estetico.
+seo:
+  title: Metodo GUIDA™ | Consulenza e relazione | Alice Menta
+  description: Il Metodo GUIDA™ aiuta i professionisti del beauty e della medicina estetica a comprendere le persone e a costruire proposte coerenti. Libro in arrivo.
+prompt: Vuoi portare il Metodo GUIDA™ nella tua struttura o sapere quando uscirà il libro? Scrivimi.
+mark:
+  name: Metodo GUIDA
+  symbol: ™
+hero:
+  eyebrow: Il metodo di Alice Menta
+  title: Metodo GUIDA™, consulenza e relazione autentiche
+  intro: Un modello professionale nato in oltre vent’anni nel settore beauty e medico-estetico. Aiuta a comprendere le persone, esplorare i loro bisogni e costruire proposte coerenti.
+  image:
+    src: /media/conversation.jpg
+    alt: Alice conversa con la persona seduta di fronte a lei e accompagna le parole con un gesto della mano.
+intro:
+  title: Un metodo, non un copione
+  paragraphs:
+    - Il Metodo GUIDA™ è il mio modello professionale di consulenza e relazione. L’ho sviluppato attraverso l’esperienza maturata in oltre vent’anni nel settore beauty e medico-estetico.
+    - Non è un semplice corso di vendita e non è un insieme di frasi da imparare a memoria. È un metodo che aiuta i professionisti a sviluppare la capacità di comprendere le persone, esplorare i loro bisogni, individuare obiettivi e costruire proposte coerenti.
+    - Ha una propria identità, ma resta legato al mio modo di lavorare. Il suo fondamento è la filosofia REAM.
+quote: Non insegno alle persone a recitare una consulenza perfetta. Insegno loro a sviluppare le competenze per gestire una consulenza autentica, anche quando la conversazione prende una direzione inaspettata.
+ream:
+  title: La filosofia REAM
+  intro: REAM rappresenta i principi che guidano il mio approccio alla relazione e alla consulenza. Sono la base su cui poggiano le cinque fasi di GUIDA.
+  items:
+    - letter: R
+      title: "[Da completare con Alice] Principio della lettera R"
+      text: "[Da completare con Alice] Spiegazione breve di che cosa significa la R e di come guida la relazione con la persona."
+    - letter: E
+      title: "[Da completare con Alice] Principio della lettera E"
+      text: "[Da completare con Alice] Spiegazione breve di che cosa significa la E e di come guida la relazione con la persona."
+    - letter: A
+      title: "[Da completare con Alice] Principio della lettera A"
+      text: "[Da completare con Alice] Spiegazione breve di che cosa significa la A e di come guida la relazione con la persona."
+    - letter: M
+      title: "[Da completare con Alice] Principio della lettera M"
+      text: "[Da completare con Alice] Spiegazione breve di che cosa significa la M e di come guida la relazione con la persona."
+phases:
+  title: Le cinque fasi di GUIDA
+  intro: Il metodo si sviluppa in cinque fasi. Ognuna ha un obiettivo e gli strumenti per raggiungerlo.
+  items:
+    - letter: G
+      title: "[Da completare con Alice] Nome della fase G"
+      summary: "[Da completare con Alice] Sintesi di una frase di che cosa avviene nella prima fase."
+      details:
+        - "[Da completare con Alice] Descrizione della fase G: obiettivo, che cosa si fa e quali competenze si sviluppano."
+    - letter: U
+      title: "[Da completare con Alice] Nome della fase U"
+      summary: "[Da completare con Alice] Sintesi di una frase di che cosa avviene nella seconda fase."
+      details:
+        - "[Da completare con Alice] Descrizione della fase U: obiettivo, che cosa si fa e quali competenze si sviluppano."
+    - letter: I
+      title: "[Da completare con Alice] Nome della fase I"
+      summary: "[Da completare con Alice] Sintesi di una frase di che cosa avviene nella terza fase."
+      details:
+        - "[Da completare con Alice] Descrizione della fase I: obiettivo, che cosa si fa e quali competenze si sviluppano."
+    - letter: D
+      title: "[Da completare con Alice] Nome della fase D"
+      summary: "[Da completare con Alice] Sintesi di una frase di che cosa avviene nella quarta fase."
+      details:
+        - "[Da completare con Alice] Descrizione della fase D: obiettivo, che cosa si fa e quali competenze si sviluppano."
+    - letter: A
+      title: "[Da completare con Alice] Nome della fase A"
+      summary: "[Da completare con Alice] Sintesi di una frase di che cosa avviene nella quinta fase."
+      details:
+        - "[Da completare con Alice] Descrizione della fase A: obiettivo, che cosa si fa e quali competenze si sviluppano."
+outcomes:
+  title: Obiettivi e competenze sviluppate
+  intro: Il metodo allena la capacità di gestire una consulenza vera, non di ripetere un copione.
+  groups:
+    - items:
+        - Comprendere le persone.
+        - Esplorare i bisogni di clienti e pazienti.
+        - Individuare obiettivi.
+        - Costruire proposte coerenti.
+        - Gestire una consulenza autentica, anche quando la conversazione prende una direzione inaspettata.
+contexts:
+  title: Dove si applica
+  intro: Adatto gli strumenti al contesto e alle competenze professionali di ogni realtà.
+  items:
+    - title: Centri estetici
+      text: Per titolari, responsabili e collaboratrici che accolgono e consigliano le clienti.
+    - title: Realtà wellness
+      text: Per strutture che vogliono una relazione più attenta con chi sceglie un percorso.
+    - title: Studi medici
+      text: Per medici e professionisti sanitari che curano la relazione con il paziente.
+    - title: Centri medico-estetici
+      text: Per team in cui lavorano insieme medici, assistenti e reception.
+delivery:
+  title: Come si trasferisce il metodo
+  intro: Il metodo si trasferisce con la formazione e con il lavoro in struttura.
+  items:
+    - title: "[Da completare con Alice] Modalità di formazione"
+      text: "[Da completare con Alice] Come viene insegnato il Metodo GUIDA™: formati, destinatari e percorso di trasferimento."
+    - title: Adattamento al contesto
+      text: Gli strumenti vengono adattati alla struttura e alle competenze delle persone che li useranno.
+book:
+  title: Il libro sul Metodo GUIDA™
+  text: È in arrivo un libro dedicato al Metodo GUIDA™. Quando sarà disponibile, lo annuncerò in questa pagina.
+projects:
+  title: Corsi, laboratori e approfondimenti
+  intro: Le iniziative dedicate al Metodo GUIDA™ le trovi qui, man mano che vengono pubblicate.

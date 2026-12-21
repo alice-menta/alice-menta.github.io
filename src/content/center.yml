@@ -1,11 +1,12 @@
-label: Centri estetici
+label: Centri estetici e wellness
+summary: Per titolari, imprenditori, responsabili e collaboratrici che vogliono migliorare organizzazione, gestione del team, consulenza e performance.
 seo:
-  title: Vendita e gestione del centro estetico | Alice Menta
-  description: Consulenza per titolari e manager, formazione e affiancamento per estetiste e reception. Lavoriamo su vendita, organizzazione e continuità con la cliente.
+  title: Consulenza e formazione per centri estetici | Alice Menta
+  description: "Per titolari, responsabili e collaboratrici di centri estetici e wellness: organizzazione, gestione del team, consulenza alla cliente e performance."
 hero:
-  title: La vendita nel centro estetico, dalla cabina alla reception
+  title: Un centro estetico che funziona, dalla cabina alla reception
   intro: Una cliente chiede tempo per pensarci. Quando torna al banco, chi la accoglie sa già che cosa le hai proposto e quali dubbi le sono rimasti?
-  aim: Ti aiuto a dare continuità alla proposta, rispettando la scelta della cliente.
+  aim: Ti aiuto a migliorare organizzazione, gestione del team, consulenza e performance della tua attività.
   image:
     src: /media/arch.jpg
     alt: Una postazione con sedia e specchio accanto al passaggio ad arco del centro.
@@ -18,18 +19,18 @@ example:
   next:
     title: Alla reception
     text: Chi la accoglie può ripartire dalla disponibilità degli orari. La cliente può decidere se fissare un appuntamento o prendersi ancora del tempo.
-  check: Per capire dove si interrompe la vendita, confronta con il team il valore delle proposte fatte e quello dei percorsi acquistati. Per le proposte rimaste aperte, sapete dire che cosa ha frenato la cliente?
+  check: Per capire dove si interrompe il percorso, confronta con il team le proposte fatte e i percorsi acquistati. Per quelle rimaste aperte, sapete dire che cosa ha frenato la cliente?
   image:
-    src: /media/reception.jpg
-    alt: Il banco di accoglienza e la parete con nicchie ad arco all’ingresso del centro.
+    src: /media/entrance.jpg
+    alt: Un corridoio curvo e luminoso con il banco della reception, una parete a nicchie ad arco e una panca imbottita.
 work:
   title: Il lavoro con te e con il team
   items:
     - title: Con chi gestisce il centro
-      text: In un colloquio individuale online o in presenza scegliamo una priorità, dalla distribuzione dei compiti alla gestione delle vendite. Prepariamo un piano e ne seguiamo l’andamento.
-    - title: Con estetiste e receptionist
-      text: In aula, nel tuo centro o insieme ad altre professioniste, lavoriamo su ascolto, obiezioni e vendita consulenziale. Possiamo dedicare spazio anche alla gestione del tempo e alla fidelizzazione.
+      text: Con la consulenza analizziamo organizzazione, ruoli, agenda e numeri. Scegliamo le priorità e costruiamo un percorso di miglioramento.
+    - title: Con le persone del team
+      text: Lavoriamo su leadership, delega, comunicazione e responsabilità. Con la formazione sviluppiamo consulenza alla cliente, vendita e fidelizzazione.
     - title: Durante la giornata di lavoro
-      text: Con l’affiancamento in struttura osservo come vi passate le informazioni. Vi do indicazioni sul momento e riproviamo il passaggio insieme.
-trust: Come Clinic Manager so quanto sia delicato tenere insieme gli obiettivi di vendita e i tempi di ogni cliente.
-prompt: Dimmi chi segue la cliente in cabina, chi la accoglie al banco e dove senti che il discorso si interrompe.
+      text: Con l’affiancamento osservo come lavorate, applichiamo gli strumenti e verifichiamo insieme i progressi.
+trust: Per dieci anni sono stata Clinic Manager in un centro beauty e medico-estetico. So quanto sia delicato tenere insieme obiettivi, persone e tempi di ogni cliente.
+prompt: Dimmi chi segue la cliente in cabina, chi la accoglie al banco e dove senti che il lavoro si interrompe.

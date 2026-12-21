@@ -1,0 +1,30 @@
+---
+import GuidaReference from '../components/guida/GuidaReference.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Statement from '../components/sections/Statement.astro';
+import Steps from '../components/sections/Steps.astro';
+import TextBlock from '../components/sections/TextBlock.astro';
+import Topics from '../components/sections/Topics.astro';
+import { contentFile, getAreaContent, getSiteContent } from '../lib/content';
+import { FRAGMENTS, localFragment, type AreaKey } from '../lib/routes';
+
+interface Props { page: AreaKey }
+const { page } = Astro.props;
+const area = getAreaContent(page);
+const document = contentFile(page);
+const recipients = area.recipients && {
+  title: area.recipients.title, groups: [{ items: area.recipients.items }],
+};
+---
+<PageHero
+  eyebrow={area.hero.eyebrow} title={area.hero.title} intro={area.hero.intro}
+  image={area.hero.image} context={{ document, field: 'hero.image' }}
+  action={{ href: localFragment(FRAGMENTS.contact), label: getSiteContent().action }}
+/>
+<TextBlock name="intro-title" title={area.intro.title} paragraphs={area.intro.paragraphs} lead />
+<Topics name="topics-title" topics={area.topics} />
+{area.approach && <Steps name="approach-title" steps={area.approach} />}
+{recipients && <Topics name="recipients-title" topics={recipients} />}
+<TextBlock name="aim-title" title={area.aim.title} paragraphs={[area.aim.text]} lead />
+{page === 'training' && <GuidaReference />}
+{area.statement && <Statement text={area.statement} />}

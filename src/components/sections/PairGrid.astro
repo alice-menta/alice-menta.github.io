@@ -1,0 +1,31 @@
+---
+import Section from './Section.astro';
+import type { PairContent } from '../../lib/content';
+
+interface Props {
+  name: string;
+  title: string;
+  intro?: string;
+  items: PairContent[];
+  /** `columns`: cards side by side; `rows`: title on the left, text on the right. */
+  variant?: 'columns' | 'rows';
+  id?: string;
+  theme?: 'guida';
+}
+const { name, title, intro, items, variant = 'columns', id, theme } = Astro.props;
+---
+<Section labelledby={name} {id} {theme} class={`pairs pairs--${variant}`}>
+  <div class="stack prose col-d-1-8">
+    <h2 class="target-heading" id={name}>{title}</h2>
+    {intro && <p class="t-lead">{intro}</p>}
+  </div>
+  <ul class:list={['plain-list pairs-list col-d-1-12', `pairs-list--${variant}`, `pairs-list--n${items.length}`]}>
+    {items.map(({ title, text }) => (
+      <li class="pairs-item">
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ul>
+  <slot />
+</Section>

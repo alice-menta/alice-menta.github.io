@@ -1,0 +1,58 @@
+label: Chi sono
+summary: Oltre vent’anni nel settore beauty e dieci anni da Clinic Manager. Il mio lavoro nasce dall’esperienza sul campo.
+seo:
+  title: Chi sono | Alice Menta
+  description: Oltre vent’anni nel beauty e dieci da Clinic Manager. Il mio approccio nasce dal lavoro sul campo, non da contenuti solo teorici.
+prompt: Raccontami la tua struttura e cosa vorresti cambiare. Da lì capiamo se e come posso esserti utile.
+hero:
+  eyebrow: Chi sono
+  title: Quello che insegno l’ho applicato sul campo
+  intro: Ho oltre vent’anni di esperienza nel settore beauty. Per dieci anni sono stata Clinic Manager in un centro beauty e medico-estetico, fino alla fine di novembre 2026.
+  image:
+    src: /media/portrait.jpg
+    alt: Alice Menta sorride davanti agli scaffali di prodotti di un centro estetico.
+story:
+  title: Un percorso nato sul campo
+  paragraphs:
+    - La mia esperienza nasce dal lavoro quotidiano. Dalla relazione con le clienti alla gestione delle persone, dall’organizzazione della struttura alla programmazione, fino all’analisi dei numeri e delle performance.
+    - Per dieci anni sono stata Clinic Manager in un centro beauty e medico-estetico. Ho gestito direttamente una struttura e conosco le sue dinamiche di ogni giorno.
+    - Non sono una formatrice che porta esclusivamente contenuti teorici. Chi forma senza aver mai gestito una struttura conosce la teoria. Io conosco anche come si applica, perché l’ho fatto e continuo ad applicare ciò che insegno.
+    - Oggi questa esperienza è il fondamento del mio lavoro di consulente strategica, formatrice e business coach.
+  image:
+    src: /media/speaker.jpg
+    alt: Alice in giacca arancione e pantaloni chiari parla in aula con il microfono, davanti a uno schermo.
+field:
+  title: Che cosa mi ha insegnato il lavoro sul campo
+  intro: Quattro cose che porto in ogni incarico.
+  items:
+    - title: Le clienti
+      text: Una proposta funziona quando nasce dall’ascolto. Ogni cliente ha bisogni, tempi e dubbi suoi.
+    - title: Le persone
+      text: Un team cresce quando ognuno sa che cosa gli compete e può contribuire con le proprie capacità.
+    - title: L’organizzazione
+      text: Agenda, ruoli e procedure decidono se il lavoro scorre o si blocca. Si possono progettare.
+    - title: I numeri
+      text: Costi, ricavi e indicatori mostrano dove la struttura va bene e dove perde efficacia. Vanno letti con metodo.
+principle:
+  title: Sapere, saper fare, saper essere
+  intro: Sono le tre cose che cerco di tenere insieme, nel mio lavoro e in quello delle persone che accompagno.
+  items:
+    - title: Sapere
+      text: Le conoscenze, i concetti e gli strumenti che servono per capire come funziona una struttura.
+    - title: Saper fare
+      text: La capacità di applicarli nel lavoro quotidiano, con le procedure e i tempi reali della struttura.
+    - title: Saper essere
+      text: Il modo di stare in relazione con le clienti, con i pazienti e con i colleghi.
+education:
+  title: La mia formazione
+  items:
+    - title: Vendita e consulenza
+      text: Dopo il diploma al Liceo Linguistico Giuridico-Economico G. Parini ho seguito i corsi interni ed esterni del Metodo Figurella sulla gestione dell’attività e sulla vendita.
+    - title: Accoglienza e lavoro di squadra
+      text: Con lo Studio Dalla Dea ho studiato consulenza, leadership, comunicazione e gestione del team. Alla Beauty Training Academy ho approfondito la vendita, l’accoglienza, l’organizzazione e il metodo Insights®.
+    - title: Gestione di una struttura
+      text: Ho frequentato il Master in Leadership for Business People, con un lavoro sul public speaking, sulla gestione del team e sul lean management. In parallelo ho studiato tecnologie, cosmetici, tecniche e protocolli in ambito medico-estetico.
+    - title: Progettazione e conduzione dei corsi
+      text: Ho conseguito il Master in Formazione Formatori presso l’Università Mercatorum. Alla Stefano Santori Academy ho ottenuto la certificazione Practitioner PNL e approfondito il public speaking avanzato e la gestione dell’aula.
+    - title: Coaching
+      text: Oggi sono anche Professione Coach e NLP Certified Coach. Il coaching mi aiuta a capire che cosa una persona desidera cambiare nel proprio modo di lavorare.

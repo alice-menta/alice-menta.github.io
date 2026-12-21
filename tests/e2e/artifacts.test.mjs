@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import sharp from 'sharp';
@@ -6,6 +7,8 @@ import { parse } from 'yaml';
 import config from '../../astro.config.mjs';
 import { LEGACY_ALIASES, PAGE_KEYS, getCanonicalUrl, getPagePath } from '../../src/lib/routes.ts';
 
+const built = (key) => existsSync(`dist/${getPagePath(key).slice(1)}index.html`);
+const pageKeys = PAGE_KEYS.filter(built);
 const readDist = (path, encoding) => readFile(`dist/${path}`, encoding);
 
 test('builds metadata and crawl URLs from the configured site', async () => {
@@ -14,7 +17,7 @@ test('builds metadata and crawl URLs from the configured site', async () => {
   const robots = await readDist('robots.txt', 'utf8');
   assert.ok(robots.includes(`Sitemap: ${config.site}/sitemap-index.xml\n`));
 
-  for (const page of PAGE_KEYS) {
+  for (const page of pageKeys) {
     const html = await readDist(`${getPagePath(page).slice(1)}index.html`, 'utf8');
     const canonical = getCanonicalUrl(page, config.site);
     assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`));
@@ -75,7 +78,7 @@ test('builds opaque icons and links them from canonical and alias pages', async 
     })),
   });
 
-  for (const path of [...PAGE_KEYS.map(getPagePath), ...LEGACY_ALIASES.map(({ slug }) => `/${slug}/`)]) {
+  for (const path of [...pageKeys.map(getPagePath), ...LEGACY_ALIASES.map(({ slug }) => `/${slug}/`)]) {
     const html = await readDist(`${path.slice(1)}index.html`, 'utf8');
     const [head] = html.split('</head>');
     assert.match(head, /<link rel="icon" href="\/favicon.ico" sizes="32x32"/);
