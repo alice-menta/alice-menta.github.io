@@ -1,5 +1,4 @@
 ---
-import Icon from '../Icon.astro';
 import Section from '../sections/Section.astro';
 import { getSiteContent, type GuidaContent } from '../../lib/content';
 import { FRAGMENTS } from '../../lib/routes';
@@ -21,7 +20,7 @@ const { phaseMore } = getSiteContent().ui;
           <h3>{title}</h3>
           <p>{summary}</p>
           <details class="phase__details">
-            <summary><span class="text-link__label">{phaseMore}<span class="sr-only"> {title}</span></span><Icon name="arrow-down" /></summary>
+            <summary><span class="text-link__label">{phaseMore}<span class="sr-only"> {title}</span></span></summary>
             <div class="phase__more prose">
               {details.map((paragraph) => <p>{paragraph}</p>)}
             </div>

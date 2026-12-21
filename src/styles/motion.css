@@ -20,9 +20,6 @@
     transition: transform 160ms var(--ease-interaction);
   }
   html[data-motion="enhanced"] .text-link:hover .icon--arrow-right { transform: translateX(3px); }
-  html[data-motion="enhanced"] .text-link:hover .icon--arrow-down { transform: translateY(3px); }
-  html[data-motion="enhanced"] .text-link:hover .icon--arrow-up { transform: translateY(-3px); }
-  html[data-motion="enhanced"] .text-link:hover .icon--arrow-up-right { transform: translate(2px, -2px); }
   html[data-motion="enhanced"] .brand-link:hover img { transform: scale(1.02); }
   html[data-motion="enhanced"] .action:hover { transform: translateY(-2px); }
   html[data-motion="enhanced"] .action:active { transform: translateY(1px); transition-duration: 90ms; }

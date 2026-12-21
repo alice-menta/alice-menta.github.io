@@ -4,7 +4,7 @@ import Icon, { type IconName } from './Icon.astro';
 interface Props {
   href: string;
   label: string;
-  icon?: Extract<IconName, 'arrow-right' | 'arrow-down' | 'arrow-up' | 'arrow-up-right'> | 'none';
+  icon?: Extract<IconName, 'arrow-right'> | 'none';
   class?: string;
   current?: boolean;
   rel?: string;

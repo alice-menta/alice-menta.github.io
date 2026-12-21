@@ -13,7 +13,7 @@ const { privacy } = getContactContent();
         {privacy.items.map((item) => <li class="prose"><h3>{item.title}</h3><p>{item.text}</p></li>)}
       </ul>
       <div class="stack">
-        <TextLink href={localFragment(FRAGMENTS.contact)} label={privacy.contactLink} icon="arrow-up" />
+        <TextLink href={localFragment(FRAGMENTS.contact)} label={privacy.contactLink} />
       </div>
     </div>
   </div>

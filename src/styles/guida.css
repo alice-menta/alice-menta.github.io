@@ -54,7 +54,6 @@
 .phase__details summary::-webkit-details-marker { display: none; }
 .phase__details summary .text-link__label { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .phase__details summary:hover { color: var(--color-accent-deep); }
-.phase__details[open] summary .icon { transform: rotate(180deg); }
 .phase__more { display: grid; gap: var(--rhythm-paragraph); margin-block-start: var(--space-3); }
 @media (min-width: 48rem) { .phase { grid-template-columns: 6rem minmax(0, 1fr); column-gap: var(--gutter); } }
 @media (min-width: 64rem) { .phase { grid-template-columns: 9rem minmax(0, 40rem); } }

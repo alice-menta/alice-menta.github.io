@@ -29,7 +29,7 @@ const { eyebrow, title, intro, image, context, action, secondary, theme } = Astr
       {(action || secondary) && (
         <div class="hero-actions">
           {action && <Action href={action.href} label={action.label} />}
-          {secondary && <TextLink href={secondary.href} label={secondary.label} icon={secondary.href.startsWith('#') ? 'arrow-down' : 'arrow-right'} />}
+          {secondary && <TextLink href={secondary.href} label={secondary.label} />}
         </div>
       )}
     </div>
