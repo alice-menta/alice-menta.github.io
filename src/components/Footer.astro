@@ -32,14 +32,14 @@ const privacyHref = getPageFragmentPath('contact', FRAGMENTS.privacy);
         <div class="footer-group">
           <h3 class="footer-heading">{title}</h3>
           <ul class="plain-list footer-links">
-            {links.map(({ key, href, label }) => <li><TextLink {href} {label} current={key === page} /></li>)}
+            {links.map(({ key, href, label }) => <li><TextLink class="nav-link" {href} {label} current={key === page} /></li>)}
           </ul>
         </div>
       ))}
     </nav>
     <ul class="plain-list footer-links footer-utility col-t-1-8 col-d-1-12">
-      <li><TextLink href={privacyHref} label={site.nav.privacy} current={false} /></li>
-      <li><TextLink href={`#${FRAGMENTS.top}`} label={site.ui.back} /></li>
+      <li><TextLink class="nav-link" href={privacyHref} label={site.nav.privacy} current={false} /></li>
+      <li><TextLink class="nav-link" href={`#${FRAGMENTS.top}`} label={site.ui.back} /></li>
     </ul>
   </div>
 </footer>

@@ -96,16 +96,11 @@ p { max-inline-size: 62ch; }
 }
 .text-link:is(:hover, :focus-visible) { color: var(--color-accent-deep); }
 .text-link:is(:hover, :focus-visible) .text-link__label { text-decoration-thickness: 3px; }
-.text-link[aria-current="page"] {
-  background: var(--color-stone);
-  font-weight: 700;
-  padding-inline: var(--space-2);
-}
-/* Main menu: only the page you are on is underlined. */
+.text-link[aria-current="page"] { font-weight: 600; }
+/* Menus (header and footer): only the page you are on is underlined, the rest on hover and focus. */
 .nav-link .text-link__label { text-decoration-line: none; }
 .nav-link:is(:hover, :focus-visible) .text-link__label,
 .nav-link[aria-current="page"] .text-link__label { text-decoration-line: underline; }
-.nav-link[aria-current="page"] { background: none; font-weight: 600; padding-inline: 0; }
 .action, .command {
   justify-content: center;
   border-radius: var(--radius-control);
